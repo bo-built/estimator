@@ -1,0 +1,78 @@
+from django.db import transaction
+
+from estimator.models import Project, WorkAggregate, MaterialAggregate
+
+
+@transaction.atomic
+def create_project(user, project_name, description=None):
+    project = Project.objects.create(
+        user=user,
+        project_name=project_name,
+        description=description
+    )
+    WorkAggregate.objects.create(project=project)
+    MaterialAggregate.objects.create(project=project)
+    project.set_calculated_totals()
+    project.save()
+    return project
+
+
+@transaction.atomic
+def update_project(project, **kwargs):
+    for key, value in kwargs.items():
+        setattr(project, key, value)
+    project.set_calculated_totals()
+    project.save()
+    return project
+
+
+@transaction.atomic
+def add_estimate_item_to_project(
+        _class,
+        project,
+        source_item,
+        estimated_quantity,
+        name=None,
+        description=None,
+        cost_rate=None,
+        charge_multiplier=None, ):
+    estimate_item = _class.objects.create(
+        project=project,
+        source=source_item,
+        name=name or source_item.name,
+        description=description or source_item.name,
+        cost_rate=cost_rate or source_item.cost_rate,
+        charge_multiplier=charge_multiplier or source_item.charge_multiplier,
+        estimated_quantity=estimated_quantity
+    )
+    estimate_item.update_calculations()
+    estimate_item.save()
+    estimate_item.project.workaggregate.aggregate_values()
+    estimate_item.project.materialaggregate.aggregate_values()
+    estimate_item.project.set_calculated_totals()
+    estimate_item.project.save()
+    return estimate_item
+
+
+@transaction.atomic
+def update_project_estimate_item(estimate_item, **kwargs):
+    for key, value in kwargs.items():
+        setattr(estimate_item, key, value)
+    estimate_item.update_calculations()
+    estimate_item.save()
+    estimate_item.project.workaggregate.aggregate_values()
+    estimate_item.project.materialaggregate.aggregate_values()
+    estimate_item.project.set_calculated_totals()
+    estimate_item.project.save()
+    return estimate_item
+
+
+@transaction.atomic
+def remove_estimate_item_from_project(estimate_item):
+    project = estimate_item.project
+    estimate_item.delete()
+    project.workaggregate.aggregate_values()
+    project.materialaggregate.aggregate_values()
+    project.set_calculated_totals()
+    project.save()
+    return project

@@ -1,0 +1,63 @@
+<div class="col-12">
+    <div class="alert alert-danger" x-show="hasErrors">Please correct the errors below.</div>
+</div>
+<div class="col-md-3">
+    <input type="text" class="form-control"
+    placeholder="Item name ..."
+    :class="{ 'is-invalid': nameIsDuplicate({{formTarget}}) }"
+    x-model="{{formTarget}}.name"
+    :id="'input_item_name_' + {{formTarget}}.pk"
+    required/>
+    <div class="text-danger" x-show="nameIsDuplicate({{formTarget}})"><em>Duplicate Name</em></div>
+    <div class="text-danger"
+        :id="'error_item_name_' + {{formTarget}}.pk"
+        x-show="{{formTarget}}.errors.name"
+        ><em>Unique Name Required</em>
+    </div>
+</div>
+<div class="col-md-2">
+    <input type="text" class="form-control"
+    placeholder="Unqiue SKU ..."
+    :class="{ 'is-invalid': skuIsDuplicate({{formTarget}}) }"
+    x-model="{{formTarget}}.sku"
+    :id="'input_item_sku_' + {{formTarget}}.pk"
+    required/>
+    <div class="text-danger" x-show="skuIsDuplicate({{formTarget}})"><em>Duplicate SKU</em></div>
+    <div class="text-danger"
+        :id="'error_item_sku_' + {{formTarget}}.pk"
+        x-show="{{formTarget}}.errors.sku"><em>Unique SKU Required</em>
+    </div>
+</div>
+<div class="col-md-2">
+    <input type="number" class="form-control"
+    placeholder="e.g. 25.50"
+    x-model.number="{{formTarget}}.cost_rate" step="0.01"
+    @input="$nextTick(() => updateChargeRate({{formTarget}}))"
+    :id="'input_item_cost_rate_' + {{formTarget}}.pk"
+    required  />
+    <div class="text-danger"
+        :id="'error_item_cost_rate_' + {{formTarget}}.pk"
+        x-show="{{formTarget}}.errors.cost_rate"><em>Charge rate is required</em>
+    </div>
+</div>
+<div class="col-md-2">
+    <input type="number" class="form-control"
+    placeholder="e.g. 1.75"
+    x-model.number="{{formTarget}}.charge_multiplier" step="0.01"
+    step="0.01"
+    @input="$nextTick(() => updateChargeRate({{formTarget}}))"
+    :id="'input_item_charge_multiplier_' + {{formTarget}}.pk"
+    required />
+    <div class="text-danger"
+        :id="'error_item_charge_multiplier_' + {{formTarget}}.pk"
+        x-show="{{formTarget}}.errors.charge_multiplier"><em>Charge Multiplier is required</em>
+    </div>
+</div>
+<div class="col-md-1"
+    x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format({{formTarget}}.charge_rate)"></div>
+<div class="col-md-1">
+    <button class="btn btn-warning btn-sm" @click="routeCancelItem({{formTarget}})" type="button">cancel</button>
+</div>
+<div class="col-md-1">
+    <button class="btn btn-success btn-sm" type="submit" @click="routeItemSaveAction({{formTarget}})">save</button>
+</div>

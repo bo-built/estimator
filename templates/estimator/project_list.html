@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}Your Projects{% endblock %}{% block extra_header %}
+	<script src="{% static 'js/utils.js' %}"></script>
+	<script src="{% static 'js/estimator/project_list.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+
+<div x-data="pageApp" x-init="initApp('{{fetch_url}}')">
+
+{% include 'estimator/includes/new_project_form.html' %}
+
+<div class="row">
+    <div class="col-12">
+        <h3>Your Projects</h3>
+    </div>
+</div>
+<div x-show="!projectsLoaded">
+    <div class="col-12">
+        <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden"></span>
+        </div>
+    </div>
+</div>
+<div x-show="projectsLoaded">
+    <div class="col-12">
+		<table class="table">
+        <template x-for="project in projects" :key="project.pk">
+			<tr>
+				<td x-text="project.project_name"></td>
+				<td x-text="project.description"></td>
+				<td>
+					<a :href="project.pk + '/'">
+						<button class="btn btn-info btn-sm">Dashboard</button>
+					</a>
+				</td>
+				<td>
+					<button class="btn btn-danger btn-sm" @click="openDeleteModal(project)">Delete</button>
+				</td>
+			</tr>
+		</template>
+		</table>
+	</div>
+</div>
+
+{% include 'estimator/modals/delete_project.html' %}
+</div>
+
+{% endblock %}

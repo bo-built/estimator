@@ -1,0 +1,57 @@
+from django.http import HttpResponse
+from django.template import loader
+from django.shortcuts import get_object_or_404
+from django.urls import reverse
+from usermanager.views import ProtectedView
+
+
+class ProjectLandingPage(ProtectedView):
+    def get(self, request):
+        template = loader.get_template('estimator/project_list.html')
+        breadcrumbs = [
+            {
+                'link': reverse('home'),
+                'name': 'Home'
+            },
+            {
+                'link': reverse('estimator:projects_landing_page'),
+                'name': 'Projects'
+            },
+        ]
+        context = {
+            'fetch_url': reverse('estimator_api:project_list'),
+            'breadcrumbs': breadcrumbs,
+        }
+        return HttpResponse(template.render(context, request))
+
+
+class ProjectDetailPage(ProtectedView):
+    def get(self, request, project_pk):
+        template = loader.get_template('estimator/project_detail.html')
+
+        project = get_object_or_404(
+            request.user.project_set,
+            pk=project_pk
+        )
+
+        breadcrumbs = [
+            {
+                'link': reverse('home'),
+                'name': 'Home'
+            },
+            {
+                'link': reverse('estimator:projects_landing_page'),
+                'name': 'Projects'
+            },
+            {
+                'link': reverse('estimator:project_detail_page', kwargs={'project_pk': project.pk}),
+                'name': project.project_name
+            },
+        ]
+
+        context = {
+            'project': project,
+            'fetch_url': project.api_url,
+            'breadcrumbs': breadcrumbs,
+        }
+        return HttpResponse(template.render(context, request))

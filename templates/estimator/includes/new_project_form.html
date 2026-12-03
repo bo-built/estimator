@@ -1,0 +1,47 @@
+<form method="POST" @submit.prevent="submitNewProject()">
+	{% csrf_token %}
+	<div class="card border-primary mb-3">
+
+		<div class="card-header">Add a Project</div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12" x-show="newProjectError">
+                    <div class="alert alert-danger">
+                        <strong>error:</strong> <span x-text="newProjectError"></span>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <label for="id_new_project_name">Project Name:</label>
+                </div>
+                <div class="col-3">
+                    <input type="text"
+                    class="form-control"
+                    id="id_new_project_name"
+                    x-model="newProject.name"
+                    placeholder="Unique project name..."
+                    required />
+                </div>
+
+                <div class="col-1">
+                    <label for="id_new_project_name">Description:</label>
+                </div>
+                <div class="col-3">
+                    <textarea
+                    class="form-control"
+                    id="id_new_project_description"
+                    x-model="newProject.description"
+                    placeholder="Optional description ..."
+                    rows="3"
+                    ></textarea>
+                </div>
+                <div class="col-1">
+                    <button type="submit" id="submit_new_project" class="btn btn-primary btn-sm">Save</button>
+                </div>
+                <div class="col-1" x-show="newProjectError">
+                    <button type="button" id="clear_new_project" class="btn btn-info btn-sm"
+                    @click="resetNewProject()">Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

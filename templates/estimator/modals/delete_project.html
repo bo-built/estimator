@@ -1,0 +1,29 @@
+<div class="modal fade" x-ref="deleteItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete project</h5>
+                <button type="button" class="btn-close" aria-label="Close" @click="closeDeleteModal()">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+            <form>
+                <div class="modal-body">
+                    <div>
+                        <strong>Are you sure you want to delete "<span x-text="deleteTarget.name"></span>"?</strong>
+                    </div>
+                    <div>
+                        <p>This action cannot be undone.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger btn-sm"
+                    @click="deleteItem(deleteTarget)">Delete</button>
+                    <button type="button" class="btn btn-primary btn-sm"
+                        @click="closeDeleteModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+from rest_framework import serializers
+
+from estimator.models import (
+    Project,
+    WorkItemEstimate,
+    MaterialItemEstimate,
+    WorkAggregate,
+    MaterialAggregate,
+)
+
+
+class AggregateEstimateBaseSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        fields = [
+            'estimated_charge',
+            'estimated_cost',
+            'estimated_profit',
+            'realized_cost',
+            'realized_profit',
+        ]
+
+
+class AggregateWorkCalculationSerializer(AggregateEstimateBaseSerializer):
+    class Meta(AggregateEstimateBaseSerializer.Meta):
+        model = WorkAggregate
+
+
+class AggregateMaterialCalculationSerializer(AggregateEstimateBaseSerializer):
+    class Meta(AggregateEstimateBaseSerializer.Meta):
+        model = MaterialAggregate
+
+
+class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        fields = [
+            'pk',
+            'name',
+            'description',
+            'estimated_quantity',
+            'cost_rate',
+            'charge_multiplier',
+            'actual_quantity',
+            'estimated_cost',
+            'estimated_charge',
+            'estimated_profit',
+            'realized_cost',
+            'realized_profit',
+        ]
+
+
+class WorkItemEstimateSerializer(EstimableItemBaseSerializer):
+    class Meta(EstimableItemBaseSerializer.Meta):
+        model = WorkItemEstimate
+
+
+class MaterialItemEstimateSerializer(EstimableItemBaseSerializer):
+    class Meta(EstimableItemBaseSerializer.Meta):
+        model = MaterialItemEstimate
+
+
+class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
+    work_items = WorkItemEstimateSerializer(
+        source='workitemestimate_set',
+        many=True,
+    )
+    material_items = MaterialItemEstimateSerializer(
+        source='materialitemestimate_set',
+        many=True,
+    )
+    work_calculation = AggregateWorkCalculationSerializer(
+        source='workaggregate',
+    )
+    materials_calculation = AggregateMaterialCalculationSerializer(
+        source='materialaggregate',
+    )
+
+    class Meta:
+        model = Project
+        fields = [
+            'pk',
+            'api_url',
+            'project_name',
+            'description',
+            'estimated_charge',
+            'invoiced_charge',
+            'estimated_cost',
+            'realized_cost',
+            'estimated_profit',
+            'realized_profit',
+            'work_items',
+            'material_items',
+            'work_calculation',
+            'materials_calculation',
+        ]
+
+
+class ProjectSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Project
+        fields = [
+            'pk',
+            'api_url',
+            'project_name',
+            'description',
+            'estimated_charge',
+            'invoiced_charge',
+            'estimated_cost',
+            'realized_cost',
+            'estimated_profit',
+            'realized_profit',
+        ]

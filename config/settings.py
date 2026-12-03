@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'django.forms',
     'rest_framework',
     'usermanager',
+    'catalogue',
+    'estimator',
 ]
 
 MIDDLEWARE = [

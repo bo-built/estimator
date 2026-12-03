@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}{{header}} Catalogue{% endblock %}{% block extra_header %}
+	<script src="{% static 'js/utils.js' %}"></script>
+	<script src="{% static 'js/catalogue/dashboard.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+
+<div x-data="dashboardApp" x-init="initDashoard('{{fetch_url}}')">
+
+<div class="row">
+    <div class="col-12">
+        <h2>{{header}} Catalogue</h2>
+    </div>
+    <div class="col-12" id="materials_loader" x-show="!catalogueLoaded">
+        <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden"></span>
+        </div>
+    </div>
+    <div class="col-12" id="materials container" x-show="catalogueLoaded">
+        <div class="row">
+            <div class="col-12">
+                <button class="btn btn-info btn-sm"
+                @click="showNewItem=!showNewItem"
+                x-show="!showNewItem">+ item</button>
+            </div>
+        </div>
+        <div class="row catalogue_row" x-show="showNewItem">
+            {% include 'catalogue/includes/item_form.html' with formTarget="newItemDraft" %}
+        </div>
+        <div class="row">
+            <div class="col-md-3">Name</div>
+            <div class="col-md-2">SKU</div>
+            <div class="col-md-2">Cost / {{unit_name}}</div>
+            <div class="col-md-2">Markup</div>
+            <div class="col-md-1">Charge / {{unit_name}}</div>
+            <div class="col-md-1"></div>
+            <div class="col-md-1"></div>
+            <hr />
+        </div>
+        <template x-for="item in catalogue" :key="item.pk">
+            <div class="catalogue_row font-light">
+            {% include 'catalogue/includes/item_detail.html' %}
+            </div>
+        </template>
+    </div>
+</div>
+{% include 'catalogue/modals/delete_item.html' %}
+</div>
+
+{% endblock %}

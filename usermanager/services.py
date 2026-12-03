@@ -80,6 +80,40 @@ def create_user_with_username(*, first_name, last_name, email, username, passwor
     return user
 
 
+@transaction.atomic
+def quick_create_superuser(*, email, password) -> User:
+    user = User.objects.create_superuser(
+        email=email.strip(),
+        username=email.strip(),
+        password=password,
+    )
+
+    AppUser.objects.create(
+        user=user,
+        indexed_email=user.email.lower(),
+        indexed_username=user.email.lower(),
+    )
+
+    return user
+
+
+@transaction.atomic
+def quick_create_user(*, email, password) -> User:
+    user = User.objects.create_user(
+        email=email.strip(),
+        username=email.strip(),
+        password=password,
+    )
+
+    AppUser.objects.create(
+        user=user,
+        indexed_email=user.email.lower(),
+        indexed_username=user.email.lower(),
+    )
+
+    return user
+
+
 def find_user_by_username(username) -> User:
     appuser = AppUser.objects.filter(
         indexed_username=username.strip().lower()
