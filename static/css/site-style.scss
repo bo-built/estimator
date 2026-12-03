@@ -1,0 +1,29 @@
+.body {
+    padding-top: 50px;
+}
+
+.field {
+    &-error {
+        border-color: red;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+.btn {
+    &-full {
+        width: 100%;
+    }
+}
+
+.font {
+    &-light {
+        font-weight: 200;
+    }
+}
+
+.right-margin {
+    margin-right: 20px;
+}

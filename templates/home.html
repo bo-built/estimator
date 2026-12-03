@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}Home{% endblock %}
+{% block extra_header %}
+<script src="{% static 'js/utils.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+<div class="row">
+    <div class="col-12">
+        {% if user.is_authenticated %}
+        <h1 class="display-4">Welcome, {{ user.first_name }}!</h1>
+        {% else %}
+        <h1 class="display-4">Welcome to Your New Django App</h1>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <p>Your application is up and running! This starter template comes pre-configured with user registration,
+            session authentication, profile management, and reactive Alpine.js forms styled with Bootstrap.</p>
+        <p>Next steps:</p>
+        <ul>
+            <li>Test out the pre-built Sign Up, Log In, and Profile flows in the navigation bar.</li>
+            <li>Spin up a new Django app with
+                <kbd>python manage.py startapp your_app</kbd>.
+            </li>
+            <li>Replace this placeholder text in templates/ with your own landing page content.</li>
+        </ul>
+    </div>
+    <div class="col-md-1"></div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                {% if user.is_authenticated %}
+                <h5 class="card-title">Your Profile</h5>
+                <p class="card-text">Manage your account settings and personal information.</p>
+
+                <div class="card-footer">
+                    <a href="{% url 'user:profile' %}" class="btn btn-primary">View Profile</a>
+                </div>
+                {% else %}
+                <h5 class="card-title">Log In</h5>
+                <hr />
+                <form class="form" method="post" action="{% url 'user:login' %}">
+                    {% csrf_token %}
+                    {{ login_form.as_p }}
+                    <button type="submit" class="btn btn-primary">Log in</button>
+                </form>
+                <div class="card-footer">
+                    Don't have an account?
+                    <a href="{% url 'user:register' %}" class="btn btn-outline-primary float-end">Sign Up</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

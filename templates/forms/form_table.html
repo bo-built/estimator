@@ -1,0 +1,19 @@
+{% if errors %}
+<tr>
+    <td colspan="2">{{ errors }}</td>
+</tr>
+{% endif %}
+
+{% for field, errors in fields %}
+<tr>
+    <td>{% if field.label %}{{ field.label_tag }}{% endif %}</td>
+    <td>
+        {{ errors }}
+        {{ field }}
+        {% if field.help_text %}<br><small>{{ field.help_text }}</small>{% endif %}
+        {% if forloop.last %}
+        {% for hidden in hidden_fields %}{{ hidden }}{% endfor %}
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}

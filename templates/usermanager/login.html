@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}Log In{% endblock %}
+{% block extra_header %}
+<script src="{% static 'js/utils.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+<div class="card border-info mb-3">
+    <div class="card-header card-header-blue">
+        Log In
+    </div>
+    <div class="card-body">
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+        <form class="form" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Log in</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

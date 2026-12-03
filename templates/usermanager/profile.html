@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}User Profile{% endblock %}
+{% block extra_header %}
+<script src="{% static 'js/utils.js' %}"></script>
+<script src="{% static 'js/usermanager/profile.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+<div x-data="pageApp" x-init="initPage('{% url 'userapi:get' %}')">
+    <div x-show="!editPassword">
+        <div class="alert alert-success" x-show="profileUpdateSuccess">
+            You did it! You updated your profile!
+        </div>
+
+        <div class="card border-info mb-3">
+            <div class="card-header card-header-blue">
+                Your Profile
+            </div>
+            <div class="card-body" x-show="!editProfile">
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <td><strong>First Name:</strong></td>
+                            <td x-text="profile.first_name"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last Name:</strong></td>
+                            <td x-text="profile.last_name"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Email:</strong></td>
+                            <td x-text="profile.email"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Username:</strong></td>
+                            <td x-text="profile.username"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div>
+                    <button type="button" class="btn btn-outline-info float-end"
+                        @click="toggleProfileEditState()">Edit</button>
+                </div>
+            </div>
+            <div class="card-body" x-show="editProfile">
+                <div class="alert alert-danger" role="alert" x-show="profileErrors.length > 0">
+                    Please correct the following errors:
+                    <ul class="mb-0">
+                        <template x-for="error in profileErrors" :key="error">
+                            <li x-text="error"></li>
+                        </template>
+                    </ul>
+                </div>
+                <form class="form" @submit.prevent="handleUpdateSubmit('{% url 'userapi:update' %}')">
+                    {% csrf_token %}
+                    <table class="table">
+                        {{ form.as_table }}
+                        <tr>
+                            <td>
+                                <button type="submit" class="btn btn-outline-success">Update Profile</button>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-outline-primary float-end"
+                                    @click="toggleProfileEditState()">Cancel</button>
+                            </td>
+                        </tr>
+
+                    </table>
+                </form>
+            </div>
+        </div>
+
+        <div x-show="!editProfile">
+            <button class="btn btn-danger" @click="togglePasswordEditState()">Change Password</button>
+        </div>
+    </div>
+
+    <div class="card border-danger mb-3" x-show="editPassword">
+
+        <div class="card-header">
+            Change Password
+        </div>
+        <div class="card-body" x-show="loginRequired">
+            <div class="alert alert-success" role="alert">
+                Your password has been updated successfully. <a href="{% url 'user:login' %}">Log in again</a>.
+            </div>
+        </div>
+        <div class="card-body" x-show="!loginRequired">
+            <div class="alert alert-warning" role="alert">
+                After changing your password, you will need to log in again.
+            </div>
+            <div class="alert alert-danger" role="alert" x-show="passwordErrors.length > 0">
+                Please correct the following errors:
+                <ul class="mb-0">
+                    <template x-for="error in passwordErrors" :key="error">
+                        <li x-text="error"></li>
+                    </template>
+                </ul>
+            </div>
+            <form class="form" @submit.prevent="handleUpdatePassword('{% url 'userapi:update_password' %}')">
+                {% csrf_token %}
+                <table class="table">
+                    {{ change_password_form.as_table }}
+                    <tr>
+                        <td>
+                            <button type="submit" class="btn btn-outline-success">Update Password</button>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-outline-primary float-end"
+                                @click="togglePasswordEditState()">Cancel</button>
+                        </td>
+                    </tr>
+
+                </table>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
