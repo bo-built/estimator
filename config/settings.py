@@ -148,7 +148,7 @@ APP_USER_SETTINGS = {
     # if false, email address will serve as their primary identifier
     'use_username': True,
     # if false, password strength validation will be bypassed
-    'strict_password_enforcement': True,
+    'strict_password_enforcement': False,
     # password min length
     'password_min_length': 8,
 }

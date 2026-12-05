@@ -3,19 +3,19 @@ document.addEventListener('alpine:init', () => {
         projects: [],
         projectsLoaded: false,
         newProjectError: null,
-        newProject: {name: null, description: null},
+        newProject: { project_name: null, description: null },
         deleteItemModal: null,
-        deleteTarget: {name: null, pk: null},
+        deleteTarget: { project_name: null, pk: null },
 
         resetNewProject() {
-            this.newProject = {name: null, description: null};
-            this. newProjectError = null;
+            this.newProject = { project_name: null, description: null };
+            this.newProjectError = null;
         },
 
         async submitNewProject() {
             this.newProjectError = null;
             const payload = {
-                project_name: this.newProject.name,
+                project_name: this.newProject.project_name,
                 description: this.newProject.description,
             }
             const response = await fetch(this.postUrl, {
@@ -70,7 +70,7 @@ document.addEventListener('alpine:init', () => {
                     this.projects = this.projects.filter(i => i.pk !== item.pk);
                     this.closeDeleteModal();
                 }
-            }  catch (error) {
+            } catch (error) {
                 console.error('Failed to update item:', error);
             }
         },

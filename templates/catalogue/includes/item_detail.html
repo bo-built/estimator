@@ -1,11 +1,13 @@
-<div class="row catalogue_row__item"  x-show="editItem != item">
+<div class="row catalogue_row__item" x-show="editItem != item">
     <div class="col-md-3" x-text="item.name"></div>
     <div class="col-md-2" x-text="item.sku"></div>
     <div class="col-md-2"
-        x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.cost_rate)"></div>
+        x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.cost_rate)">
+    </div>
     <div class="col-md-2" x-text="item.charge_multiplier"></div>
     <div class="col-md-1"
-        x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.charge_rate)"></div>
+        x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.charge_rate)">
+    </div>
     <div class="col-md-1">
         <button class="btn btn-primary btn-sm" @click="setEditItem(item)">Edit</button>
     </div>
@@ -13,7 +15,7 @@
         <button class="btn btn-warning btn-sm" @click="openDeleteModal(item)">Delete</button>
     </div>
 </div>
-<div class="row catalogue_row__item"  x-show="editItem == item">
+<div class="row catalogue_row__item" x-show="editItem == item">
     {% include 'catalogue/includes/item_form.html' with formTarget="editDraft" %}
 </div>
 <hr />

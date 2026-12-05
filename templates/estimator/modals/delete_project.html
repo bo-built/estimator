@@ -10,7 +10,8 @@
             <form>
                 <div class="modal-body">
                     <div>
-                        <strong>Are you sure you want to delete "<span x-text="deleteTarget.name"></span>"?</strong>
+                        <strong>Are you sure you want to delete "<span
+                                x-text="deleteTarget.project_name"></span>"?</strong>
                     </div>
                     <div>
                         <p>This action cannot be undone.
@@ -19,9 +20,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-danger btn-sm"
-                    @click="deleteItem(deleteTarget)">Delete</button>
-                    <button type="button" class="btn btn-primary btn-sm"
-                        @click="closeDeleteModal()">Cancel</button>
+                        @click="deleteItem(deleteTarget)">Delete</button>
+                    <button type="button" class="btn btn-primary btn-sm" @click="closeDeleteModal()">Cancel</button>
                 </div>
             </form>
         </div>

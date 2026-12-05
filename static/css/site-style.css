@@ -22,4 +22,8 @@
   margin-right: 20px;
 }
 
+li.list-group-item div {
+  display: inline-block;
+}
+
 /*# sourceMappingURL=site-style.css.map */

@@ -4,6 +4,8 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from usermanager.views import ProtectedView
 
+from estimator import forms
+
 
 class ProjectLandingPage(ProtectedView):
     def get(self, request):
@@ -21,6 +23,7 @@ class ProjectLandingPage(ProtectedView):
         context = {
             'fetch_url': reverse('estimator_api:project_list'),
             'breadcrumbs': breadcrumbs,
+            'new_project_form': forms.ProjectForm(x_model='newProject'),
         }
         return HttpResponse(template.render(context, request))
 

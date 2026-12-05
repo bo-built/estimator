@@ -1,26 +1,39 @@
 from django.http import HttpResponse
 from django.template import loader
 from django.urls import reverse
+
 from usermanager.views import ProtectedView
 
+from catalogue.forms import EstimableItemQuickForm
 
-class MaterialCatalogue(ProtectedView):
+
+class CatalogueView(ProtectedView):
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        self.template = loader.get_template('catalogue/catalogue.html')
+        self.new_item_form = EstimableItemQuickForm(x_model='newItemDraft')
+        self.edit_item_form = EstimableItemQuickForm(x_model='editDraft')
+
+
+class MaterialCatalogue(CatalogueView):
     def get(self, request):
-        template = loader.get_template('catalogue/catalogue.html')
         context = {
             'fetch_url': reverse('catalogue_api:material_catalogue'),
             'header': 'Materials',
             'unit_name': 'Unit',
+            'new_item_form': self.new_item_form,
+            'edit_item_form': self.edit_item_form,
         }
-        return HttpResponse(template.render(context, request))
+        return HttpResponse(self.template.render(context, request))
 
 
-class WorkCatalogue(ProtectedView):
+class WorkCatalogue(CatalogueView):
     def get(self, request):
-        template = loader.get_template('catalogue/catalogue.html')
         context = {
             'fetch_url': reverse('catalogue_api:work_catalogue'),
             'header': 'Work Type',
             'unit_name': 'Hour',
+            'new_item_form': self.new_item_form,
+            'edit_item_form': self.edit_item_form,
         }
-        return HttpResponse(template.render(context, request))
+        return HttpResponse(self.template.render(context, request))

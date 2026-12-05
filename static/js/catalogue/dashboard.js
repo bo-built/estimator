@@ -9,7 +9,7 @@ document.addEventListener('alpine:init', () => {
         showNewItem: false,
         postUrl: null,
         deleteItemModal: null,
-        deleteTarget: {name: null, pk: null},
+        deleteTarget: { name: null, pk: null },
 
         getBlankItem() {
             return {
@@ -67,7 +67,7 @@ document.addEventListener('alpine:init', () => {
             // Routes the actions to take based on whether it is new or existing
             if (item.pk != 0) {
                 this.cancelEditItem(item);
-            } else{
+            } else {
                 this.showNewItem = false;
                 this.resetNewItemDraft();
             }
@@ -116,20 +116,20 @@ document.addEventListener('alpine:init', () => {
             // Check if the form input for given number has errors
             this.clearErrorDisplays(item);
             let hasErrors = false;
-            if(!item.name?.trim() || this.nameIsDuplicate(item) ) {
+            if (!item.name?.trim() || this.nameIsDuplicate(item)) {
                 item.errors.name = true;
                 hasErrors = true;
             }
-            if(!item.sku?.trim() || this.skuIsDuplicate(item)) {
+            if (!item.sku?.trim() || this.skuIsDuplicate(item)) {
                 item.errors.sku = true;
                 hasErrors = true;
             }
-            if(!validNumber(item.cost_rate)){
+            if (!validNumber(item.cost_rate)) {
                 item.errors.cost_rate = true;
                 hasErrors = true;
 
             }
-            if(!validNumber(item.charge_multiplier)) {
+            if (!validNumber(item.charge_multiplier)) {
                 item.errors.charge_multiplier = true;
                 hasErrors = true;
             }
@@ -142,10 +142,10 @@ document.addEventListener('alpine:init', () => {
             // Routes the actions to take based on whether it is new or existing
 
             let hasErrors = this.checkForErrors(item);
-            if(!hasErrors) {
+            if (!hasErrors) {
                 if (item.pk != 0) {
                     this.saveChangesToEditItem(item);
-                } else{
+                } else {
                     this.createNewItem(item);
                 }
             }
@@ -175,7 +175,7 @@ document.addEventListener('alpine:init', () => {
                     this.catalogue.unshift(data.item);
                     this.resetNewItemDraft();
                 }
-            }  catch (error) {
+            } catch (error) {
                 console.error('Failed to update item:', error);
             }
         },
@@ -203,7 +203,7 @@ document.addEventListener('alpine:init', () => {
                     Object.assign(this.editItem, this.editDraft);
                     this.editItem = null;
                 }
-            }  catch (error) {
+            } catch (error) {
                 console.error('Failed to update item:', error);
             }
         },
@@ -238,7 +238,7 @@ document.addEventListener('alpine:init', () => {
                     this.catalogue = this.catalogue.filter(i => i.pk !== item.pk);
                     this.closeDeleteModal();
                 }
-            }  catch (error) {
+            } catch (error) {
                 console.error('Failed to update item:', error);
             }
         },
