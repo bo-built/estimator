@@ -1,0 +1,21 @@
+<h3>Estimated Work</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Work Type</th>
+            <th>Estimated Hours</th>
+            <th>Cost Rate</th>
+            <th>Charge Rate</th>
+            <th>Estimated Cost</th>
+            <th>Estimated Charge</th>
+            <th>Actual Hours</th>
+            <th>Actual Cost</th>
+            <th>Actual Profit</th>
+        </tr>
+    </thead>
+    <template x-for="item in work" :key="item.pk">
+        <tbody>
+            {% include 'estimator/includes/project_item_row.html' with toggleFunction='toggleWorkItemEdit' draftItem='workItemDraft' %}
+        </tbody>
+    </template>
+</table>

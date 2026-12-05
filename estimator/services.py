@@ -39,14 +39,15 @@ def update_project(project, **kwargs):
 
 @transaction.atomic
 def add_estimate_item_to_project(
-        _class,
-        project,
-        source_item,
-        estimated_quantity,
-        name=None,
-        description=None,
-        cost_rate=None,
-        charge_multiplier=None, ):
+    _class,
+    project,
+    source_item,
+    estimated_quantity,
+    name=None,
+    description=None,
+    cost_rate=None,
+    charge_multiplier=None,
+) -> object:
     estimate_item = _class.objects.create(
         project=project,
         source=source_item,

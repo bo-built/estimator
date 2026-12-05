@@ -102,6 +102,8 @@ class ProjectSerializer(serializers.HyperlinkedModelSerializer):
         fields = [
             'pk',
             'api_url',
+            'materials_api_url',
+            'work_api_url',
             'project_name',
             'description',
             'estimated_charge',

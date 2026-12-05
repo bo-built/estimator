@@ -3,11 +3,26 @@ import csv
 from catalogue.models import MaterialType, WorkType
 
 
+def search_catalogue_items(*, user, model, search_term) -> list:
+    # TODO write test
+    search_term = search_term.strip().lower()
+
+    if len(search_term) < 3:
+        return []
+
+    queryset = model.objects.filter(user=user)
+    results = queryset.filter(
+        name__icontains=search_term
+    ).order_by('name')
+
+    return results
+
+
 def preload_materials_catalogue(*, user, flush=False, replace=True):
     if flush:
         MaterialType.objects.filter(user=user).all().delete()
 
-    with open("data/material-catalogue-starter.csv", mode="r", newline="", encoding="utf-8") as file:
+    with open("data/material-catalogue-starter.csv", mode="r", newline="", encoding="utf-8") as file:  # noqa
         reader = csv.DictReader(file)
         lines = list(reader)
         for line in lines:

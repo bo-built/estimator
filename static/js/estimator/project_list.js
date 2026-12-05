@@ -31,7 +31,7 @@ document.addEventListener('alpine:init', () => {
 
             if (!response.ok) {
                 console.error('Validation errors:', data);
-                this.newProjectError = data.message;
+                this.newProjectError = Object.values(data.message).flat();
                 return;
             } else {
                 // TODO: insert alphabetically

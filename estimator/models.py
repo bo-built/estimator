@@ -43,6 +43,14 @@ class Project(models.Model):
     def api_url(self):
         return reverse('estimator_api:project_detail', kwargs={'project_pk': self.pk})
 
+    @property
+    def materials_api_url(self):
+        return reverse('estimator_api:project_materials', kwargs={'project_pk': self.pk})
+
+    @property
+    def work_api_url(self):
+        return reverse('estimator_api:project_work', kwargs={'project_pk': self.pk})
+
     def set_calculated_totals(self, save=False):
         self.set_estimated_charge()
         self.set_estimated_cost()

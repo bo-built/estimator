@@ -7,46 +7,38 @@
 {% block page_content %}
 
 <div x-data="pageApp" x-init="initApp('{{fetch_url}}')">
-    <div class="col-12" id="projects_loader" x-show="!projectLoaded">
-        <div class="spinner-border text-info" role="status">
-            <span class="visually-hidden"></span>
-        </div>
-    </div>
-
-    <div class="col-12" id="projects_loader" x-show="projectLoaded">
-        <div class="card border-info mb-3" style="margin-top: 35px;">
-            <div class="card-header">
-                <div class="row">
-                    <div class="col-8">Project Details</div>
-                    <div class="col-4">
-                        <button class="btn btn-info btn-sm float-end" x-show="!editDetails"
-                            @click="editDetails = true">Edit</button>
-                        <button class="btn btn-warning btn-sm float-end" x-show="editDetails"
-                            @click="cancelEdit()">Cancel</button>
-                    </div>
-                </div>
-            </div>
-            <div class="card-body" x-show="!editDetails">
-                <h2 x-text="project.project_name"></h2>
-                <p x-text="project.description"></p>
-            </div>
-            <div class="card-body" x-show="editDetails">
-                <div class="alert alert-danger" x-show="editProjectErrors.length > 0">
-                    <strong>Please correct the following errors:</strong>
-                    <ul>
-                        <template x-for="error in editProjectErrors">
-                            <li x-text="error"></li>
-                        </template>
-                    </ul>
-                </div>
-                <form method="POST" @submit.prevent="updateProjectDetails()">
-                    {% csrf_token %}
-                    {{ edit_form.as_p }}
-                    <button type="submit" class="btn btn-primary btn-sm float-end">Save</button>
-                </form>
+    <div x-show="!projectLoaded || !materialLoaded || !workLoaded">
+        <div class="col-12" id="projects_loader">
+            <div class="spinner-border text-info" role="status">
+                <span class="visually-hidden"></span>
             </div>
         </div>
     </div>
+    <div x-show="projectLoaded && materialLoaded && workLoaded">
+        <div class="row" id="project_details">
+            {% include 'estimator/includes/project_detail_box.html' %}
+        </div> <!-- end project details row -->
+        <div class="row">
+            <div class="col-12">
+                <h3>Financial Overview</h3>
+            </div>
+        </div>
+        <div class="row" id="project_financial_summary">
+            <div class="col-md-5">
+                {% include 'estimator/includes/projct_estimate_summary.html' %}
+            </div>
+            <div class="col-md-2"></div>
+            <div class="col-md-5">
+                {% include 'estimator/includes/project_realized_summary.html' %}
+            </div>
+        </div> <!-- end project financial summary row -->
+        <div id="materials">
+            {% include 'estimator/includes/project_materials_table.html' %}
+        </div> <!-- end materials container -->
+        <div id="work">
+            {% include 'estimator/includes/project_work_table.html' %}
+        </div>
+    </div> <!-- end project loaded container -->
 </div>
 
 {% endblock %}

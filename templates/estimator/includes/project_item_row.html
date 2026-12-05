@@ -1,0 +1,19 @@
+<tr x-show="{{draftItem}}.pk !== item.pk" @click="{{toggleFunction}}(item)" class="cursor-pointer hover:bg-gray-100">
+    <td x-text="item.name"></td>
+    <td x-text="item.estimated_quantity"></td>
+    <td x-text="item.cost_rate"></td>
+    <td x-text="item.charge_multiplier"></td>
+    <td x-text="item.estimated_cost"></td>
+    <td x-text="item.estimated_charge"></td>
+    <td x-text="item.actual_quantity"></td>
+    <td x-text="item.realized_cost"></td>
+    <td x-text="item.realized_profit"></td>
+</tr>
+<tr x-show="{{draftItem}}.pk === item.pk" @click="{{toggleFunction}}(item)" class="cursor-pointer hover:bg-gray-100">
+    <td x-text="item.name"></td>
+    {% if draftItem == 'materialItemDraft' %}
+    {{ edit_material_item_form.as_table }}
+    {% else %}
+    {{ edit_work_item_form.as_table }}
+    {% endif %}
+</tr>

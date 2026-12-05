@@ -20,4 +20,14 @@ urlpatterns = [
         api_views.DeleteProjectApi.as_view(),
         name='delete_project',
     ),
+    path(
+        'estimator/api/project/<int:project_pk>/materials/',
+        api_views.ProjectMaterialEstimateApi.as_view(),
+        name='project_materials',
+    ),
+    path(
+        'estimator/api/project/<int:project_pk>/work/',
+        api_views.ProjectWorkEstimateApi.as_view(),
+        name='project_work',
+    ),
 ]

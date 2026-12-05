@@ -57,5 +57,7 @@ class ProjectDetailPage(ProtectedView):
             'edit_form': forms.ProjectForm(x_model='editDraft'),
             'fetch_url': project.api_url,
             'breadcrumbs': breadcrumbs,
+            'edit_work_item_form': forms.EstimateItemForm(x_model='workItemDraft'),
+            'edit_material_item_form': forms.EstimateItemForm(x_model='materialItemDraft'),
         }
         return HttpResponse(template.render(context, request))

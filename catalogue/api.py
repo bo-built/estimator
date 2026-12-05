@@ -5,7 +5,7 @@ from rest_framework import status
 from estimator.api_utils import AuthenticatedApiView
 
 from catalogue.models import WorkType, MaterialType
-from catalogue import serializers
+from catalogue import serializers, services
 
 
 class CatalogueItemApi(AuthenticatedApiView):
@@ -20,7 +20,15 @@ class CatalogueItemApi(AuthenticatedApiView):
     def get(self, request):
         """ Lists all catalogue [type] items for requesting user
         """
-        items = self.queryset.all()
+        if request.GET.get('search'):
+            items = services.search_catalogue_items(
+                user=request.user,
+                search_term=request.GET.get('search'),
+                model=self.model
+            )
+        else:
+            items = self.queryset.all()
+
         serializer = self.serializer_class(items, many=True)
 
         return Response(serializer.data)

@@ -1,0 +1,21 @@
+<h3>Estimated Materials</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Material</th>
+            <th>Estimated Quantity</th>
+            <th>Cost / Unit</th>
+            <th>Charge Rate</th>
+            <th>Estimated Cost</th>
+            <th>Estimated Charge</th>
+            <th>Actual Quantity</th>
+            <th>Actual Cost</th>
+            <th>Actual Profit</th>
+        </tr>
+    </thead>
+    <template x-for="item in materials" :key="item.pk">
+        <tbody>
+            {% include 'estimator/includes/project_item_row.html' with toggleFunction='toggleMaterialItemEdit' draftItem='materialItemDraft' %}
+        </tbody>
+    </template>
+</table>

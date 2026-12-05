@@ -3,8 +3,10 @@ from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 
+from catalogue.models import WorkType, MaterialType
+
 from estimator.api_utils import AuthenticatedApiView
-from estimator.models import Project
+from estimator.models import Project, MaterialItemEstimate, WorkItemEstimate
 from estimator import serializers
 
 from estimator import services
@@ -18,7 +20,7 @@ class ProjectApi(AuthenticatedApiView):
                 user=request.user,
                 pk=project_pk
             )
-            serializer = serializers.ProjectDetailSerializer(project)
+            serializer = serializers.ProjectSerializer(project)
         else:
             projects = request.user.project_set.all()
             serializer = serializers.ProjectSerializer(projects, many=True)
@@ -132,3 +134,83 @@ class DeleteProjectApi(AuthenticatedApiView):
                 'deleted_project_pk': project_pk,
             }
         )
+
+
+class ProjectEstimateItemApi(AuthenticatedApiView):
+    def setup(self, request, project_pk):
+        super().setup(request)
+        self.source_model = None
+        self.model = None
+        self.serializer = None
+
+        self.project = get_object_or_404(
+            Project,
+            user=request.user,
+            pk=project_pk
+        )
+
+    def get(self, request, project_pk):
+        estimate_items = self.model.objects.filter(project=self.project)
+        serializer = self.serializer(estimate_items, many=True)
+        return Response(serializer.data)
+
+    def post(self, request, project_pk):
+
+        serializer = self.serializer(
+            data=request.data.get('estimate_item'),
+            partial=True
+        )
+
+        source_item = get_object_or_404(
+            self.source_model,
+            user=request.user,
+            pk=request.data.get('source_item_pk')
+        )
+
+        if serializer.is_valid():
+            try:
+                new_estimate_item = services.add_estimate_item_to_project(
+                    _class=self.model,
+                    project=self.project,
+                    source_item=source_item,
+                    estimated_quantity=serializer.validated_data.get('estimated_quantity'),
+                    name=serializer.validated_data.get('name'),
+                    description=serializer.validated_data.get('description'),
+                    cost_rate=serializer.validated_data.get('cost_rate'),
+                    charge_multiplier=serializer.validated_data.get('charge_multiplier')
+                )
+
+                return_serializer = self.serializer(new_estimate_item)
+
+                return Response(
+                    {
+                        'status': 'Ok',
+                        'message': 'Estimate item added to project',
+                        'estimate_item': return_serializer.data,
+                    }
+                )
+
+            except Exception as exc:  # noqa TO DO
+                return Response(
+                    {
+                        'status': 'error',
+                        'message': 'POST error',
+                    },
+                    status=status.HTTP_418_IM_A_TEAPOT
+                )
+
+
+class ProjectMaterialEstimateApi(ProjectEstimateItemApi):
+    def setup(self, request, project_pk):
+        super().setup(request, project_pk)
+        self.source_model = MaterialType
+        self.model = MaterialItemEstimate
+        self.serializer = serializers.MaterialItemEstimateSerializer
+
+
+class ProjectWorkEstimateApi(ProjectEstimateItemApi):
+    def setup(self, request, project_pk):
+        super().setup(request, project_pk)
+        self.source_model = WorkType
+        self.model = WorkItemEstimate
+        self.serializer = serializers.WorkItemEstimateSerializer

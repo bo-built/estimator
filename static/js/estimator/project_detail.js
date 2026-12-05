@@ -2,14 +2,36 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('pageApp', () => ({
         project: null,
         projectLoaded: false,
+        materialLoaded: false,
+        workLoaded: false,
         editDetails: false,
         editDraft: null,
         editProjectErrors: [],
+        materials: [],
+        work: [],
+        workItemDraft: { pk: 0 },
+        materialItemDraft: { pk: 0 },
 
         cancelEdit() {
             this.editDraft = clone(this.project);
             this.editDetails = false;
             this.editProjectErrors = [];
+        },
+
+        toggleWorkItemEdit(item) {
+            if (this.workItemDraft.pk === item.pk) {
+                this.workItemDraft = { pk: 0 };
+            } else {
+                this.workItemDraft = clone(item);
+            }
+        },
+
+        toggleMaterialItemEdit(item) {
+            if (this.materialItemDraft.pk === item.pk) {
+                this.materialItemDraft = { pk: 0 };
+            } else {
+                this.materialItemDraft = clone(item);
+            }
         },
 
         async updateProjectDetails() {
@@ -43,12 +65,31 @@ document.addEventListener('alpine:init', () => {
         async initApp(fetchUrl) {
             this.postUrl = fetchUrl;
             try {
-                const response = await fetch(fetchUrl);
-                this.project = await response.json();
+                const projectResponse = await fetch(fetchUrl);
+                this.project = await projectResponse.json();
                 this.editDraft = clone(this.project);
+
             } catch (error) {
                 console.error('Error fetching projects data:', error);
             } finally {
+                try {
+                    const materialsResponse = await fetch(this.project.materials_api_url);
+                    this.materials = await materialsResponse.json();
+                } catch (error) {
+                    console.error('Error fetching materials data:', error);
+                } finally {
+                    this.materialLoaded = true;
+                }
+
+                try {
+                    const workResponse = await fetch(this.project.work_api_url);
+                    this.work = await workResponse.json();
+                } catch (error) {
+                    console.error('Error fetching work data:', error);
+                } finally {
+                    this.workLoaded = true;
+                }
+
                 this.projectLoaded = true;
             }
         }
