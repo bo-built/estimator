@@ -3,11 +3,22 @@ from django.db import transaction
 from estimator.models import Project, WorkAggregate, MaterialAggregate
 
 
+def project_name_is_unique(*, user, project_name, exclude_project=None) -> bool:
+    # TODO write test
+    queryset = Project.objects.filter(
+        user=user,
+        project_name__iexact=project_name.lower().strip()
+    )
+    if exclude_project:
+        queryset = queryset.exclude(pk=exclude_project.pk)
+    return not queryset.exists()
+
+
 @transaction.atomic
 def create_project(user, project_name, description=None):
     project = Project.objects.create(
         user=user,
-        project_name=project_name,
+        project_name=project_name.strip(),
         description=description
     )
     WorkAggregate.objects.create(project=project)

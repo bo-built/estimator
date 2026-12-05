@@ -27,16 +27,22 @@ class ProjectApi(AuthenticatedApiView):
         )
 
     def post(self, request):
-        project_name = request.data.get('project_name')
-        description = request.data.get('description')
-        if not project_name:
+        serializer = serializers.ProjectInfoSerializer(
+            data=request.data,
+            context={'user': request.user}
+        )
+        if not serializer.is_valid():
             return Response(
                 {
                     'status': 'error',
-                    'message': "Data missing - supply a 'project_name'",
+                    'message': serializer.errors,
                 },
                 status=status.HTTP_400_BAD_REQUEST
             )
+
+        project_name = serializer.validated_data.get('project_name')
+        description = serializer.validated_data.get('description')
+
         try:
             project = services.create_project(
                 user=request.user,
@@ -65,6 +71,51 @@ class ProjectApi(AuthenticatedApiView):
                     'message': 'POST error',
                 },
                 status=status.HTTP_418_IM_A_TEAPOT
+            )
+
+    def patch(self, request, project_pk=None):
+        project = get_object_or_404(
+            Project,
+            user=request.user,
+            pk=project_pk
+        )
+        serializer = serializers.ProjectInfoSerializer(
+            data=request.data,
+            context={'user': request.user, 'project': project},
+            partial=True
+        )
+        if not serializer.is_valid():
+            return Response(
+                {
+                    'status': 'error',
+                    'message': serializer.errors,
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        project_name = serializer.validated_data.get('project_name')
+        description = serializer.validated_data.get('description')
+
+        try:
+            project = services.update_project(
+                project=project,
+                project_name=project_name,
+                description=description
+            )
+            serializer = serializers.ProjectSerializer(project)
+            return Response(
+                {
+                    'status': 'Ok',
+                    'project': serializer.data,
+                }
+            )
+        except IntegrityError:
+            return Response(
+                {
+                    'status': 'error',
+                    'message': 'project_name must be unique',
+                },
+                status=status.HTTP_400_BAD_REQUEST
             )
 
 

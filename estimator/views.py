@@ -54,6 +54,7 @@ class ProjectDetailPage(ProtectedView):
 
         context = {
             'project': project,
+            'edit_form': forms.ProjectForm(x_model='editDraft'),
             'fetch_url': project.api_url,
             'breadcrumbs': breadcrumbs,
         }

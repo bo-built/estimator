@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from estimator import services
+
 from estimator.models import (
     Project,
     WorkItemEstimate,
@@ -109,3 +111,20 @@ class ProjectSerializer(serializers.HyperlinkedModelSerializer):
             'estimated_profit',
             'realized_profit',
         ]
+
+
+class ProjectInfoSerializer(serializers.Serializer):
+    pk = serializers.IntegerField(read_only=True, required=False)
+    project_name = serializers.CharField(max_length=150, required=True)
+    description = serializers.CharField(max_length=1000, required=True)
+
+    def validate_project_name(self, value):
+        if not services.project_name_is_unique(
+            user=self.context.get("user"),
+            project_name=value,
+            exclude_project=self.context.get("project")
+        ):
+            raise serializers.ValidationError(
+                "A project in your user space with this name already exists."
+            )
+        return value
