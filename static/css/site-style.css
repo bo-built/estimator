@@ -26,4 +26,8 @@ li.list-group-item div {
   display: inline-block;
 }
 
+ol.breadcrumb {
+  margin-bottom: 35px;
+}
+
 /*# sourceMappingURL=site-style.css.map */

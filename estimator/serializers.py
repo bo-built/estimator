@@ -37,6 +37,7 @@ class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
         fields = [
             'pk',
             'api_url',
+            'estimate_type',
             'name',
             'description',
             'estimated_quantity',
@@ -120,6 +121,11 @@ class ProjectInfoSerializer(serializers.Serializer):
     pk = serializers.IntegerField(read_only=True, required=False)
     project_name = serializers.CharField(max_length=150, required=True)
     description = serializers.CharField(max_length=1000, required=True)
+    invoiced_charge = serializers.DecimalField(
+        max_digits=8,
+        decimal_places=2,
+        required=False
+    )
 
     def validate_project_name(self, value):
         if not services.project_name_is_unique(

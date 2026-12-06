@@ -20,7 +20,7 @@ class Project(models.Model):
         max_digits=10,
         decimal_places=2,
         blank=True,
-        null=True
+        default=0,
     )
 
     estimated_cost = models.DecimalField(max_digits=10, decimal_places=2, default=0)
@@ -127,6 +127,10 @@ class WorkItemEstimate(EstimatableCalculationModel):
     )
 
     @property
+    def estimate_type(self):
+        return 'work'
+
+    @property
     def api_url(self):
         return reverse(
             'estimator_api:project_work_detail',
@@ -144,6 +148,10 @@ class MaterialItemEstimate(EstimatableCalculationModel):
         null=True,
         on_delete=models.SET_NULL
     )
+
+    @property
+    def estimate_type(self):
+        return 'material'
 
     @property
     def api_url(self):

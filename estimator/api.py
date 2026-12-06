@@ -97,12 +97,17 @@ class ProjectApi(AuthenticatedApiView):
 
         project_name = serializer.validated_data.get('project_name')
         description = serializer.validated_data.get('description')
+        invoiced_charge = serializer.validated_data.get(
+            'invoiced_charge',
+            project.invoiced_charge
+        )
 
         try:
             project = services.update_project(
                 project=project,
                 project_name=project_name,
-                description=description
+                description=description,
+                invoiced_charge=invoiced_charge,
             )
             serializer = serializers.ProjectSerializer(project)
             return Response(

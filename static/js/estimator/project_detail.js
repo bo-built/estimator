@@ -10,27 +10,41 @@ document.addEventListener('alpine:init', () => {
         editProjectErrors: [],
         materials: [],
         work: [],
-        workItemDraft: { pk: 0 },
-        materialItemDraft: { pk: 0 },
+        estimateItemDraft: {},
 
-        toggleWorkItemEdit(item) {
-            if (this.workItemDraft.pk === item.pk) {
-                this.workItemDraft = { pk: 0 };
+        estimateItemRowStyle(item) {
+            if (this.itemIsBeingEdited(item)) {
+                return '';
             } else {
-                this.workItemDraft = clone(item);
+                if (item.realized_cost > item.estimated_cost) {
+                    return 'background-color: #f8d7da;'; // Bootstrap danger background color
+                } else if (item.realized_cost <= item.estimated_cost) {
+                    return 'background-color: #d4edda;'; // Bootstrap success background color
+                } else {
+                    return '';
+                }
             }
         },
 
-        toggleMaterialItemEdit(item) {
-            if (this.materialItemDraft.pk === item.pk) {
-                this.materialItemDraft = { pk: 0 };
+        resetEstimateItemDraft() {
+            this.estimateItemDraft = { pk: 0, estimate_type: '', api_url: '' };
+        },
+
+        itemIsBeingEdited(item) {
+            return this.estimateItemDraft.pk === item.pk &&
+                this.estimateItemDraft.estimate_type === item.estimate_type;
+        },
+
+        toggleEstimateItemEdit(item) {
+            if (this.estimateItemDraft.pk === item.pk) {
+                this.resetEstimateItemDraft();
             } else {
-                this.materialItemDraft = clone(item);
+                this.estimateItemDraft = clone(item);
             }
         },
 
-        async updateMaterialItem(item) {
-            let payload = clone(item);
+        async updateEstimateItem(item) {
+            let payload = clone(this.estimateItemDraft);
             try {
                 const response = await fetch(item.api_url, {
                     method: 'PATCH',
@@ -50,7 +64,7 @@ document.addEventListener('alpine:init', () => {
                     const projectResponse = await fetch(this.projectApiUrl);
                     this.project = await projectResponse.json();
                     Object.assign(item, payload);
-                    this.materialItemDraft = { pk: 0 };
+                    this.resetEstimateItemDraft();
                 }
             } catch (error) {
                 console.error('Failed to update item:', error);
@@ -83,7 +97,7 @@ document.addEventListener('alpine:init', () => {
                     this.editProjectErrors = Object.values(data.message).flat();
                     return;
                 } else {
-                    Object.assign(this.project, this.editDraft);
+                    Object.assign(this.project, data.project);
                     this.editDetails = false;
                 }
             } catch (error) {
@@ -92,6 +106,7 @@ document.addEventListener('alpine:init', () => {
         },
 
         async initApp(fetchUrl) {
+            this.resetEstimateItemDraft();
             this.projectApiUrl = fetchUrl;
             try {
                 const projectResponse = await fetch(this.projectApiUrl);

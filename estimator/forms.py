@@ -1,26 +1,40 @@
 from django import forms
 
 
-class ProjectForm(forms.Form):
+class XModelForm(forms.Form):
     def __init__(self, x_model, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.x_model = x_model
         for key, field in self.fields.items():
             field.widget.attrs['class'] = 'form-control'
             field.widget.attrs['autocomplete'] = 'off'
-            field.widget.attrs['required'] = True
             self.fields[key].widget.attrs['x-model'] = f'{self.x_model}.{key}'
 
+
+class ProjectInitForm(XModelForm):
+
     project_name = forms.CharField(
+        required=True,
         widget=forms.TextInput(attrs={
             'placeholder': 'Enter project name',
         })
     )
 
     description = forms.CharField(
+        required=True,
         widget=forms.Textarea(attrs={
             'placeholder': 'Enter project description',
             'rows': 3,
+        })
+    )
+
+
+class ProjectEditForm(ProjectInitForm):
+
+    invoiced_charge = forms.DecimalField(
+        required=False,
+        widget=forms.NumberInput(attrs={
+            'placeholder': 'Enter final invoiced amount',
         })
     )
 

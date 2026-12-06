@@ -1,32 +1,44 @@
-<div class="col-12">
-    <div class="card border-info mb-3" style="margin-top: 35px;">
-        <div class="card-header">
-            <div class="row">
-                <div class="col-8">Project Details</div>
-                <div class="col-4">
-                    <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
-                    <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
-                </div>
+<div class="card border-info mb-3">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-8">Project Details</div>
+            <div class="col-4">
+                <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
+                <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
             </div>
         </div>
-        <div class="card-body" x-show="!editDetails">
+    </div>
+
+    <div x-show="!editDetails"> <!-- Static view -->
+        <div class="card-body">
             <h2 x-text="project.project_name"></h2>
             <p x-text="project.description"></p>
         </div>
-        <div class="card-body" x-show="editDetails">
-            <div class="alert alert-danger" x-show="editProjectErrors.length > 0">
-                <strong>Please correct the following errors:</strong>
-                <ul>
-                    <template x-for="error in editProjectErrors">
-                        <li x-text="error"></li>
-                    </template>
-                </ul>
+        <div class="card-footer">
+            <div style="text-align: right;">
+                Invoiced Amount: $<span x-text="project.invoiced_charge"></span>
             </div>
-            <form method="POST" @submit.prevent="updateProjectDetails()">
+        </div>
+    </div> <!-- /Static view -->
+
+    <div x-show="editDetails"> <!-- Edit view -->
+        <form method="POST" @submit.prevent="updateProjectDetails()">
+            <div class="card-body">
+                <div class="alert alert-danger" x-show="editProjectErrors.length > 0">
+                    <strong>Please correct the following errors:</strong>
+                    <ul>
+                        <template x-for="error in editProjectErrors">
+                            <li x-text="error"></li>
+                        </template>
+                    </ul>
+                </div>
                 {% csrf_token %}
                 {{ edit_form.as_p }}
-                <button type="submit" class="btn btn-primary btn-sm float-end">Save</button>
-            </form>
-        </div>
-    </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary btn-sm">Save</button>
+            </div>
+        </form>
+    </div> <!-- /Edit view -->
 </div>

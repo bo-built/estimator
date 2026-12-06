@@ -23,7 +23,7 @@ class ProjectLandingPage(ProtectedView):
         context = {
             'fetch_url': reverse('estimator_api:project_list'),
             'breadcrumbs': breadcrumbs,
-            'new_project_form': forms.ProjectForm(x_model='newProject'),
+            'new_project_form': forms.ProjectInitForm(x_model='newProject'),
         }
         return HttpResponse(template.render(context, request))
 
@@ -54,10 +54,9 @@ class ProjectDetailPage(ProtectedView):
 
         context = {
             'project': project,
-            'edit_form': forms.ProjectForm(x_model='editDraft'),
+            'edit_form': forms.ProjectEditForm(x_model='editDraft'),
             'fetch_url': project.api_url,
             'breadcrumbs': breadcrumbs,
-            'edit_work_item_form': forms.EstimateItemForm(x_model='workItemDraft'),
-            'edit_material_item_form': forms.EstimateItemForm(x_model='materialItemDraft'),
+            'edit_item_form': forms.EstimateItemForm(x_model='estimateItemDraft'),
         }
         return HttpResponse(template.render(context, request))

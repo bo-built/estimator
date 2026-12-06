@@ -16,22 +16,14 @@
     </div>
     <div x-show="projectLoaded && materialLoaded && workLoaded">
         <div class="row" id="project_details">
-            {% include 'estimator/includes/project_detail_box.html' %}
+            <div class="col-6">
+                {% include 'estimator/includes/project_detail_box.html' %}
+            </div>
+            <div class="col-1"></div>
+            <div class="col-5">
+                {% include 'estimator/includes/project_finance_summary.html' %}
+            </div>
         </div> <!-- end project details row -->
-        <div class="row">
-            <div class="col-12">
-                <h3>Financial Overview</h3>
-            </div>
-        </div>
-        <div class="row" id="project_financial_summary">
-            <div class="col-md-5">
-                {% include 'estimator/includes/projct_estimate_summary.html' %}
-            </div>
-            <div class="col-md-2"></div>
-            <div class="col-md-5">
-                {% include 'estimator/includes/project_realized_summary.html' %}
-            </div>
-        </div> <!-- end project financial summary row -->
         <div id="materials">
             {% include 'estimator/includes/project_materials_table.html' %}
         </div> <!-- end materials container -->

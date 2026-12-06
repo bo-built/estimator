@@ -1,21 +1,26 @@
 <table class="table">
     <thead>
         <tr>
-            <th colspan="6">Estimate Summary</th>
+            <td></td>
+            <th>Estimated</th>
+            <th>Realized</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <th>Estimated Charges:</th>
+            <th>Charges:</th>
             <td x-text="project.estimated_charge"></td>
+            <td x-text="project.invoiced_charge"></td>
         </tr>
         <tr>
-            <th>Estimated Costs:</th>
+            <th>Costs:</th>
             <td x-text="project.estimated_cost"></td>
+            <td x-text="project.realized_cost"></td>
         </tr>
         <tr>
-            <th>Estimated Profit:</th>
+            <th>Profit:</th>
             <td x-text="project.estimated_profit"></td>
+            <td x-text="project.realized_profit"></td>
         </tr>
     </tbody>
 </table>
