@@ -36,6 +36,7 @@ class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         fields = [
             'pk',
+            'api_url',
             'name',
             'description',
             'estimated_quantity',

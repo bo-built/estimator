@@ -67,7 +67,7 @@ def add_estimate_item_to_project(
 
 
 @transaction.atomic
-def update_project_estimate_item(estimate_item, **kwargs):
+def update_project_estimate_item(estimate_item, **kwargs) -> object:
     for key, value in kwargs.items():
         setattr(estimate_item, key, value)
     estimate_item.update_calculations()
@@ -80,7 +80,7 @@ def update_project_estimate_item(estimate_item, **kwargs):
 
 
 @transaction.atomic
-def remove_estimate_item_from_project(estimate_item):
+def remove_estimate_item_from_project(estimate_item) -> Project:
     project = estimate_item.project
     estimate_item.delete()
     project.workaggregate.aggregate_values()

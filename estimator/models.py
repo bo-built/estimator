@@ -126,6 +126,16 @@ class WorkItemEstimate(EstimatableCalculationModel):
         on_delete=models.SET_NULL
     )
 
+    @property
+    def api_url(self):
+        return reverse(
+            'estimator_api:project_work_detail',
+            kwargs={
+                'project_pk': self.project.pk,
+                'item_pk': self.pk,
+            }
+        )
+
 
 class MaterialItemEstimate(EstimatableCalculationModel):
     source = models.ForeignKey(
@@ -134,3 +144,13 @@ class MaterialItemEstimate(EstimatableCalculationModel):
         null=True,
         on_delete=models.SET_NULL
     )
+
+    @property
+    def api_url(self):
+        return reverse(
+            'estimator_api:project_material_detail',
+            kwargs={
+                'project_pk': self.project.pk,
+                'item_pk': self.pk,
+            }
+        )

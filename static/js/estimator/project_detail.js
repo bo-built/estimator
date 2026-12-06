@@ -1,22 +1,17 @@
 document.addEventListener('alpine:init', () => {
     Alpine.data('pageApp', () => ({
-        project: null,
+        project: {},
+        projectApiUrl: null,
         projectLoaded: false,
         materialLoaded: false,
         workLoaded: false,
         editDetails: false,
-        editDraft: null,
+        editDraft: {},
         editProjectErrors: [],
         materials: [],
         work: [],
         workItemDraft: { pk: 0 },
         materialItemDraft: { pk: 0 },
-
-        cancelEdit() {
-            this.editDraft = clone(this.project);
-            this.editDetails = false;
-            this.editProjectErrors = [];
-        },
 
         toggleWorkItemEdit(item) {
             if (this.workItemDraft.pk === item.pk) {
@@ -32,6 +27,40 @@ document.addEventListener('alpine:init', () => {
             } else {
                 this.materialItemDraft = clone(item);
             }
+        },
+
+        async updateMaterialItem(item) {
+            let payload = clone(item);
+            try {
+                const response = await fetch(item.api_url, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.error('Validation errors:', data);
+                    return;
+                } else {
+                    const projectResponse = await fetch(this.projectApiUrl);
+                    this.project = await projectResponse.json();
+                    Object.assign(item, payload);
+                    this.materialItemDraft = { pk: 0 };
+                }
+            } catch (error) {
+                console.error('Failed to update item:', error);
+            }
+        },
+
+        cancelEditProjectDetail() {
+            this.editDraft = clone(this.project);
+            this.editDetails = false;
+            this.editProjectErrors = [];
         },
 
         async updateProjectDetails() {
@@ -63,9 +92,9 @@ document.addEventListener('alpine:init', () => {
         },
 
         async initApp(fetchUrl) {
-            this.postUrl = fetchUrl;
+            this.projectApiUrl = fetchUrl;
             try {
-                const projectResponse = await fetch(fetchUrl);
+                const projectResponse = await fetch(this.projectApiUrl);
                 this.project = await projectResponse.json();
                 this.editDraft = clone(this.project);
 

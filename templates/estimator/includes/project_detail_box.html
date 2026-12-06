@@ -4,10 +4,8 @@
             <div class="row">
                 <div class="col-8">Project Details</div>
                 <div class="col-4">
-                    <button class="btn btn-info btn-sm float-end" x-show="!editDetails"
-                        @click="editDetails = true">Edit</button>
-                    <button class="btn btn-warning btn-sm float-end" x-show="editDetails"
-                        @click="cancelEdit()">Cancel</button>
+                    <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
+                    <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-<tr x-show="{{draftItem}}.pk !== item.pk" @click="{{toggleFunction}}(item)" class="cursor-pointer hover:bg-gray-100">
+<tr x-show="{{draftItem}}.pk !== item.pk">
     <td x-text="item.name"></td>
     <td x-text="item.estimated_quantity"></td>
     <td x-text="item.cost_rate"></td>
@@ -8,12 +8,28 @@
     <td x-text="item.actual_quantity"></td>
     <td x-text="item.realized_cost"></td>
     <td x-text="item.realized_profit"></td>
+    <td>
+        <button class="btn btn-sm btn-outline-primary" @click="{{toggleFunction}}(item)">
+            Edit
+        </button>
+    </td>
 </tr>
-<tr x-show="{{draftItem}}.pk === item.pk" @click="{{toggleFunction}}(item)" class="cursor-pointer hover:bg-gray-100">
+<tr x-show="{{draftItem}}.pk === item.pk">
     <td x-text="item.name"></td>
     {% if draftItem == 'materialItemDraft' %}
     {{ edit_material_item_form.as_table }}
     {% else %}
     {{ edit_work_item_form.as_table }}
     {% endif %}
+    <td>
+        <div>
+            <button class="btn btn-sm btn-outline-success" @click="updateEstimateItem(item)">
+                Save
+            </button>
+        </div>
+        <div <button class="btn btn-sm btn-outline-primary" @click="{{toggleFunction}}(item)">
+            Cancel
+            </button>
+        </div>
+    </td>
 </tr>

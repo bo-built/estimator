@@ -31,8 +31,8 @@ class EstimateItemForm(forms.Form):
         self.x_model = x_model
         self.template_name_table = 'forms/form_row_inputs.html'
         for key, field in self.fields.items():
-            field.widget.attrs['class'] = 'form-control'
             field.widget.attrs['autocomplete'] = 'off'
+            field.widget.attrs['style'] = 'width: 70px!important;'
             self.fields[key].widget.attrs['x-model'] = f'{self.x_model}.{key}'
 
     estimated_quantity = forms.DecimalField(

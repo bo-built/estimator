@@ -137,7 +137,7 @@ class DeleteProjectApi(AuthenticatedApiView):
 
 
 class ProjectEstimateItemApi(AuthenticatedApiView):
-    def setup(self, request, project_pk):
+    def setup(self, request, project_pk, item_pk=None):
         super().setup(request)
         self.source_model = None
         self.model = None
@@ -149,10 +149,52 @@ class ProjectEstimateItemApi(AuthenticatedApiView):
             pk=project_pk
         )
 
-    def get(self, request, project_pk):
-        estimate_items = self.model.objects.filter(project=self.project)
-        serializer = self.serializer(estimate_items, many=True)
-        return Response(serializer.data)
+    def get(self, request, project_pk, item_pk=None):
+        if item_pk:
+            estimate_item = get_object_or_404(
+                self.model,
+                project=self.project,
+                pk=item_pk
+            )
+            serializer = self.serializer(estimate_item)
+            return Response(serializer.data)
+        else:
+            estimate_items = self.model.objects.filter(project=self.project)
+            serializer = self.serializer(estimate_items, many=True)
+            return Response(serializer.data)
+
+    def patch(self, request, project_pk, item_pk):
+        estimate_item = get_object_or_404(
+            self.model,
+            project=self.project,
+            pk=item_pk
+        )
+        serializer = self.serializer(
+            data=request.data,
+            partial=True
+        )
+        if serializer.is_valid():
+            # todo: try/catch
+            updated_item = services.update_project_estimate_item(
+                estimate_item,
+                **serializer.validated_data
+            )
+            return_serializer = self.serializer(updated_item)
+            return Response(
+                {
+                    'status': 'Ok',
+                    'message': 'Estimate item updated',
+                    'estimate_item': return_serializer.data,
+                }
+            )
+        else:
+            return Response(
+                {
+                    'status': 'error',
+                    'message': serializer.errors,
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
     def post(self, request, project_pk):
 
@@ -201,16 +243,16 @@ class ProjectEstimateItemApi(AuthenticatedApiView):
 
 
 class ProjectMaterialEstimateApi(ProjectEstimateItemApi):
-    def setup(self, request, project_pk):
-        super().setup(request, project_pk)
+    def setup(self, request, project_pk, item_pk=None):
+        super().setup(request, project_pk, item_pk)
         self.source_model = MaterialType
         self.model = MaterialItemEstimate
         self.serializer = serializers.MaterialItemEstimateSerializer
 
 
 class ProjectWorkEstimateApi(ProjectEstimateItemApi):
-    def setup(self, request, project_pk):
-        super().setup(request, project_pk)
+    def setup(self, request, project_pk, item_pk=None):
+        super().setup(request, project_pk, item_pk)
         self.source_model = WorkType
         self.model = WorkItemEstimate
         self.serializer = serializers.WorkItemEstimateSerializer
