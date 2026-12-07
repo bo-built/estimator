@@ -1,22 +1,33 @@
-<h3>Estimated Work</h3>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Work Type</th>
-            <th>Estimated Hours</th>
-            <th>Cost Rate</th>
-            <th>Charge Rate</th>
-            <th>Estimated Cost</th>
-            <th>Estimated Charge</th>
-            <th>Actual Hours</th>
-            <th>Actual Cost</th>
-            <th>Actual Profit</th>
-            <td></td>
-        </tr>
-    </thead>
-    <template x-for="item in work" :key="item.pk">
-        <tbody>
-            {% include 'estimator/includes/project_item_row.html' %}
-        </tbody>
-    </template>
-</table>
+<div class="row space-bottom space-top">
+    <div class="col-8">
+        <h3>Estimated Work</h3>
+    </div>
+    <div class="col-4">
+        <button class="btn btn-info float-end" @click="showWorkCatalogue()">Add Work to Estimate</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Work Type</th>
+                    <th>Estimated Hours</th>
+                    <th>Cost Rate</th>
+                    <th>Charge Rate</th>
+                    <th>Estimated Cost</th>
+                    <th>Estimated Charge</th>
+                    <th>Actual Hours</th>
+                    <th>Actual Cost</th>
+                    <th>Actual Profit</th>
+                    <td></td>
+                </tr>
+            </thead>
+            <template x-for="item in work" :key="item.pk">
+                <tbody>
+                    {% include 'estimator/includes/project_item_row.html' %}
+                </tbody>
+            </template>
+        </table>
+    </div>
+</div>

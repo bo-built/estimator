@@ -37,3 +37,13 @@ li.list-group-item {
 ol.breadcrumb {
     margin-bottom: 35px;
 }
+
+.space {
+    &-bottom {
+        margin-bottom: 20px
+    }
+
+    &-top {
+        margin-top: 20px
+    }
+}

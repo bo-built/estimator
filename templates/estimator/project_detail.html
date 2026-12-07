@@ -6,7 +6,7 @@
 {% endblock %}
 {% block page_content %}
 
-<div x-data="pageApp" x-init="initApp('{{fetch_url}}')">
+<div x-data="pageApp" x-init="initApp('{{fetch_url}}', '{{work_api_url}}', '{{material_api_url}}')">
     <div x-show="!projectLoaded || !materialLoaded || !workLoaded">
         <div class="col-12" id="projects_loader">
             <div class="spinner-border text-info" role="status">
@@ -31,6 +31,7 @@
             {% include 'estimator/includes/project_work_table.html' %}
         </div>
     </div> <!-- end project loaded container -->
+    {% include 'estimator/modals/add_item.html' %}
 </div>
 
 {% endblock %}

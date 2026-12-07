@@ -11,6 +11,16 @@ document.addEventListener('alpine:init', () => {
         materials: [],
         work: [],
         estimateItemDraft: {},
+        workCatalogueApi: null,
+        materialCatalogueApi: null,
+        materialCatalogue: [],
+        workCatalogue: [],
+        addItemModal: null,
+        addItemIsActive: false,
+        activeCatalogue: [],
+        quantityDisplayString: 'Quantity',
+        catalogueType: null,
+        catalogueAddUrl: null,
 
         estimateItemRowStyle(item) {
             if (this.itemIsBeingEdited(item)) {
@@ -105,9 +115,150 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        async initApp(fetchUrl) {
+        async showMaterialCatalogue() {
+            if (this.materialCatalogue.length == 0) {
+                await this.initMaterialCatalogue();
+            }
+            this.quantityDisplayString = 'Quantity';
+            this.catalogueType = 'materials';
+            this.catalogueAddUrl = this.project.materials_api_url;
+            this.activeCatalogue = this.materialCatalogue;
+            this.addItemIsActive = true;
+            this.addItemModal.show();
+
+        },
+
+        async initMaterialCatalogue() {
+            try {
+                const response = await fetch(this.materialCatalogueApi);
+                this.materialCatalogue = await response.json();
+            } catch (error) {
+                console.error('Error fetching catalogue data:', error);
+            } finally {
+                this.catalogueType = 'materials';
+                return;
+            }
+        },
+
+        async showWorkCatalogue() {
+            if (this.workCatalogue.length == 0) {
+                await this.initWorkCatalogue();
+            }
+            this.quantityDisplayString = 'Hours';
+            this.catalogueType = 'work';
+            this.catalogueAddUrl = this.project.work_api_url;
+            this.activeCatalogue = this.workCatalogue;
+            this.addItemIsActive = true;
+            this.addItemModal.show();
+
+        },
+
+        async initWorkCatalogue() {
+            try {
+                const response = await fetch(this.workCatalogueApi);
+                this.workCatalogue = await response.json();
+            } catch (error) {
+                console.error('Error fetching catalogue data:', error);
+            } finally {
+                return;
+            }
+        },
+
+        async addItemToEstimate(item) {
+
+            if (item.estimated_quantity > 0) {
+                try {
+                    let payload = {
+                        source_item_pk: item.pk,
+                        estimate_item: {
+                            estimated_quantity: item.estimated_quantity
+                        }
+                    };
+                    const response = await fetch(this.catalogueAddUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': getCookie('csrftoken'),
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        console.error('Validation errors:', data);
+                        return;
+                    } else {
+                        const projectResponse = await fetch(this.projectApiUrl);
+                        this.project = await projectResponse.json();
+
+                        if (this.catalogueType == 'work') {
+                            const workResponse = await fetch(this.project.work_api_url);
+                            this.work = await workResponse.json();
+                        } else {
+                            const materialsResponse = await fetch(this.project.materials_api_url);
+                            this.materials = await materialsResponse.json();
+                        }
+                        item.estimated_quantity = '';
+                    }
+                } catch (error) {
+                    console.error('Failed to add item:', error);
+                }
+            }
+        },
+
+        closeItemCatalogue() {
+            this.addItemIsActive = false;
+            this.addItemModal.hide();
+        },
+
+        async deleteItemFromPrject(item) {
+            try {
+                let payload = {};
+                const response = await fetch(item.api_url, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.error('Validation errors:', data);
+                    return;
+                } else {
+                    this.toggleEstimateItemEdit(item);
+                    if (item.estimate_type == 'material') {
+                        this.materials = this.materials.filter(i => i.pk !== item.pk);
+                    } else {
+                        this.work = this.work.filter(i => i.pk !== item.pk);
+                    }
+
+                    const projectResponse = await fetch(this.projectApiUrl);
+                    this.project = await projectResponse.json();
+                }
+            } catch (error) {
+                console.error('Failed to update item:', error);
+            }
+        },
+
+        async initApp(projectApIUrl, workCatalogueApi, materialCatalogueApi) {
             this.resetEstimateItemDraft();
-            this.projectApiUrl = fetchUrl;
+            this.projectApiUrl = projectApIUrl;
+            this.workCatalogueApi = workCatalogueApi;
+            this.materialCatalogueApi = materialCatalogueApi;
+
+
+            this.addItemModal = new bootstrap.Modal(this.$refs.addItemModal);
+            this.$refs.addItemModal.addEventListener('hide.bs.modal', () => {
+                if (document.activeElement instanceof HTMLElement) {
+                    document.activeElement.blur();
+                }
+            });
+
             try {
                 const projectResponse = await fetch(this.projectApiUrl);
                 this.project = await projectResponse.json();

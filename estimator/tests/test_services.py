@@ -309,5 +309,5 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
         self.assertEqual(self.project.estimated_cost, Decimal(0))
         self.assertEqual(self.project.estimated_charge, Decimal(0))
         self.assertEqual(self.project.realized_cost, Decimal(0))
-        self.assertEqual(self.project.estimated_profit, Decimal(3000))
+        self.assertEqual(self.project.estimated_profit, Decimal(0))
         self.assertEqual(self.project.realized_profit, Decimal(3000))

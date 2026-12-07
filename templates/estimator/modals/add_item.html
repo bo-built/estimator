@@ -1,0 +1,45 @@
+<div class="modal fade" x-ref="addItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Title ...</h5>
+                <button type="button" class="btn-close" aria-label="Close" @click="closeItemCatalogue()">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th x-text="quantityDisplayString"></th>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <template x-for="item in activeCatalogue" :key="item.pk">
+                        <tbody>
+                            <tr>
+                                <td x-text="item.name"></td>
+                                <td><input
+                                        type="number"
+                                        id="amount"
+                                        name="amount"
+                                        step="0.25"
+                                        min="0"
+                                        placeholder="0.00"
+                                        style="width: 80px;"
+                                        x-model="item.estimated_quantity">
+                                </td>
+                                <td><button class="btn btn-success btn-sm" @click="addItemToEstimate(item)">+</button></td>
+                            </tr>
+                        </tbody>
+                    </template>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-sm" @click="">Add</button>
+                <button type="button" class="btn btn-primary btn-sm" @click="closeItemCatalogue()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

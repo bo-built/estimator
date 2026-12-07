@@ -56,6 +56,8 @@ class ProjectDetailPage(ProtectedView):
             'project': project,
             'edit_form': forms.ProjectEditForm(x_model='editDraft'),
             'fetch_url': project.api_url,
+            'material_api_url': reverse('catalogue_api:material_catalogue'),
+            'work_api_url': reverse('catalogue_api:work_catalogue'),
             'breadcrumbs': breadcrumbs,
             'edit_item_form': forms.EstimateItemForm(x_model='estimateItemDraft'),
         }

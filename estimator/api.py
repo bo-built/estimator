@@ -246,6 +246,30 @@ class ProjectEstimateItemApi(AuthenticatedApiView):
                     status=status.HTTP_418_IM_A_TEAPOT
                 )
 
+    def delete(self, request, project_pk, item_pk):
+        estimate_item = get_object_or_404(
+            self.model,
+            project=self.project,
+            pk=item_pk
+        )
+        try:
+            services.remove_estimate_item_from_project(estimate_item)
+            return Response(
+                    {
+                        'status': 'Ok',
+                        'message': 'Estimate item deleted from project',
+                    }
+                )
+        except Exception as exc:  # noqa TO DO
+            return Response(
+                {
+                    'status': 'error',
+                    'message': 'DELETE error',
+                },
+                status=status.HTTP_418_IM_A_TEAPOT
+            )
+
+
 
 class ProjectMaterialEstimateApi(ProjectEstimateItemApi):
     def setup(self, request, project_pk, item_pk=None):

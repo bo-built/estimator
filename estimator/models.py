@@ -77,20 +77,16 @@ class Project(models.Model):
         )
 
     def set_estimated_profit(self):
-        if self.invoiced_charge:
-            self.estimated_profit = self.invoiced_charge - self.estimated_cost
-        else:
-            self.estimated_profit = (
-                (self.materialaggregate.estimated_profit or Decimal('0')) +
-                (self.workaggregate.estimated_profit or Decimal('0'))
-            )
+        self.estimated_profit = (
+            (self.materialaggregate.estimated_profit or Decimal('0')) +
+            (self.workaggregate.estimated_profit or Decimal('0'))
+        )
 
     def set_realized_profit(self):
         if self.invoiced_charge:
             calcation_value = self.invoiced_charge
         else:
             calcation_value = self.estimated_charge
-
         self.realized_profit = (calcation_value or Decimal('0')) - self.realized_cost
 
 
