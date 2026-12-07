@@ -4,23 +4,27 @@
             <td></td>
             <th>Estimated</th>
             <th>Realized</th>
+            <th>Difference</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <th>Charges:</th>
-            <td x-text="project.estimated_charge"></td>
-            <td x-text="project.invoiced_charge"></td>
+            <td x-text="formatCurrency(project.estimated_charge)"></td>
+            <td x-text="formatCurrency(project.invoiced_charge)"></td>
+            <td x-text="formatCurrency(project.invoiced_charge - project.estimated_charge)"></td>
         </tr>
         <tr>
             <th>Costs:</th>
-            <td x-text="project.estimated_cost"></td>
-            <td x-text="project.realized_cost"></td>
+            <td x-text="formatCurrency(project.estimated_cost)"></td>
+            <td x-text="formatCurrency(project.realized_cost)"></td>
+            <td x-text="formatCurrency(project.realized_cost - project.estimated_cost)"></td>
         </tr>
         <tr>
             <th>Profit:</th>
-            <td x-text="project.estimated_profit"></td>
-            <td x-text="project.realized_profit"></td>
+            <td x-text="formatCurrency(project.estimated_profit)"></td>
+            <td x-text="formatCurrency(project.realized_profit)"></td>
+            <td x-text="formatCurrency(project.realized_profit - project.estimated_profit)"></td>
         </tr>
     </tbody>
 </table>

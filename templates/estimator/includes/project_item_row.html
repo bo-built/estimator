@@ -3,11 +3,11 @@
     <td x-text="item.estimated_quantity"></td>
     <td x-text="item.cost_rate"></td>
     <td x-text="item.charge_multiplier"></td>
-    <td x-text="item.estimated_cost"></td>
-    <td x-text="item.estimated_charge"></td>
+    <td x-text="formatCurrency(item.estimated_cost)"></td>
+    <td x-text="formatCurrency(item.estimated_charge)"></td>
     <td x-text="item.actual_quantity"></td>
-    <td x-text="item.realized_cost"></td>
-    <td x-text="item.realized_profit"></td>
+    <td x-text="formatCurrency(item.realized_cost)"></td>
+    <td x-text="formatCurrency(item.realized_profit)"></td>
     <td>
         <button class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
             Edit

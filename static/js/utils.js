@@ -47,3 +47,13 @@ function showLoadedData() {
 function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
 }
+
+function formatCurrency(value) {
+    const num = parseFloat(value);
+    if (isNaN(num)) return '$0.00';
+
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+    }).format(num);
+}

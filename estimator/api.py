@@ -270,7 +270,6 @@ class ProjectEstimateItemApi(AuthenticatedApiView):
             )
 
 
-
 class ProjectMaterialEstimateApi(ProjectEstimateItemApi):
     def setup(self, request, project_pk, item_pk=None):
         super().setup(request, project_pk, item_pk)
