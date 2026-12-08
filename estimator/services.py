@@ -67,6 +67,31 @@ def add_estimate_item_to_project(
 
 
 @transaction.atomic
+def add_one_off_estimate_item_to_project(
+    _class,
+    project,
+    estimated_quantity,
+    name,
+    cost_rate,
+    charge_multiplier,
+) -> object:
+    estimate_item = _class.objects.create(
+        project=project,
+        name=name,
+        cost_rate=cost_rate,
+        charge_multiplier=charge_multiplier,
+        estimated_quantity=estimated_quantity
+    )
+    estimate_item.update_calculations()
+    estimate_item.save()
+    estimate_item.project.workaggregate.aggregate_values()
+    estimate_item.project.materialaggregate.aggregate_values()
+    estimate_item.project.set_calculated_totals()
+    estimate_item.project.save()
+    return estimate_item
+
+
+@transaction.atomic
 def update_project_estimate_item(estimate_item, **kwargs) -> object:
     for key, value in kwargs.items():
         setattr(estimate_item, key, value)

@@ -2,10 +2,31 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Title ...</h5>
+                <h5 class="modal-title">
+                    Add <span x-text="capitalize(catalogueType)"></span> to Estimate
+                </h5>
                 <button type="button" class="btn-close" aria-label="Close" @click="closeItemCatalogue()">
                     <span aria-hidden="true"></span>
                 </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text"
+                        x-model="filterTerm"
+                        class="form-control"
+                        placeholder="Filter items ...">
+                </div>
+            </div>
+
+            <div class="modal-body" x-show="filterTerm != '' && filterCatalogue.length == 0">
+                <p>No item matching "<span x-text="filterTerm"></span>" found in your catalogue.</p>
+                <p>Add a one-off item to this project here or <a href="">Manage your catalogue</a> to create a new item.</p>
+                {{one_off_material_form.as_p}}
+                <button class="btn btn-success btn-sm" @click="addItemToEstimate(oneOffItem)">+</button>
+                <button class="btn btn-danger btn-sm" @click="oneOffItem={};filterTerm='';">x</button>
             </div>
             <div class="modal-body">
                 <table class="table table-striped">
@@ -16,7 +37,7 @@
                             <td></td>
                         </tr>
                     </thead>
-                    <template x-for="item in activeCatalogue" :key="item.pk">
+                    <template x-for="item in filterCatalogue" :key="item.pk">
                         <tbody>
                             <tr>
                                 <td x-text="item.name"></td>

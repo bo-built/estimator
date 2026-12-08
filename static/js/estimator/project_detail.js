@@ -21,6 +21,19 @@ document.addEventListener('alpine:init', () => {
         quantityDisplayString: 'Quantity',
         catalogueType: null,
         catalogueAddUrl: null,
+        filterTerm: '',
+        oneOffItem: {},
+
+        get filterCatalogue() {
+            const query = this.filterTerm.trim().toLowerCase();
+            if (!query) return this.activeCatalogue;
+
+            return this.activeCatalogue.filter(item => {
+                const nameMatch = item.name?.toLowerCase().includes(query);
+                const skuMatch = item.sku?.toLowerCase().includes(query);
+                return nameMatch || skuMatch;
+            });
+        },
 
         estimateItemRowStyle(item) {
             if (this.itemIsBeingEdited(item)) {
@@ -119,6 +132,7 @@ document.addEventListener('alpine:init', () => {
             if (this.materialCatalogue.length == 0) {
                 await this.initMaterialCatalogue();
             }
+            this.filterTerm = '';
             this.quantityDisplayString = 'Quantity';
             this.catalogueType = 'materials';
             this.catalogueAddUrl = this.project.materials_api_url;
@@ -144,6 +158,7 @@ document.addEventListener('alpine:init', () => {
             if (this.workCatalogue.length == 0) {
                 await this.initWorkCatalogue();
             }
+            this.filterTerm = '';
             this.quantityDisplayString = 'Hours';
             this.catalogueType = 'work';
             this.catalogueAddUrl = this.project.work_api_url;
@@ -164,16 +179,29 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
+        setEstimateItemPayload(item) {
+            if (Object.hasOwn(item, 'pk')) {
+                return {
+                    source_item_pk: item.pk,
+                    estimate_item: {
+                        estimated_quantity: item.estimated_quantity
+                    }
+                }
+            } else {
+                return {
+                    name: item.name,
+                    estimated_quantity: item.estimated_quantity,
+                    cost_rate: item.cost_rate,
+                    charge_multiplier: item.charge_multiplier,
+                }
+            }
+        },
+
         async addItemToEstimate(item) {
 
             if (item.estimated_quantity > 0) {
                 try {
-                    let payload = {
-                        source_item_pk: item.pk,
-                        estimate_item: {
-                            estimated_quantity: item.estimated_quantity
-                        }
-                    };
+                    let payload = this.setEstimateItemPayload(item);
                     const response = await fetch(this.catalogueAddUrl, {
                         method: 'POST',
                         headers: {
@@ -200,6 +228,8 @@ document.addEventListener('alpine:init', () => {
                             this.materials = await materialsResponse.json();
                         }
                         item.estimated_quantity = '';
+                        this.filterTerm = '';
+                        this.oneOffItem = {};
                     }
                 } catch (error) {
                     console.error('Failed to add item:', error);

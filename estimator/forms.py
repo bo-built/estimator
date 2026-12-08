@@ -104,3 +104,38 @@ class EstimateItemForm(forms.Form):
             'disabled': True,
         })
     )
+
+
+class OneOffItemForm(XModelForm):
+    name = forms.CharField(
+        widget=forms.TextInput(attrs={
+            'placeholder': 'Enter item name',
+            'required': True,
+        })
+    )
+    estimated_quantity = forms.DecimalField(
+        widget=forms.NumberInput(attrs={
+            'placeholder': 'Enter estimated quantity',
+            'step': .25,
+            'min': 0,
+            'required': True,
+        })
+    )
+
+    cost_rate = forms.DecimalField(
+        widget=forms.NumberInput(attrs={
+            'placeholder': 'Enter cost rate',
+            'step': .25,
+            'min': 0,
+            'required': True,
+        })
+    )
+
+    charge_multiplier = forms.DecimalField(
+        widget=forms.NumberInput(attrs={
+            'placeholder': 'Enter charge multiplier',
+            'step': .25,
+            'min': 0,
+            'required': True,
+        })
+    )

@@ -154,6 +154,86 @@ class ProjectEstimateItemApi(AuthenticatedApiView):
             pk=project_pk
         )
 
+    def add_one_off_item(self, request):
+        serializer = self.serializer(
+            data=request.data,
+            partial=True
+        )
+        if serializer.is_valid():
+            try:
+                new_estimate_item = services.add_one_off_estimate_item_to_project(
+                    _class=self.model,
+                    project=self.project,
+                    name=serializer.validated_data.get('name'),
+                    estimated_quantity=serializer.validated_data.get('estimated_quantity'),
+                    cost_rate=serializer.validated_data.get('cost_rate'),
+                    charge_multiplier=serializer.validated_data.get('charge_multiplier')
+                )
+
+                return_serializer = self.serializer(new_estimate_item)
+
+                return Response(
+                    {
+                        'status': 'Ok',
+                        'message': 'One off estimate item added to project',
+                        'estimate_item': return_serializer.data,
+                    }
+                )
+
+            except Exception as exc:  # noqa TO DO
+                return Response(
+                    {
+                        'status': 'error',
+                        'message': 'POST error',
+                    },
+                    status=status.HTTP_418_IM_A_TEAPOT
+                )
+
+    def add_item_from_source(self, request):
+
+        serializer = self.serializer(
+            data=request.data.get('estimate_item'),
+            partial=True
+        )
+
+        source_item = get_object_or_404(
+            self.source_model,
+            user=request.user,
+            pk=request.data.get('source_item_pk')
+        )
+
+        if serializer.is_valid():
+            try:
+                new_estimate_item = services.add_estimate_item_to_project(
+                    _class=self.model,
+                    project=self.project,
+                    source_item=source_item,
+                    estimated_quantity=serializer.validated_data.get('estimated_quantity'),
+                    name=serializer.validated_data.get('name'),
+                    description=serializer.validated_data.get('description'),
+                    cost_rate=serializer.validated_data.get('cost_rate'),
+                    charge_multiplier=serializer.validated_data.get('charge_multiplier')
+                )
+
+                return_serializer = self.serializer(new_estimate_item)
+
+                return Response(
+                    {
+                        'status': 'Ok',
+                        'message': 'Estimate item added to project',
+                        'estimate_item': return_serializer.data,
+                    }
+                )
+
+            except Exception as exc:  # noqa TO DO
+                return Response(
+                    {
+                        'status': 'error',
+                        'message': 'POST error',
+                    },
+                    status=status.HTTP_418_IM_A_TEAPOT
+                )
+
     def get(self, request, project_pk, item_pk=None):
         if item_pk:
             estimate_item = get_object_or_404(
@@ -202,49 +282,10 @@ class ProjectEstimateItemApi(AuthenticatedApiView):
             )
 
     def post(self, request, project_pk):
-
-        serializer = self.serializer(
-            data=request.data.get('estimate_item'),
-            partial=True
-        )
-
-        source_item = get_object_or_404(
-            self.source_model,
-            user=request.user,
-            pk=request.data.get('source_item_pk')
-        )
-
-        if serializer.is_valid():
-            try:
-                new_estimate_item = services.add_estimate_item_to_project(
-                    _class=self.model,
-                    project=self.project,
-                    source_item=source_item,
-                    estimated_quantity=serializer.validated_data.get('estimated_quantity'),
-                    name=serializer.validated_data.get('name'),
-                    description=serializer.validated_data.get('description'),
-                    cost_rate=serializer.validated_data.get('cost_rate'),
-                    charge_multiplier=serializer.validated_data.get('charge_multiplier')
-                )
-
-                return_serializer = self.serializer(new_estimate_item)
-
-                return Response(
-                    {
-                        'status': 'Ok',
-                        'message': 'Estimate item added to project',
-                        'estimate_item': return_serializer.data,
-                    }
-                )
-
-            except Exception as exc:  # noqa TO DO
-                return Response(
-                    {
-                        'status': 'error',
-                        'message': 'POST error',
-                    },
-                    status=status.HTTP_418_IM_A_TEAPOT
-                )
+        if request.data.get('source_item_pk'):
+            return self.add_item_from_source(request)
+        else:
+            return self.add_one_off_item(request)
 
     def delete(self, request, project_pk, item_pk):
         estimate_item = get_object_or_404(

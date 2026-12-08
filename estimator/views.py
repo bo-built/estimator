@@ -55,6 +55,7 @@ class ProjectDetailPage(ProtectedView):
         context = {
             'project': project,
             'edit_form': forms.ProjectEditForm(x_model='editDraft'),
+            'one_off_material_form': forms.OneOffItemForm(x_model='oneOffItem'),
             'fetch_url': project.api_url,
             'material_api_url': reverse('catalogue_api:material_catalogue'),
             'work_api_url': reverse('catalogue_api:work_catalogue'),
