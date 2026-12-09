@@ -12,14 +12,46 @@
             <thead>
                 <tr>
                     <th>Material</th>
-                    <th>Estimated Quantity</th>
-                    <th>Cost / Unit</th>
-                    <th>Charge Rate</th>
-                    <th>Estimated Cost</th>
-                    <th>Estimated Charge</th>
-                    <th>Actual Quantity</th>
-                    <th>Actual Cost</th>
-                    <th>Actual Profit</th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How many units of this item do you think you need?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Estimated Units
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How much does it cost YOU per unit?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Cost per Unit
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How much do you multiply your cost by to come up with a client charge?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Markup multiplier
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Estimated cost to YOU for this material.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Estimated Cost
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Estimated client charge for this material.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Estimated Charge
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How many units did you actually require to complete the project?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Required Units
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Actual cost of this material if required units is different from estimate.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Realized Cost
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Actual profit from this process if required units is different from estimate.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Realized Profit
+                    </th>
                     <td></td>
                 </tr>
             </thead>

@@ -6,7 +6,7 @@ from rest_framework import status
 from catalogue.models import WorkType, MaterialType
 
 from estimator.api_utils import AuthenticatedApiView
-from estimator.models import Project, MaterialItemEstimate, WorkItemEstimate
+from estimator.models import Project, MaterialItemEstimate, ProductionProcess
 from estimator import serializers
 
 from estimator import services
@@ -319,9 +319,9 @@ class ProjectMaterialEstimateApi(ProjectEstimateItemApi):
         self.serializer = serializers.MaterialItemEstimateSerializer
 
 
-class ProjectWorkEstimateApi(ProjectEstimateItemApi):
+class ProductionProcessApi(ProjectEstimateItemApi):
     def setup(self, request, project_pk, item_pk=None):
         super().setup(request, project_pk, item_pk)
         self.source_model = WorkType
-        self.model = WorkItemEstimate
-        self.serializer = serializers.WorkItemEstimateSerializer
+        self.model = ProductionProcess
+        self.serializer = serializers.ProductionProcessSerializer

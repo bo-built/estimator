@@ -4,7 +4,7 @@ from estimator import services
 
 from estimator.models import (
     Project,
-    WorkItemEstimate,
+    ProductionProcess,
     MaterialItemEstimate,
     WorkAggregate,
     MaterialAggregate,
@@ -52,9 +52,9 @@ class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
         ]
 
 
-class WorkItemEstimateSerializer(EstimableItemBaseSerializer):
+class ProductionProcessSerializer(EstimableItemBaseSerializer):
     class Meta(EstimableItemBaseSerializer.Meta):
-        model = WorkItemEstimate
+        model = ProductionProcess
 
 
 class MaterialItemEstimateSerializer(EstimableItemBaseSerializer):
@@ -63,8 +63,8 @@ class MaterialItemEstimateSerializer(EstimableItemBaseSerializer):
 
 
 class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
-    work_items = WorkItemEstimateSerializer(
-        source='workitemestimate_set',
+    work_items = ProductionProcessSerializer(
+        source='productionprocess_set',
         many=True,
     )
     material_items = MaterialItemEstimateSerializer(
@@ -105,7 +105,7 @@ class ProjectSerializer(serializers.HyperlinkedModelSerializer):
             'pk',
             'api_url',
             'materials_api_url',
-            'work_api_url',
+            'production_process_api_url',
             'project_name',
             'description',
             'estimated_charge',

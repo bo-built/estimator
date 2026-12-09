@@ -31,13 +31,13 @@ urlpatterns = [
         name='project_material_detail',
     ),
     path(
-        'estimator/api/project/<int:project_pk>/work/',
-        api_views.ProjectWorkEstimateApi.as_view(),
-        name='project_work',
+        'estimator/api/project/<int:project_pk>/production/',
+        api_views.ProductionProcessApi.as_view(),
+        name='project_production',
     ),
     path(
-        'estimator/api/project/<int:project_pk>/work/<int:item_pk>/',
-        api_views.ProjectWorkEstimateApi.as_view(),
-        name='project_work_detail',
+        'estimator/api/project/<int:project_pk>/production/<int:item_pk>/',
+        api_views.ProductionProcessApi.as_view(),
+        name='project_production_detail',
     ),
 ]

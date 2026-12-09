@@ -55,8 +55,8 @@ class MaterialItemEstimateAdmin(BaseEstimateAdmin):
     pass
 
 
-@admin.register(models.WorkItemEstimate)
-class WorkItemEstimateAdmin(BaseEstimateAdmin):
+@admin.register(models.ProductionProcess)
+class ProductionProcessAdmin(BaseEstimateAdmin):
     pass
 
 

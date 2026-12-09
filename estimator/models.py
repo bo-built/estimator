@@ -48,8 +48,8 @@ class Project(models.Model):
         return reverse('estimator_api:project_materials', kwargs={'project_pk': self.pk})
 
     @property
-    def work_api_url(self):
-        return reverse('estimator_api:project_work', kwargs={'project_pk': self.pk})
+    def production_process_api_url(self):
+        return reverse('estimator_api:project_production', kwargs={'project_pk': self.pk})
 
     def set_calculated_totals(self, save=False):
         self.set_estimated_charge()
@@ -99,7 +99,7 @@ class WorkAggregate(AggregateCalculationModel):
 
     @property
     def queryset(self):
-        return self.project.workitemestimate_set
+        return self.project.productionprocess_set
 
 
 class MaterialAggregate(AggregateCalculationModel):
@@ -114,7 +114,7 @@ class MaterialAggregate(AggregateCalculationModel):
         return self.project.materialitemestimate_set
 
 
-class WorkItemEstimate(EstimatableCalculationModel):
+class ProductionProcess(EstimatableCalculationModel):
     source = models.ForeignKey(
         WorkType,
         blank=True,
@@ -124,12 +124,12 @@ class WorkItemEstimate(EstimatableCalculationModel):
 
     @property
     def estimate_type(self):
-        return 'work'
+        return 'prod_process'
 
     @property
     def api_url(self):
         return reverse(
-            'estimator_api:project_work_detail',
+            'estimator_api:project_production_detail',
             kwargs={
                 'project_pk': self.project.pk,
                 'item_pk': self.pk,

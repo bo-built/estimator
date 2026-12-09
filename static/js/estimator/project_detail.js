@@ -4,17 +4,18 @@ document.addEventListener('alpine:init', () => {
         projectApiUrl: null,
         projectLoaded: false,
         materialLoaded: false,
-        workLoaded: false,
+        prodProcessLoaded: false,
         editDetails: false,
         editDraft: {},
         editProjectErrors: [],
         materials: [],
-        work: [],
+        productionProcesses: [],
         estimateItemDraft: {},
-        workCatalogueApi: null,
+        prodProcessCatalogueApi: null,
         materialCatalogueApi: null,
         materialCatalogue: [],
-        workCatalogue: [],
+        prodProcessCatalogueApi: [],
+        productionProcessesCatalogue: [],
         addItemModal: null,
         addItemIsActive: false,
         activeCatalogue: [],
@@ -154,24 +155,24 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        async showWorkCatalogue() {
-            if (this.workCatalogue.length == 0) {
-                await this.initWorkCatalogue();
+        async showProcessCatalogue() {
+            if (this.productionProcessesCatalogue.length == 0) {
+                await this.initProdProcessCatalogue();
             }
             this.filterTerm = '';
             this.quantityDisplayString = 'Hours';
-            this.catalogueType = 'work';
-            this.catalogueAddUrl = this.project.work_api_url;
-            this.activeCatalogue = this.workCatalogue;
+            this.catalogueType = 'prod_process';
+            this.catalogueAddUrl = this.project.production_process_api_url;
+            this.activeCatalogue = this.productionProcessesCatalogue;
             this.addItemIsActive = true;
             this.addItemModal.show();
 
         },
 
-        async initWorkCatalogue() {
+        async initProdProcessCatalogue() {
             try {
-                const response = await fetch(this.workCatalogueApi);
-                this.workCatalogue = await response.json();
+                const response = await fetch(this.prodProcessCatalogueApi);
+                this.productionProcessesCatalogue = await response.json();
             } catch (error) {
                 console.error('Error fetching catalogue data:', error);
             } finally {
@@ -220,9 +221,9 @@ document.addEventListener('alpine:init', () => {
                         const projectResponse = await fetch(this.projectApiUrl);
                         this.project = await projectResponse.json();
 
-                        if (this.catalogueType == 'work') {
-                            const workResponse = await fetch(this.project.work_api_url);
-                            this.work = await workResponse.json();
+                        if (this.catalogueType == 'prod_process') {
+                            const prodProcessResponse = await fetch(this.project.production_process_api_url);
+                            this.productionProcesses = await prodProcessResponse.json();
                         } else {
                             const materialsResponse = await fetch(this.project.materials_api_url);
                             this.materials = await materialsResponse.json();
@@ -264,7 +265,7 @@ document.addEventListener('alpine:init', () => {
                     if (item.estimate_type == 'material') {
                         this.materials = this.materials.filter(i => i.pk !== item.pk);
                     } else {
-                        this.work = this.work.filter(i => i.pk !== item.pk);
+                        this.productionProcesses = this.productionProcesses.filter(i => i.pk !== item.pk);
                     }
 
                     const projectResponse = await fetch(this.projectApiUrl);
@@ -291,10 +292,10 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        async initApp(projectApIUrl, workCatalogueApi, materialCatalogueApi) {
+        async initApp(projectApIUrl, prodProcessCatalogueApi, materialCatalogueApi) {
             this.resetEstimateItemDraft();
             this.projectApiUrl = projectApIUrl;
-            this.workCatalogueApi = workCatalogueApi;
+            this.prodProcessCatalogueApi = prodProcessCatalogueApi;
             this.materialCatalogueApi = materialCatalogueApi;
 
 
@@ -323,12 +324,12 @@ document.addEventListener('alpine:init', () => {
                 }
 
                 try {
-                    const workResponse = await fetch(this.project.work_api_url);
-                    this.work = await workResponse.json();
+                    const prodProcessResponse = await fetch(this.project.production_process_api_url);
+                    this.productionProcesses = await prodProcessResponse.json();
                 } catch (error) {
                     console.error('Error fetching work data:', error);
                 } finally {
-                    this.workLoaded = true;
+                    this.prodProcessLoaded = true;
                 }
 
                 this.projectLoaded = true;

@@ -4,7 +4,7 @@ from decimal import Decimal
 
 from catalogue.services import preload_materials_catalogue, preload_work_catalogue
 
-from estimator.models import MaterialItemEstimate, WorkItemEstimate
+from estimator.models import MaterialItemEstimate, ProductionProcess
 from estimator.services import (
     create_project,
     add_estimate_item_to_project,
@@ -106,7 +106,7 @@ class TestAddMaterialEstimateItemToProject(EstimateItemTestMixin, PreloadCatalog
 
 
 class TestAddLaborEstimateItemToProject(EstimateItemTestMixin, PreloadCatalogueTestCase):
-    estimate_class = WorkItemEstimate
+    estimate_class = ProductionProcess
 
     def get_source_item(self):
         return self.user.worktype_set.all()[3]
@@ -135,7 +135,7 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
             self.total_estimated_material_charge += estimate_item.estimated_charge
 
             estimate_item = add_estimate_item_to_project(
-                _class=WorkItemEstimate,
+                _class=ProductionProcess,
                 project=self.project,
                 source_item=self.user.worktype_set.all()[i],
                 estimated_quantity=5,
@@ -194,7 +194,7 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
 
     def test_project_correctly_calculates_totals_with_actual_counts_on_estimate_items(self):
         material_estimate = self.project.materialitemestimate_set.first()
-        work_estimate = self.project.workitemestimate_set.first()
+        work_estimate = self.project.productionprocess_set.first()
         actual_counts = 7
         material_estimate = update_project_estimate_item(
             material_estimate,
@@ -219,7 +219,7 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
 
         # Remove a material estimate item
         material_estimate_to_delete = self.project.materialitemestimate_set.all()[1]
-        work_estimate_to_delete = self.project.workitemestimate_set.all()[2]
+        work_estimate_to_delete = self.project.productionprocess_set.all()[2]
 
         expected_material_estimated_cost = (
             initial_material_estimated_cost -
@@ -290,7 +290,7 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
             remove_estimate_item_from_project(material_estimate)
 
         # Remove all work estimate items
-        for work_estimate in self.project.workitemestimate_set.all():
+        for work_estimate in self.project.productionprocess_set.all():
             remove_estimate_item_from_project(work_estimate)
 
         self.project.refresh_from_db()

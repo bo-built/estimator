@@ -6,15 +6,15 @@
 {% endblock %}
 {% block page_content %}
 
-<div x-data="pageApp" x-init="initApp('{{fetch_url}}', '{{work_api_url}}', '{{material_api_url}}')">
-    <div x-show="!projectLoaded || !materialLoaded || !workLoaded">
+<div x-data="pageApp" x-init="initApp('{{fetch_url}}', '{{production_process_api_url}}', '{{material_api_url}}')">
+    <div x-show="!projectLoaded || !materialLoaded || !prodProcessLoaded">
         <div class="col-12" id="projects_loader">
             <div class="spinner-border text-info" role="status">
                 <span class="visually-hidden"></span>
             </div>
         </div>
     </div>
-    <div x-show="projectLoaded && materialLoaded && workLoaded">
+    <div x-show="projectLoaded && materialLoaded && prodProcessLoaded">
         <div class="row" id="project_details">
             <div class="col-6">
                 {% include 'estimator/includes/project_detail_box.html' %}
@@ -28,7 +28,7 @@
             {% include 'estimator/includes/project_materials_table.html' %}
         </div> <!-- end materials container -->
         <div id="work">
-            {% include 'estimator/includes/project_work_table.html' %}
+            {% include 'estimator/includes/project_production_table.html' %}
         </div>
     </div> <!-- end project loaded container -->
     {% include 'estimator/modals/add_item.html' %}

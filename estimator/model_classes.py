@@ -84,12 +84,15 @@ class AggregateCalculationModel(models.Model):
 
 
 class EstimatableCalculationModel(models.Model):
-    """ This Model Class represents single instances of e.g. a material or work
-        type, which needs to be estimated in order to calculate a total  estimate
-        for a project.
+    """ This Model Class represents single instances of e.g. a material or
+        production process, which needs to be estimated in order to calculate a
+        total  estimate for a project.
 
         Properties from the source catalogue item are copied to the estimable item
         instance so that they can be tailored for a specific project.
+
+        An instance with no source item is considered to be a "one off" item
+        for the given project.
     """
     class Meta:
         abstract = True

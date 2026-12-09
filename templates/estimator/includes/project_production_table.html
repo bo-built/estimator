@@ -1,0 +1,65 @@
+<div class="row space-bottom space-top">
+    <div class="col-8">
+        <h3>Estimated Production Processes</h3>
+    </div>
+    <div class="col-4">
+        <button class="btn btn-info float-end" @click="showProcessCatalogue()">Add Production Processes to Estimate</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <table class="table" data-bs-container="body">
+            <thead>
+                <tr>
+                    <th>Process</th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How many hours do you think this process will take?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Estimated Hours
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How much does it cost YOU per hour of this process?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Hourly Cost
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How much do you multiply your hourly cost by to come up with a client charge?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Rate Multiplier
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Estimated cost to YOU for this process.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Estimated Cost
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Estimated client charge for this process.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Estimated Charge
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How many hours did you actually spend on this process?">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Realized Hours
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Actual cost of this process if realized hours is different from estimate.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Realized Cost
+                    </th>
+                    <th {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Actual profit from this process if realized hours is different from estimate.">
+                        {% include 'includes/svg-icons/info-tip.html' %} <br />
+                        Realized Profit
+                    </th>
+                    <td></td>
+                </tr>
+            </thead>
+            <template x-for="item in productionProcesses" :key="item.pk">
+                <tbody>
+                    {% include 'estimator/includes/project_item_row.html' %}
+                </tbody>
+            </template>
+        </table>
+    </div>
+</div>
