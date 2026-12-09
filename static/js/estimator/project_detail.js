@@ -86,7 +86,7 @@ document.addEventListener('alpine:init', () => {
                 } else {
                     const projectResponse = await fetch(this.projectApiUrl);
                     this.project = await projectResponse.json();
-                    Object.assign(item, payload);
+                    Object.assign(item, data.estimate_item);
                     this.resetEstimateItemDraft();
                 }
             } catch (error) {
@@ -272,6 +272,22 @@ document.addEventListener('alpine:init', () => {
                 }
             } catch (error) {
                 console.error('Failed to update item:', error);
+            }
+        },
+
+        updateItemCharges(targetItem) {
+            // Checks if the cost_rate and charge_multiplier of the target item are
+            // valid numbers - if so, update the charge_rate for the same target item
+            // works for a creating a new item and editing an existing one
+            const cost = parseFloat(targetItem.cost_rate) || 0;
+            const multiplier = parseFloat(targetItem.charge_multiplier) || 0;
+            const quantity = parseFloat(targetItem.estimated_quantity) || 0;
+            const actual_quantity = parseFloat(targetItem.actual_quantity) || null;
+            targetItem.estimated_cost = (cost * quantity).toFixed(2);
+            targetItem.estimated_charge = (cost * quantity * multiplier).toFixed(2);
+            if (actual_quantity !== null) {
+                targetItem.realized_cost = (cost * actual_quantity).toFixed(2);
+                targetItem.realized_profit = targetItem.estimated_charge - targetItem.realized_cost;
             }
         },
 

@@ -70,8 +70,8 @@ def add_estimate_item_to_project(
 def add_one_off_estimate_item_to_project(
     _class,
     project,
-    estimated_quantity,
     name,
+    estimated_quantity,
     cost_rate,
     charge_multiplier,
 ) -> object:

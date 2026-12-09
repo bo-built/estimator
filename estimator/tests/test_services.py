@@ -11,6 +11,7 @@ from estimator.services import (
     update_project_estimate_item,
     update_project,
     remove_estimate_item_from_project,
+    add_one_off_estimate_item_to_project,
 )
 
 
@@ -311,3 +312,35 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
         self.assertEqual(self.project.realized_cost, Decimal(0))
         self.assertEqual(self.project.estimated_profit, Decimal(0))
         self.assertEqual(self.project.realized_profit, Decimal(3000))
+
+    def test_adding_one_off_item_to_project_updates_estimate(self):
+        one_off_name = 'One Off Item'
+        one_off_estimated_quantity = 5
+        one_off_cost_rate = 25
+        one_off_charge_multiplier = 3
+        one_off_class = MaterialItemEstimate
+
+        expected_estimate_charge = (
+            one_off_estimated_quantity *
+            one_off_cost_rate *
+            one_off_charge_multiplier
+        )
+
+        expected_project_estimate = self.project.estimated_charge + expected_estimate_charge
+
+        one_off_item = add_one_off_estimate_item_to_project(
+            _class=one_off_class,
+            project=self.project,
+            name=one_off_name,
+            estimated_quantity=one_off_estimated_quantity,
+            cost_rate=one_off_cost_rate,
+            charge_multiplier=one_off_charge_multiplier
+        )
+
+        self.project.refresh_from_db
+
+        self.assertEqual(self.project.estimated_charge, expected_project_estimate)
+
+        items = self.project.materialitemestimate_set.all()
+
+        self.assertTrue(one_off_item in items)

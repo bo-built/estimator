@@ -23,7 +23,7 @@
 
             <div class="modal-body" x-show="filterTerm != '' && filterCatalogue.length == 0">
                 <p>No item matching "<span x-text="filterTerm"></span>" found in your catalogue.</p>
-                <p>Add a one-off item to this project here or <a href="">Manage your catalogue</a> to create a new item.</p>
+                <p>Add a one-off item to this project here or <a :href="catalogueAddUrl">Manage your catalogue</a> to create a new item.</p>
                 {{one_off_material_form.as_p}}
                 <button class="btn btn-success btn-sm" @click="addItemToEstimate(oneOffItem)">+</button>
                 <button class="btn btn-danger btn-sm" @click="oneOffItem={};filterTerm='';">x</button>

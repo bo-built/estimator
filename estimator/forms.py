@@ -44,14 +44,26 @@ class EstimateItemForm(forms.Form):
         super().__init__(*args, **kwargs)
         self.x_model = x_model
         self.template_name_table = 'forms/form_row_inputs.html'
+        calculable_fields = [
+            'cost_rate',
+            'charge_multiplier',
+            'actual_quantity',
+        ]
+
         for key, field in self.fields.items():
             field.widget.attrs['autocomplete'] = 'off'
             field.widget.attrs['style'] = 'width: 70px!important;'
             self.fields[key].widget.attrs['x-model'] = f'{self.x_model}.{key}'
 
+        for field in calculable_fields:
+            self.fields[field].widget.attrs['@input'] = (
+                f'$nextTick(() => updateItemCharges({self.x_model}))'
+            )
+
     estimated_quantity = forms.DecimalField(
         widget=forms.NumberInput(attrs={
             'placeholder': 'Enter estimated quantity',
+            'step': .25,
             'required': True,
         })
     )
@@ -59,6 +71,7 @@ class EstimateItemForm(forms.Form):
     cost_rate = forms.DecimalField(
         widget=forms.NumberInput(attrs={
             'placeholder': 'Enter cost rate',
+            'step': .25,
             'required': True,
         })
     )
@@ -66,6 +79,7 @@ class EstimateItemForm(forms.Form):
     charge_multiplier = forms.DecimalField(
         widget=forms.NumberInput(attrs={
             'placeholder': 'Enter charge multiplier',
+            'step': .25,
             'required': True,
         })
     )
@@ -87,6 +101,7 @@ class EstimateItemForm(forms.Form):
     actual_quantity = forms.DecimalField(
         widget=forms.NumberInput(attrs={
             'placeholder': 'Enter actual quantity',
+            'step': .25,
             'required': False,
         })
     )
