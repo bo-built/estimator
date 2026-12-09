@@ -55,7 +55,12 @@ def preload_work_catalogue(*, user, flush=False, replace=True):
     if flush:
         ProductionProcessType.objects.filter(user=user).all().delete()
 
-    with open("data/Estimator Starter Catalogues - Production Processes.csv", mode="r", newline="", encoding="utf-8") as file:
+    with open(
+        "data/Estimator Starter Catalogues - Production Processes.csv",
+        mode="r",
+        newline="",
+        encoding="utf-8"
+    ) as file:
         reader = csv.DictReader(file)
         lines = list(reader)
         for line in lines:
