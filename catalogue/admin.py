@@ -19,6 +19,6 @@ class MaterialTypeAdmin(ProjectChargableAdmin):
     pass
 
 
-@admin.register(models.WorkType)
-class WorkTypeAdmin(ProjectChargableAdmin):
+@admin.register(models.ProductionProcessType)
+class ProductionProcessTypeAdmin(ProjectChargableAdmin):
     pass

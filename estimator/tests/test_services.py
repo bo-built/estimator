@@ -109,7 +109,7 @@ class TestAddLaborEstimateItemToProject(EstimateItemTestMixin, PreloadCatalogueT
     estimate_class = ProductionProcess
 
     def get_source_item(self):
-        return self.user.worktype_set.all()[3]
+        return self.user.productionprocesstype_set.all()[3]
 
 
 class TestAggregateTotals(PreloadCatalogueTestCase):
@@ -137,7 +137,7 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
             estimate_item = add_estimate_item_to_project(
                 _class=ProductionProcess,
                 project=self.project,
-                source_item=self.user.worktype_set.all()[i],
+                source_item=self.user.productionprocesstype_set.all()[i],
                 estimated_quantity=5,
             )
             self.total_estimated_work_cost += estimate_item.estimated_cost

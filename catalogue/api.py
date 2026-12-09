@@ -4,7 +4,7 @@ from rest_framework import status
 
 from estimator.api_utils import AuthenticatedApiView
 
-from catalogue.models import WorkType, MaterialType
+from catalogue.models import ProductionProcessType, MaterialType
 from catalogue import serializers, services
 
 
@@ -141,9 +141,9 @@ class CatalogueItemApi(AuthenticatedApiView):
 class WorkItemsApi(CatalogueItemApi):
     def setup(self, request, *args, **kwargs):
         super().setup(request, *args, **kwargs)
-        self.serializer_class = serializers.WorkTypeSerializer
-        self.queryset = request.user.worktype_set
-        self.model = WorkType
+        self.serializer_class = serializers.ProductionProcessTypeSerializer
+        self.queryset = request.user.productionprocesstype_set
+        self.model = ProductionProcessType
 
 
 class MaterialItemsApi(CatalogueItemApi):

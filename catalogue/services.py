@@ -1,6 +1,6 @@
 import csv
 
-from catalogue.models import MaterialType, WorkType
+from catalogue.models import MaterialType, ProductionProcessType
 
 
 def search_catalogue_items(*, user, model, search_term) -> list:
@@ -48,7 +48,7 @@ def preload_materials_catalogue(*, user, flush=False, replace=True):
 
 def preload_work_catalogue(*, user, flush=False, replace=True):
     if flush:
-        WorkType.objects.filter(user=user).all().delete()
+        ProductionProcessType.objects.filter(user=user).all().delete()
 
     with open("data/work-catalogue-starter.csv", mode="r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
@@ -56,11 +56,11 @@ def preload_work_catalogue(*, user, flush=False, replace=True):
         for line in lines:
             work_type = None
             sku = line['sku']
-            exists = WorkType.objects.filter(sku=sku, user=user).first()
+            exists = ProductionProcessType.objects.filter(sku=sku, user=user).first()
             if exists and replace:
                 work_type = exists
             elif not exists:
-                work_type = WorkType(user=user, sku=sku)
+                work_type = ProductionProcessType(user=user, sku=sku)
 
             if work_type:
                 work_type.name = line['name']

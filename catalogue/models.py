@@ -36,7 +36,7 @@ class EstimableItemModel(models.Model):
         return 0
 
 
-class WorkType(EstimableItemModel):
+class ProductionProcessType(EstimableItemModel):
 
     def __str__(self):
         return 'Work Type <pk: {}>: {}'.format(

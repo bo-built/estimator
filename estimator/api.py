@@ -3,7 +3,7 @@ from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 
-from catalogue.models import WorkType, MaterialType
+from catalogue.models import ProductionProcessType, MaterialType
 
 from estimator.api_utils import AuthenticatedApiView
 from estimator.models import Project, MaterialItemEstimate, ProductionProcess
@@ -322,6 +322,6 @@ class ProjectMaterialEstimateApi(ProjectEstimateItemApi):
 class ProductionProcessApi(ProjectEstimateItemApi):
     def setup(self, request, project_pk, item_pk=None):
         super().setup(request, project_pk, item_pk)
-        self.source_model = WorkType
+        self.source_model = ProductionProcessType
         self.model = ProductionProcess
         self.serializer = serializers.ProductionProcessSerializer

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from catalogue.models import (
-    WorkType,
+    ProductionProcessType,
     MaterialType,
 )
 
@@ -19,9 +19,9 @@ class BaseItemTypeSerializer(serializers.HyperlinkedModelSerializer):
         ]
 
 
-class WorkTypeSerializer(BaseItemTypeSerializer):
+class ProductionProcessTypeSerializer(BaseItemTypeSerializer):
     class Meta(BaseItemTypeSerializer.Meta):
-        model = WorkType
+        model = ProductionProcessType
 
 
 class MaterialTypeSerializer(BaseItemTypeSerializer):

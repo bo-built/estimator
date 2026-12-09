@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 
 from estimator.model_classes import AggregateCalculationModel, EstimatableCalculationModel
-from catalogue.models import (MaterialType, WorkType)
+from catalogue.models import (MaterialType, ProductionProcessType)
 
 
 class Project(models.Model):
@@ -116,7 +116,7 @@ class MaterialAggregate(AggregateCalculationModel):
 
 class ProductionProcess(EstimatableCalculationModel):
     source = models.ForeignKey(
-        WorkType,
+        ProductionProcessType,
         blank=True,
         null=True,
         on_delete=models.SET_NULL
