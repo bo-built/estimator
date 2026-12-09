@@ -9,7 +9,7 @@ class BaseItemTypeSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         fields = [
             'pk',
-            'sku',
+            'code',
             'name',
             'description',
             'cost_rate',

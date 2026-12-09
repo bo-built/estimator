@@ -21,18 +21,20 @@ class MaterialCatalogue(CatalogueView):
             'fetch_url': reverse('catalogue_api:material_catalogue'),
             'header': 'Materials',
             'unit_name': 'Unit',
+            'markup_name': 'Markup Multiplier',
             'new_item_form': self.new_item_form,
             'edit_item_form': self.edit_item_form,
         }
         return HttpResponse(self.template.render(context, request))
 
 
-class WorkCatalogue(CatalogueView):
+class ProductionProcessCatalogue(CatalogueView):
     def get(self, request):
         context = {
             'fetch_url': reverse('catalogue_api:work_catalogue'),
-            'header': 'Work Type',
+            'header': 'Production Process',
             'unit_name': 'Hour',
+            'markup_name': 'Rate Multiplier',
             'new_item_form': self.new_item_form,
             'edit_item_form': self.edit_item_form,
         }

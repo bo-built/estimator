@@ -5,7 +5,7 @@ from catalogue import models
 class ProjectChargableAdmin(admin.ModelAdmin):
     readonly_fields = ['charge_per_unit', ]
     list_display = ['pk', 'name', 'cost_rate', 'charge_multiplier', 'charge_rate']
-    list_display = ['sku', 'name', 'cost_rate', 'charge_multiplier', 'charge_rate']
+    list_display = ['code', 'name', 'cost_rate', 'charge_multiplier', 'charge_rate']
 
     @admin.display(description='Charge Rate')
     def charge_per_unit(self, obj):

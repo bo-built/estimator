@@ -19,6 +19,8 @@ def search_catalogue_items(*, user, model, search_term) -> list:
 
 
 def preload_materials_catalogue(*, user, flush=False, replace=True):
+    # TODO bring up to speed with new naming conventions
+    # TODO write test
     if flush:
         MaterialType.objects.filter(user=user).all().delete()
 
@@ -27,15 +29,17 @@ def preload_materials_catalogue(*, user, flush=False, replace=True):
         lines = list(reader)
         for line in lines:
             material_type = None
-            sku_fields = ['sku1', 'sku2', 'sku3']
-            skus = [line[sku_field].strip() for sku_field in sku_fields if line[sku_field].strip()]
+            code_fields = ['code1', 'code2', 'code3']
+            codes = [
+                line[code_field].strip() for code_field in code_fields if line[code_field].strip()
+            ]
 
-            sku = ('-').join(skus)
-            exists = MaterialType.objects.filter(sku=sku, user=user).first()
+            code = ('-').join(codes)
+            exists = MaterialType.objects.filter(code=code, user=user).first()
             if exists and replace:
                 material_type = exists
             elif not exists:
-                material_type = MaterialType(user=user, sku=sku)
+                material_type = MaterialType(user=user, code=code)
 
             if material_type:
                 material_type.name = line['name']
@@ -55,12 +59,12 @@ def preload_work_catalogue(*, user, flush=False, replace=True):
         lines = list(reader)
         for line in lines:
             work_type = None
-            sku = line['sku']
-            exists = ProductionProcessType.objects.filter(sku=sku, user=user).first()
+            code = line['code']
+            exists = ProductionProcessType.objects.filter(code=code, user=user).first()
             if exists and replace:
                 work_type = exists
             elif not exists:
-                work_type = ProductionProcessType(user=user, sku=sku)
+                work_type = ProductionProcessType(user=user, code=code)
 
             if work_type:
                 work_type.name = line['name']

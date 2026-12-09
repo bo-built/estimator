@@ -10,8 +10,8 @@ urlpatterns = [
         name='material_catalogue_dasboard',
     ),
     path(
-        'work-catalogue/',
-        views.WorkCatalogue.as_view(),
-        name='work_catalogue_dasboard',
+        'production-process-catalogue/',
+        views.ProductionProcessCatalogue.as_view(),
+        name='production_process_catalogue_dasboard',
     ),
 ]

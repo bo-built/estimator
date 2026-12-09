@@ -31,8 +31,8 @@ document.addEventListener('alpine:init', () => {
 
             return this.activeCatalogue.filter(item => {
                 const nameMatch = item.name?.toLowerCase().includes(query);
-                const skuMatch = item.sku?.toLowerCase().includes(query);
-                return nameMatch || skuMatch;
+                const codeMatch = item.code?.toLowerCase().includes(query);
+                return nameMatch || codeMatch;
             });
         },
 

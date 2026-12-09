@@ -20,19 +20,55 @@
         <div class="col-12" id="materials container" x-show="catalogueLoaded">
             <div class="row">
                 <div class="col-12">
-                    <button class="btn btn-info btn-sm" @click="showNewItem=!showNewItem" x-show="!showNewItem">+
-                        item</button>
+                    <button class="btn btn-info btn-sm"
+                        @click="showNewItem=!showNewItem"
+                        x-show="!showNewItem">+ item</button>
                 </div>
             </div>
             <div class="row catalogue_row" x-show="showNewItem">
                 {% include 'catalogue/includes/item_form.html' with formTarget="newItemDraft" %}
             </div>
             <div class="row">
-                <div class="col-md-3">Name</div>
-                <div class="col-md-2">SKU</div>
-                <div class="col-md-2">Cost / {{unit_name}}</div>
-                <div class="col-md-2">Markup</div>
-                <div class="col-md-1">Charge / {{unit_name}}</div>
+                <div class="col-md-3">
+                    <div
+                        {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Name for this item">
+                        Name
+                        {% include 'includes/svg-icons/info-tip.html' %}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div
+                        {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="A unique code to identify this item">
+                        Code
+                        {% include 'includes/svg-icons/info-tip.html' %}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div
+                        {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How much does it cost YOU per {{unit_name}}?">
+                        Cost / {{unit_name}}
+                        {% include 'includes/svg-icons/info-tip.html' %}
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div
+                        {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="How much do you multiply by per {{unit_name}} to calculate client charges?">
+                        {{markup_name}}
+                        {% include 'includes/svg-icons/info-tip.html' %}
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <div
+                        {% include 'includes/snippets/theader-with-tooltip.html' %}
+                        data-bs-title="Client charge per {{unit_name}}">
+                        Charge / {{unit_name}}
+                        {% include 'includes/svg-icons/info-tip.html' %}
+                    </div>
+                </div>
                 <div class="col-md-1"></div>
                 <div class="col-md-1"></div>
                 <hr />

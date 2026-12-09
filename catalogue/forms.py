@@ -20,8 +20,8 @@ class EstimableItemQuickForm(forms.Form):
         self.fields['name'].widget.attrs[':class'] = (
             f"{{ 'is-invalid': nameIsDuplicate({self.x_model}) }}"
         )
-        self.fields['sku'].widget.attrs[':class'] = (
-            f"{{ 'is-invalid': skuIsDuplicate({self.x_model}) }}"
+        self.fields['code'].widget.attrs[':class'] = (
+            f"{{ 'is-invalid': codeIsDuplicate({self.x_model}) }}"
         )
 
     name = forms.CharField(
@@ -31,9 +31,9 @@ class EstimableItemQuickForm(forms.Form):
         })
     )
 
-    sku = forms.CharField(
+    code = forms.CharField(
         widget=forms.TextInput(attrs={
-            'placeholder': 'Item SKU...',
+            'placeholder': 'Item Code...',
             'required': True,
         })
     )

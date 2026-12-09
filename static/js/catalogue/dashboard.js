@@ -15,13 +15,13 @@ document.addEventListener('alpine:init', () => {
             return {
                 pk: 0,
                 name: null,
-                sku: null,
+                code: null,
                 cost_rate: null,
                 charge_multiplier: null,
                 charge_rate: 0,
                 errors: {
                     name: false,
-                    sku: false,
+                    code: false,
                     cost_rate: false,
                     charge_multiplier: false,
                 },
@@ -55,7 +55,7 @@ document.addEventListener('alpine:init', () => {
             this.editDraft = { ...item };
             this.editDraft.errors = {
                 name: false,
-                sku: false,
+                code: false,
                 cost_rate: false,
                 charge_multiplier: false,
             };
@@ -92,22 +92,22 @@ document.addEventListener('alpine:init', () => {
             );
         },
 
-        skuIsDuplicate(draftToCheck) {
+        codeIsDuplicate(draftToCheck) {
             // Checks given draftToCheck - either an editItem or newItem
             // against the existing SKUs to make sure no dupes are submitted
-            const draftSku = draftToCheck.sku?.trim().toLowerCase();
+            const draftSku = draftToCheck.code?.trim().toLowerCase();
             if (!draftSku) return false;
 
             return this.catalogue.some(item =>
                 item.pk !== draftToCheck.pk &&
-                item.sku?.trim().toLowerCase() === draftSku
+                item.code?.trim().toLowerCase() === draftSku
             );
         },
 
         clearErrorDisplays(item) {
             // Clear item errors
             item.errors.name = false;
-            item.errors.sku = false;
+            item.errors.code = false;
             item.errors.cost_rate = false;
             item.errors.charge_multiplier = false;
         },
@@ -120,8 +120,8 @@ document.addEventListener('alpine:init', () => {
                 item.errors.name = true;
                 hasErrors = true;
             }
-            if (!item.sku?.trim() || this.skuIsDuplicate(item)) {
-                item.errors.sku = true;
+            if (!item.code?.trim() || this.codeIsDuplicate(item)) {
+                item.errors.code = true;
                 hasErrors = true;
             }
             if (!validNumber(item.cost_rate)) {

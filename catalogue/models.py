@@ -11,7 +11,7 @@ class EstimableItemModel(models.Model):
     """
     class Meta:
         abstract = True
-        unique_together = ('sku', 'user', )
+        unique_together = ('code', 'user', )
         ordering = ('name', )
 
     field_help_texts = {}
@@ -24,7 +24,7 @@ class EstimableItemModel(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=255, db_index=True)
-    sku = models.CharField(max_length=100, db_index=True)
+    code = models.CharField(max_length=100, db_index=True)
     description = models.TextField(blank=True)
     cost_rate = models.DecimalField(max_digits=10, decimal_places=2)
     charge_multiplier = models.DecimalField(max_digits=10, decimal_places=2, default=2)
@@ -45,7 +45,7 @@ class ProductionProcessType(EstimableItemModel):
         )
 
     field_help_texts = {
-        'sku': 'Give this work type a unique identifier in your catalogue.',
+        'code': 'Give this work type a unique identifier in your catalogue.',
         'cost_rate': (
             'How much do YOU pay per hour of this work type? Do you pay yourself $25/hr? '
             'Do you pay an employee $30/hr? Do you pay a contractor $100/hr?.',
@@ -65,7 +65,7 @@ class ProductionProcessType(EstimableItemModel):
 
 class MaterialType(EstimableItemModel):
 
-    # TO DO sku and user need to be unique but Meta is already declared
+    # TO DO code and user need to be unique but Meta is already declared
 
     def __str__(self):
         return 'Material Type <pk: {}>: {}'.format(
@@ -74,7 +74,7 @@ class MaterialType(EstimableItemModel):
         )
 
     field_help_texts = {
-        'sku': 'Give this material a unique identifier in your catalogue.',
+        'code': 'Give this material a unique identifier in your catalogue.',
         'cost_rate': (
             'How much do YOU pay per unit of this material?',
         ),
