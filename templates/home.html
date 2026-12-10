@@ -66,11 +66,11 @@
                     </div>
                 </div> <!-- END LOADING BOX -->
 
-                <div class="card" x-show="user && user.is_demo || generate_demo_status =='success'"> <!-- SUCCESS BOX -->
+                <div class="card" x-show="Boolean(user?.is_demo) || generate_demo_status === 'success'"> <!-- SUCCESS BOX -->
                     <div class="card-body">
                         <div class="alert alert-success">
                             <p><strong>Welcome to your demo!</strong></p>
-                            <p>You have about 72 hours until it expires. </p>
+                            <p>You have about <span x-text="user.hours_until_expiration"></span> hours until it expires. </p>
                             <p>View your production process or materials catalogue to get started, or head right to projects!</p>
                         </div>
                     </div>

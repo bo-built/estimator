@@ -56,7 +56,7 @@ class Login(View):
             password_check = user.check_password(request.POST.get('password'))
             if password_check:
                 login(request, user)
-                return redirect('user:home')
+                return redirect('estimator:projects_landing_page')
             else:
                 error = 'Password is incorrect'
         else:
