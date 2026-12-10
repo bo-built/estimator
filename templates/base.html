@@ -7,13 +7,13 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<title>{% block title_tag %}{% endblock %} | Fabricator Estimator</title>
-	<script src="{% static '/js/vendor/jquery/jquery-4.1.0.min.js' %}" crossorigin="anonymous"></script>
-	<script src="{% static '/js/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+	<script src="{% static 'js/vendor/jquery/jquery-4.1.0.min.js' %}" crossorigin="anonymous"></script>
+	<script src="{% static 'js/vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
 	<link rel="stylesheet" href="{% static 'css/themes/bootstrap-'|add:BOOTSTRAP_THEME|add:'/bootstrap.min.css' %}" />
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 	<link rel="stylesheet" href="{% static 'css/site-style.css' %}" />
 	<link rel="stylesheet" href="{% static 'css/themes/bootstrap-'|add:BOOTSTRAP_THEME|add:'/overrides.css' %}" />
-	<script defer src="{% static '/js/vendor/alpine/alpine.min.js' %}"></script>
+	<script defer src="{% static 'js/vendor/alpine/alpine.min.js' %}"></script>
 	<script src="{% static 'js/nav.js' %}"></script>
 	{% block extra_header %}{% endblock %}
 </head>
