@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from decimal import Decimal
 
-from catalogue.services import preload_materials_catalogue, preload_work_catalogue
+from catalogue.services import preload_materials_catalogue, preload_production_process_catalogue
 
 from estimator.models import MaterialItemEstimate, ProductionProcess
 from estimator.services import (
@@ -30,7 +30,7 @@ class PreloadCatalogueTestCase(AutheniticatedUserTestCase):
     def setUp(self):
         super().setUp()
         preload_materials_catalogue(user=self.user)
-        preload_work_catalogue(user=self.user)
+        preload_production_process_catalogue(user=self.user)
 
 
 class TestCreateProjectService(AutheniticatedUserTestCase):
