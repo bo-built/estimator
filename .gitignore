@@ -2,3 +2,7 @@
 *.sqlite3
 .vscode
 *.DS_store
+/staticfiles/
+__pycache__/
+*.py[cod]
+.env
