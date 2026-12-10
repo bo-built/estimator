@@ -19,11 +19,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-#_7rkcf-ja$qpsb^)!$bm9xp8l&+s%)x4is6j*==zs3l$2s&at'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = []
 
@@ -38,6 +36,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.forms',
+    'corsheaders',
     'rest_framework',
     'usermanager',
     'catalogue',
@@ -75,17 +74,6 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
-
-
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
 
 
 # Password validation
@@ -148,7 +136,7 @@ APP_USER_SETTINGS = {
     # if false, email address will serve as their primary identifier
     'use_username': True,
     # if false, password strength validation will be bypassed
-    'strict_password_enforcement': False,
+    'strict_password_enforcement': True,
     # password min length
     'password_min_length': 8,
 }
