@@ -9,21 +9,22 @@
 <div x-data="pageApp" x-init="initPage('{% url 'userapi:get_user' %}', '{% url 'userapi:create_demo_user' %}')">
     <div class="row">
         <div class="col-md-7"> <!--- ABOUT -->
-            <h2>Welcome to Fabricator Estimator: A fabrication project estimating and cost tracking application</h2>
+            <h2>Welcome to Fabricator Estimator</h2>
+            <div class="space-bottom"><em>A fabrication project estimating and cost tracking application</em></div>
             <h3>About</h3>
             <p>Fabricator Estimator is a Django application for managing fabrication project estimates, tracking
                 actual costs, and calculating profitability.</p>
             <h4>Key Features:</h4>
             <ul>
-                <li><em>Reusable catalogues</em>: Create and maintain catalogues of materials and
+                <li><strong>Reusable catalogues</strong>: Create and maintain catalogues of materials and
                     production processes, including default costs and pricing multipliers.</li>
-                <li><em>Flexible project estimates</em>: Add catalogue items to projects, override
-                    default costs and pricing for individual jobs, or create one-off items
+                <li><strong>Flexible project estimates</strong>: Add catalogue itstrongs to projects, override
+                    default costs and pricing for individual jobs, or create one-off itstrongs
                     specific to a project.</li>
-                <li><em>Automated calculations</em>: Calculate estimated costs, recommended charges,
+                <li><strong>Automated calculations</strong>: Calculate estimated costs, recommended charges,
                     and projected profit based on material quantities, production hours,
                     and pricing rules.</li>
-                <li><em>Actual cost and revenue tracking</em>: Record actual material usage, production
+                <li><strong>Actual cost and revenue tracking</strong>: Record actual material usage, production
                     hours, and invoiced amounts. Project totals and profitability recalculate
                     automatically as actuals are entered.</li>
             </ul>
@@ -71,17 +72,20 @@
                         <div class="alert alert-success">
                             <p><strong>Welcome to your demo!</strong></p>
                             <p>You have about <span x-text="user.hours_until_expiration"></span> hours until it expires. </p>
-                            <p>View your production process or materials catalogue to get started, or head right to projects!</p>
+                            <p>View your <a href="{% url 'catalogue:production_process_catalogue_dasboard' %}">production processes</a>
+                                or <a href="{% url 'catalogue:material_catalogue_dasboard' %}">materials catalogue</a>
+                                to get started, or head right to your <a href="{% url 'estimator:projects_landing_page' %}">projects</a>!</p>
                         </div>
                     </div>
                 </div> <!-- END SUCCESS BOX -->
 
                 <div class="card" x-show="!user && generate_demo_status !='loading' && generate_demo_status !='success'"><!-- DEMO BOX -->
-                    <div class="card-header h5">Just want to try it out?</div>
+                    <div class="card-header h5">Explore the application</div>
                     <div class="card-body">
                         <div class="alert alert-danger" x-show="generate_demo_status == 'error'">
                             Error generating demo account. Try again?
                         </div>
+                        <p>You'll get a temporary account with preloaded material and production process catalogues, plus a sample project to explore.</p>
                         <form @submit.prevent="generateDemoUser()">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-lg btn-success btn-full">
