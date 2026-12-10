@@ -6,6 +6,7 @@ from django.shortcuts import redirect
 from django.template import loader
 from django.views.generic import TemplateView
 from django.views import View
+from django.utils import timezone
 from django.urls import reverse
 
 from usermanager import forms
@@ -17,6 +18,18 @@ class ProtectedView(LoginRequiredMixin, TemplateView):
     '''
     template_name = 'protected_dashboard.html'
     login_url = '/login/'
+
+    def dispatch(self, request, *args, **kwargs):
+        user = request.user
+
+        if user.appuser.is_demo and (
+            not user.appuser.expiration or user.appuser.expiration <= timezone.now()
+        ):
+            logout(request)
+            services.delete_user(user)
+            return redirect(self.login_url)
+
+        return super().dispatch(request, *args, **kwargs)
 
 
 class Home(View):

@@ -194,3 +194,8 @@ def generate_demo_user():
     preload_materials_catalogue(user=user, flush=False, replace=False)
     preload_demo_project(user=user)
     return user
+
+
+@transaction.atomic
+def delete_user(user):
+    user.delete()
