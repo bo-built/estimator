@@ -3,59 +3,95 @@
 {% block title_tag %}Home{% endblock %}
 {% block extra_header %}
 <script src="{% static 'js/utils.js' %}"></script>
+<script src="{% static 'js/usermanager/homepage.js' %}"></script>
 {% endblock %}
 {% block page_content %}
-<div class="row">
-    <div class="col-12">
-        {% if user.is_authenticated %}
-        <h1 class="display-4">Welcome, {{ user.first_name }}!</h1>
-        {% else %}
-        <h1 class="display-4">Welcome to Your New Django App</h1>
-        {% endif %}
-    </div>
-</div>
+<div x-data="pageApp" x-init="initPage('{% url 'userapi:get_user' %}', '{% url 'userapi:create_demo_user' %}')">
+    <div class="row">
+        <div class="col-md-7"> <!--- ABOUT -->
+            <h2>Welcome to Fabricator Estimator: A fabrication project estimating and cost tracking application</h2>
+            <h3>About</h3>
+            <p>Fabricator Estimator is a Django application for managing fabrication project estimates, tracking
+                actual costs, and calculating profitability.</p>
+            <h4>Key Features:</h4>
+            <ul>
+                <li><em>Reusable catalogues</em>: Create and maintain catalogues of materials and
+                    production processes, including default costs and pricing multipliers.</li>
+                <li><em>Flexible project estimates</em>: Add catalogue items to projects, override
+                    default costs and pricing for individual jobs, or create one-off items
+                    specific to a project.</li>
+                <li><em>Automated calculations</em>: Calculate estimated costs, recommended charges,
+                    and projected profit based on material quantities, production hours,
+                    and pricing rules.</li>
+                <li><em>Actual cost and revenue tracking</em>: Record actual material usage, production
+                    hours, and invoiced amounts. Project totals and profitability recalculate
+                    automatically as actuals are entered.</li>
+            </ul>
+            <h4>Tech Stack</h4>
+            <p>The backend is built with Python and Django, with an emphasis on reusable data models,
+                self-documenting code, automated test coverage,
+                service-layer business logic, and consistent calculations across project estimates
+                and actuals.</p>
+            <p>The frontend uses Django forms and serializers, Bootstrap for styling (specifically, a
+                <a href="https://bootswatch.com/" target="_blank">Bootswatch template</a>), and Alpine.js
+                for lightweight client-side interactivity.
+            </p>
+            </p>
+        </div> <!--- END ABOUT -->
+        <div class="col-md-1"></div>
+        <div class="col-md-4">
+            <div class="row">
 
-<div class="row">
-    <div class="col-md-7">
-        <p>Your application is up and running! This starter template comes pre-configured with user registration,
-            session authentication, profile management, and reactive Alpine.js forms styled with Bootstrap.</p>
-        <p>Next steps:</p>
-        <ul>
-            <li>Test out the pre-built Sign Up, Log In, and Profile flows in the navigation bar.</li>
-            <li>Spin up a new Django app with
-                <kbd>python manage.py startapp your_app</kbd>.
-            </li>
-            <li>Replace this placeholder text in templates/ with your own landing page content.</li>
-        </ul>
-    </div>
-    <div class="col-md-1"></div>
-    <div class="col-md-4">
-        <div class="card">
-            <div class="card-body">
-                {% if user.is_authenticated %}
-                <h5 class="card-title">Your Profile</h5>
-                <p class="card-text">Manage your account settings and personal information.</p>
+                <div class="card space-bottom" x-show="!user && generate_demo_status!='success'"> <!-- LOGIN BOX -->
+                    <div class="card-header h5">Log In</div>
+                    <div class="card-body">
+                        <form class="form" method="post" action="{% url 'user:login' %}">
+                            {% csrf_token %}
+                            {{ login_form.as_p }}
+                            <button type="submit" class="btn btn-primary space-bottom">Log in</button>
+                        </form>
+                        <div class="card-footer">
+                            <p>Don't have an account?</p>
+                            <a href="{% url 'user:register' %}" class="btn btn-primary btn-full">Sign Up</a>
+                        </div>
+                    </div>
+                </div><!-- END LOGIN BOX -->
 
-                <div class="card-footer">
-                    <a href="{% url 'user:profile' %}" class="btn btn-primary">View Profile</a>
-                </div>
-                {% else %}
-                <h5 class="card-title">Log In</h5>
-                <hr />
-                <form class="form" method="post" action="{% url 'user:login' %}">
-                    {% csrf_token %}
-                    {{ login_form.as_p }}
-                    <button type="submit" class="btn btn-primary">Log in</button>
-                </form>
-                <div class="card-footer">
-                    Don't have an account?
-                    <a href="{% url 'user:register' %}" class="btn btn-outline-primary float-end">Sign Up</a>
-                </div>
-                {% endif %}
+                <div class="card" x-show="!user && generate_demo_status =='loading'"> <!-- LOADING BOX -->
+                    <div class="card-body">
+                        Generating demo account...
+                        <div class="spinner-border text-info" role="status">
+                            <span class="visually-hidden"></span>
+                        </div>
+                    </div>
+                </div> <!-- END LOADING BOX -->
+
+                <div class="card" x-show="user && user.is_demo || generate_demo_status =='success'"> <!-- SUCCESS BOX -->
+                    <div class="card-body">
+                        <div class="alert alert-success">
+                            <p><strong>Welcome to your demo!</strong></p>
+                            <p>You have about 72 hours until it expires. </p>
+                            <p>View your production process or materials catalogue to get started, or head right to projects!</p>
+                        </div>
+                    </div>
+                </div> <!-- END SUCCESS BOX -->
+
+                <div class="card" x-show="!user && generate_demo_status !='loading' && generate_demo_status !='success'"><!-- DEMO BOX -->
+                    <div class="card-header h5">Just want to try it out?</div>
+                    <div class="card-body">
+                        <div class="alert alert-danger" x-show="generate_demo_status == 'error'">
+                            Error generating demo account. Try again?
+                        </div>
+                        <form @submit.prevent="generateDemoUser()">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-lg btn-success btn-full">
+                                Initiate a Demo Account
+                            </button>
+                        </form>
+                    </div>
+                </div><!-- END DEMO BOX -->
             </div>
         </div>
     </div>
 </div>
-
-
 {% endblock %}

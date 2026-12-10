@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.contrib.auth import login
 from django.db import IntegrityError
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -54,11 +55,14 @@ class RegisterUser(APIView):
 
 
 class GetUser(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get(self, request):
-        serializer = serializers.UserProfileSerializer(request.user)
-        return Response(serializer.data)
+        if request.user.is_authenticated:
+            serializer = serializers.UserProfileSerializer(request.user)
+            return Response(serializer.data)
+        else:
+            return Response({})
 
 
 class UpdateUser(APIView):
@@ -133,12 +137,27 @@ class UpdateUserPassword(APIView):
             )
 
 
-'''
-{
-'email': 'test@admin.com',
-'username': 'myname',
-'first_name': 'bo',
-'last_name': 'morin',
-'password': '1asdfpass'
-}
-'''
+class DemoUser(APIView):
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        #try:
+        demo_user = services.generate_demo_user()
+        login(request, demo_user, backend="django.contrib.auth.backends.ModelBackend")
+        serializer = serializers.UserProfileSerializer(demo_user)
+        return Response(
+            {
+                'status': 'ok',
+                'message': 'demo user generated and logged in',
+                'user': serializer.data,
+            }
+        )
+        #except Exception:
+        #    return Response(
+        #        {
+        #            'status': 'data error',
+        #            'message': 'error creating demo user',
+        #        },
+        #        status=status.HTTP_400_BAD_REQUEST
+        #    )
+#

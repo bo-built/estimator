@@ -7,12 +7,12 @@ urlpatterns = [
     path(
         'api/user/',
         api.GetUser.as_view(),
-        name='get',
+        name='get_user',
     ),
     path(
         'api/user/update/',
         api.UpdateUser.as_view(),
-        name='update',
+        name='update_user',
     ),
     path(
         'api/user/update/password/',
@@ -22,6 +22,11 @@ urlpatterns = [
     path(
         'api/user/register/',
         api.RegisterUser.as_view(),
-        name='register',
+        name='register_user',
+    ),
+    path(
+        'api/demouser/create',
+        api.DemoUser.as_view(),
+        name='create_demo_user'
     ),
 ]

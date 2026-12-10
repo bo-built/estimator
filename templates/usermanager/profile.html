@@ -6,7 +6,7 @@
 <script src="{% static 'js/usermanager/profile.js' %}"></script>
 {% endblock %}
 {% block page_content %}
-<div x-data="pageApp" x-init="initPage('{% url 'userapi:get' %}')">
+<div x-data="pageApp" x-init="initPage('{% url 'userapi:get_user' %}')">
     <div x-show="!editPassword">
         <div class="alert alert-success" x-show="profileUpdateSuccess">
             You did it! You updated your profile!
@@ -51,7 +51,7 @@
                         </template>
                     </ul>
                 </div>
-                <form class="form" @submit.prevent="handleUpdateSubmit('{% url 'userapi:update' %}')">
+                <form class="form" @submit.prevent="handleUpdateSubmit('{% url 'userapi:update_user' %}')">
                     {% csrf_token %}
                     <table class="table">
                         {{ form.as_table }}

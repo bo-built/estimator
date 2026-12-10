@@ -1,8 +1,13 @@
+import secrets
+from datetime import timedelta
+from django.utils import timezone
 from django.contrib.auth.models import User
 from django.db import transaction
 from django.conf import settings
 
 from usermanager.models import AppUser
+from catalogue.services import preload_materials_catalogue, preload_production_process_catalogue
+from estimator.services import preload_demo_project
 
 
 def email_is_unique(email, exclude_user=None) -> bool:
@@ -130,7 +135,62 @@ def find_user_by_email(email) -> User:
     return appuser.user if appuser else None
 
 
+@transaction.atomic
 def update_user(user, **kwargs):
     for attr, value in kwargs.items():
         setattr(user, attr, value)
     user.save()
+
+
+def generate_unique_demo_username_and_email():
+    COLORS = [
+        "amber", "azure", "bronze", "cobalt", "coral", "crimson",
+        "emerald", "golden", "indigo", "ivory", "jade", "magenta",
+        "olive", "onyx", "scarlet", "silver", "teal", "violet",
+    ]
+
+    ANIMALS = [
+        "badger", "bear", "bison", "bobcat", "cheetah", "condor",
+        "coyote", "eagle", "falcon", "fox", "heron", "jaguar",
+        "lynx", "osprey", "otter", "panther", "raven", "wolf",
+    ]
+
+    color = secrets.choice(COLORS)
+    animal = secrets.choice(ANIMALS)
+    username_base = f"{color}-{animal}"
+
+    username_postfix_number = 0
+    username_is_verified_unique = False
+    while not username_is_verified_unique:
+        username = f"{username_base}-{username_postfix_number + 1}"
+        existing_count = AppUser.objects.filter(
+                indexed_username=username
+        ).count()
+        if existing_count == 0:
+            username_is_verified_unique = True
+
+    email = f"{username}@app.demo"
+    return (username, email)
+
+
+@transaction.atomic
+def generate_demo_user():
+    (username, email) = generate_unique_demo_username_and_email()
+    expires_at = timezone.now() + timedelta(hours=73)
+    user = User.objects.create_user(
+        email=email,
+        username=username,
+    )
+
+    AppUser.objects.create(
+        user=user,
+        indexed_email=user.email.lower(),
+        indexed_username=user.email.lower(),
+        is_demo=True,
+        expiration=expires_at
+    )
+
+    preload_production_process_catalogue(user=user, flush=False, replace=False)
+    preload_materials_catalogue(user=user, flush=False, replace=False)
+    preload_demo_project(user=user)
+    return user

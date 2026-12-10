@@ -7,7 +7,7 @@ from usermanager.services import (
     quick_create_superuser,
     quick_create_user
 )
-from catalogue.services import preload_materials_catalogue, preload_work_catalogue
+from catalogue.services import preload_materials_catalogue, preload_production_process_catalogue
 
 INFO_STYLE = blue_style = make_style(fg="blue", opts=("bold",))
 
@@ -61,5 +61,5 @@ class Command(BaseCommand):
 
         self.stdout.write(INFO_STYLE("Creating catalogue."))
         preload_materials_catalogue(user=user, flush=True)
-        preload_work_catalogue(user=user, flush=True)
+        preload_production_process_catalogue(user=user, flush=True)
         self.stdout.write(self.style.SUCCESS("Done."))

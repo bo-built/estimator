@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg bg-dark navbar-orange" data-bs-theme="dark">
     <div class="container container-fluid">
-        <a class="navbar-brand" href="{% url 'user:home' %}">QuickApp</a>
+        <a class="navbar-brand" href="{% url 'user:home' %}">Fabricator Estimator</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02"
             aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -23,9 +23,11 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'estimator:projects_landing_page' %}">Projects</a>
                 </li>
+                {% if not user.appuser.is_demo %}
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'user:profile' %}">Profile</a>
                 </li>
+                {% endif %}
                 {% endif %}
             </ul>
             <div class="d-flex">

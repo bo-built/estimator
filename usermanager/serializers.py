@@ -10,6 +10,15 @@ class UserProfileSerializer(serializers.Serializer):
     last_name = serializers.CharField(max_length=150, required=False)
     email = serializers.EmailField(max_length=255, required=False)
     username = serializers.CharField(max_length=150, required=False)
+    is_demo = serializers.CharField(
+        source="appuser.is_demo",
+        read_only=True
+    )
+
+    hours_until_expiration = serializers.IntegerField(
+        source="appuser.hours_until_expiration",
+        read_only=True
+    )
 
     def validate_email(self, value):
         if not services.email_is_unique(value, exclude_user=self.context.get("user")):

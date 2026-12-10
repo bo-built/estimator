@@ -1,6 +1,13 @@
+import decimal
 from django.db import transaction
 
-from estimator.models import Project, WorkAggregate, MaterialAggregate
+from estimator.models import (
+    Project,
+    WorkAggregate,
+    MaterialAggregate,
+    MaterialItemEstimate,
+    ProductionProcess,
+)
 
 
 def project_name_is_unique(*, user, project_name, exclude_project=None) -> bool:
@@ -112,4 +119,52 @@ def remove_estimate_item_from_project(estimate_item) -> Project:
     project.materialaggregate.aggregate_values()
     project.set_calculated_totals()
     project.save()
+    return project
+
+
+def preload_demo_project(*, user) -> Project:
+    project_name = 'Bookseller Market Cart'
+    description = (
+        'A knockdown book stand for small bookshop seller to take to markets. Use exterior grade '
+        'plywood, hardwood face framing to hide any raw edges, and laser etched branding elements. '
+    )
+    project = create_project(user=user, project_name=project_name, description=description)
+
+    materials = {
+        'bbply-48-34': 3,
+        'finish-marinecoat': 1.5,
+        'lmbr-white-oak-54': 12,
+        'mdf12': 1,
+    }
+
+    production_processes = {
+        'cadcam-1': 20,
+        'cadcam-3': 3,
+        'cadcam-2': 1,
+        'millwork-1': 1,
+        'laser-1': 3,
+        'assembly-1': 3,
+        'assembly-2': 3,
+        'finishing-1': 5,
+    }
+
+    for code, quantity in materials.items():
+        source_item = user.materialtype_set.get(code=code)
+        _class = MaterialItemEstimate
+        add_estimate_item_to_project(
+            project=project,
+            _class=_class,
+            source_item=source_item,
+            estimated_quantity=decimal.Decimal(quantity)
+        )
+
+    for code, quantity in production_processes.items():
+        source_item = user.productionprocesstype_set.get(code=code)
+        _class = ProductionProcess
+        add_estimate_item_to_project(
+            project=project,
+            _class=_class,
+            source_item=source_item,
+            estimated_quantity=decimal.Decimal(quantity)
+        )
     return project

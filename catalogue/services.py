@@ -51,7 +51,7 @@ def preload_materials_catalogue(*, user, flush=False, replace=True):
                 material_type.save()
 
 
-def preload_work_catalogue(*, user, flush=False, replace=True):
+def preload_production_process_catalogue(*, user, flush=False, replace=True):
     if flush:
         ProductionProcessType.objects.filter(user=user).all().delete()
 
