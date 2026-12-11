@@ -1,30 +1,29 @@
-<table class="table">
-    <thead>
-        <tr>
-            <td></td>
-            <th>Estimated</th>
-            <th>Realized</th>
-            <th>Difference</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th>Charges:</th>
-            <td x-text="formatCurrency(project.estimated_charge)"></td>
-            <td x-text="formatCurrency(project.invoiced_charge)"></td>
-            <td x-text="formatCurrency(project.invoiced_charge - project.estimated_charge)"></td>
-        </tr>
-        <tr>
-            <th>Costs:</th>
-            <td x-text="formatCurrency(project.estimated_cost)"></td>
-            <td x-text="formatCurrency(project.realized_cost)"></td>
-            <td x-text="formatCurrency(project.realized_cost - project.estimated_cost)"></td>
-        </tr>
-        <tr>
-            <th>Profit:</th>
-            <td x-text="formatCurrency(project.estimated_profit)"></td>
-            <td x-text="formatCurrency(project.realized_profit)"></td>
-            <td x-text="formatCurrency(project.realized_profit - project.estimated_profit)"></td>
-        </tr>
-    </tbody>
-</table>
+<div class="card">
+    <div class="card-body">
+        <div class="row project-summary-row_header">
+            <div class="col-3"></div>
+            <div class="col-3">Estimated</div>
+            <div class="col-3">Realized</div>
+            <div class="col-3 d-none d-md-block">Difference</div>
+            <div class="col-3 d-block d-md-none">Diff.</div>
+        </div>
+        <div class="row project-summary-row_row">
+            <div class="col-3">Charges:</div>
+            <div class="col-3" x-text="formatCurrency(project.estimated_charge)"></div>
+            <div class="col-3" x-text="formatCurrency(project.invoiced_charge)"></div>
+            <div class="col-3" x-text="formatCurrency(project.invoiced_charge - project.estimated_charge)"></div>
+        </div>
+        <div class="row project-summary-row_row">
+            <div class="col-3">Costs:</div>
+            <div class="col-3" x-text="formatCurrency(project.estimated_cost)"></div>
+            <div class="col-3" x-text="formatCurrency(project.realized_cost)"></div>
+            <div class="col-3" x-text="formatCurrency(project.realized_cost - project.estimated_cost)"></div>
+        </div>
+        <div class="row project-summary-row_row">
+            <div class="col-3">Profit:</div>
+            <div class="col-3" x-text="formatCurrency(project.estimated_profit)"></div>
+            <div class="col-3" x-text="formatCurrency(project.realized_profit)"></div>
+            <div class="col-3" x-text="formatCurrency(project.realized_profit - project.estimated_profit)"></div>
+        </div>
+    </div>
+</div>

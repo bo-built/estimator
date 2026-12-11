@@ -45,6 +45,7 @@ class EstimateItemForm(forms.Form):
         self.x_model = x_model
         self.template_name_table = 'forms/form_row_inputs.html'
         calculable_fields = [
+            'estimated_quantity',
             'cost_rate',
             'charge_multiplier',
             'actual_quantity',

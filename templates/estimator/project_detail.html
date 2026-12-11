@@ -16,20 +16,38 @@
     </div>
     <div x-show="projectLoaded && materialLoaded && prodProcessLoaded">
         <div class="row" id="project_details">
-            <div class="col-6">
+            <div class="col-12 col-lg-6">
                 {% include 'estimator/includes/project_detail_box.html' %}
             </div>
-            <div class="col-1"></div>
-            <div class="col-5">
+            <div class="col-12 col-lg-1"></div>
+            <div class="col-12 col-lg-5">
                 {% include 'estimator/includes/project_finance_summary.html' %}
             </div>
         </div> <!-- end project details row -->
+
         <div id="materials">
-            {% include 'estimator/includes/project_materials_table.html' %}
+            <div class="row space-bottom space-top">
+                <div class="col-12 col-lg-8">
+                    <h3>Estimated Materials</h3>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <button class="btn btn-info" @click="showMaterialCatalogue()">Add Material to Estimate</button>
+                </div>
+            </div>
+            {% include 'estimator/includes/project_material_cards.html' %}
         </div> <!-- end materials container -->
-        <div id="work">
-            {% include 'estimator/includes/project_production_table.html' %}
-        </div>
+
+        <div id="production_processes">
+            <div class="row space-bottom space-top">
+                <div class="col-12 col-lg-8">
+                    <h3>Estimated Production Processes</h3>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <button class="btn btn-info" @click="showProcessCatalogue()">Add Production Process to Estimate</button>
+                </div>
+            </div>
+            {% include 'estimator/includes/project_process_cards.html' %}
+        </div> <!-- end production container -->
     </div> <!-- end project loaded container -->
     {% include 'estimator/modals/add_item.html' %}
 </div>

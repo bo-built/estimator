@@ -37,4 +37,21 @@ ol.breadcrumb {
   margin-top: 20px;
 }
 
+.project-summary-row_header {
+  font-weight: 600;
+  border-bottom: 2px solid black;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+.project-summary-row_row {
+  border-bottom: 1px solid gray;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+.project-summary-row_row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
 /*# sourceMappingURL=site-style.css.map */

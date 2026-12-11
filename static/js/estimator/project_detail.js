@@ -243,7 +243,7 @@ document.addEventListener('alpine:init', () => {
             this.addItemModal.hide();
         },
 
-        async deleteItemFromPrject(item) {
+        async deleteItemFromProject(item) {
             try {
                 let payload = {};
                 const response = await fetch(item.api_url, {

@@ -1,0 +1,102 @@
+<template x-for="item in materials" :key="item.pk">
+    <div class="row space-bottom">
+        <div class="card">
+            <div class="card-header">
+                <div class="h5" x-text="item.name"
+                    style="display: inline-block; width: 85%"></div>
+                <div style="display: inline-block;">
+                    <button x-show="!itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
+                        Edit
+                    </button>
+                    <button x-show="itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
+                        Cancel
+                    </button>
+                </div>
+
+            </div>
+            <div class="card-body">
+                <div class="row space-bottom"> <!-- ROW 1 -->
+                    <div class="col-4">
+                        <div>Estimated Quantity</div>
+                        <div x-text="item.estimated_quantity" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.estimated_quantity }}
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div>Unit Cost</div>
+                        <div x-text="item.cost_rate" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.cost_rate }}
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div>Estimated Cost</div>
+                        <div x-text="formatCurrency(item.estimated_cost)" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.estimated_cost }}
+                        </div>
+                    </div>
+                </div> <!-- /ROW 1 -->
+                <div class="row space-bottom"> <!-- ROW 2 -->
+                    <div class="col-4">
+                        <div>Markup Multiplier</div>
+                        <div x-text="item.charge_multiplier" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.charge_multiplier }}
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div>Estimated Charge</div>
+                        <div x-text="formatCurrency(item.estimated_charge)" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.estimated_charge }}
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div>Estimated Profit</div>
+                        <div x-text="formatCurrency(item.estimated_profit)" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.estimated_profit }}
+                        </div>
+                    </div>
+                </div> <!-- /ROW 2 -->
+                <div class="row"> <!-- ROW 3 -->
+                    <div class="col-4">
+                        <div>Quantity Used</div>
+                        <div x-text="item.actual_quantity" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.actual_quantity }}
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div>Actual Cost</div>
+                        <div x-text="item.realized_cost" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.realized_cost }}
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div>Actual Profit</div>
+                        <div x-text="item.realized_profit" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-show="itemIsBeingEdited(item)">
+                            {{ edit_item_form.realized_profit }}
+                        </div>
+                    </div>
+                </div> <!-- /ROW 3 -->
+                <div class="row space-top" x-show="itemIsBeingEdited(item)"> <!-- ROW 4 -->
+                    <div class="col-2">
+                        <button class="btn btn-sm btn-outline-success" @click="updateEstimateItem(item)">
+                            Save
+                        </button>
+                    </div>
+                    <div class="col-7"></div>
+                    <div class="col-2">
+                        <button class="btn btn-sm btn-outline-danger" @click="deleteItemFromProject(item)">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</template>
