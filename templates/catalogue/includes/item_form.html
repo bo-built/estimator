@@ -1,18 +1,14 @@
 <table class="table table-borderless">
-    {% if formTarget == "newItemDraft" %}
     {{ new_item_form.as_table }}
-    {% elif formTarget == "editDraft" %}
-    {{ edit_item_form.as_table }}
-    {% endif %}
     <tr>
         <td colspan="3"></td>
         <td>
-            <button class="btn btn-warning btn-sm" @click="routeCancelItem({{formTarget}})"
+            <button class="btn btn-warning btn-sm" @click="routeCancelItem(newItemDraft)"
                 type="button">cancel</button>
         </td>
         <td>
             <button class="btn btn-success btn-sm" type="submit"
-                @click="routeItemSaveAction({{formTarget}})">save</button>
+                @click="routeItemSaveAction(newItemDraft)">save</button>
         </td>
     </tr>
 </table>

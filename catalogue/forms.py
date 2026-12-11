@@ -8,7 +8,6 @@ class EstimableItemQuickForm(forms.Form):
         self.template_name_table = 'forms/form_row.html'
         self.x_model = x_model
         for key, field in self.fields.items():
-            field.widget.attrs['class'] = 'form-control'
             field.widget.attrs['autocomplete'] = 'off'
             self.fields[key].widget.attrs['x-model'] = f'{self.x_model}.{key}'
         self.fields['cost_rate'].widget.attrs['@input'] = (
@@ -45,7 +44,7 @@ class EstimableItemQuickForm(forms.Form):
         max_value=Decimal('999999.99'),
         widget=forms.NumberInput(
             attrs={
-                'step': '0.05',
+                'step': '0.25',
                 'placeholder': '0.00',
             }
         ),
@@ -58,7 +57,7 @@ class EstimableItemQuickForm(forms.Form):
         max_value=Decimal('999999.99'),
         widget=forms.NumberInput(
             attrs={
-                'step': '0.05',
+                'step': '0.25',
                 'placeholder': '0.00',
             }
         ),
@@ -72,7 +71,7 @@ class EstimableItemQuickForm(forms.Form):
         disabled=True,
         widget=forms.NumberInput(
             attrs={
-                'step': '0.05',
+                'step': '0.25',
                 'placeholder': '0.00',
             }
         ),

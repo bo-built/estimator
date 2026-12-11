@@ -1,21 +1,68 @@
-<div class="row catalogue_row__item" x-show="editItem != item">
-    <div class="col-md-3" x-text="item.name"></div>
-    <div class="col-md-2" x-text="item.code"></div>
-    <div class="col-md-2"
-        x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.cost_rate)">
-    </div>
-    <div class="col-md-2" x-text="item.charge_multiplier"></div>
-    <div class="col-md-1"
-        x-text="new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.charge_rate)">
-    </div>
-    <div class="col-md-1">
-        <button class="btn btn-primary btn-sm" @click="setEditItem(item)">Edit</button>
-    </div>
-    <div class="col-md-1">
-        <button class="btn btn-warning btn-sm" @click="openDeleteModal(item)">Delete</button>
+<div class="row space-bottom">
+    <div class="card est-item">
+        <div class="card-header">
+            <div class="row">
+                <div class="col-7 h5" x-text="item.name">
+                </div>
+                <div class="col-1"></div>
+
+                <div class="col-2">
+                    <button class="btn btn-primary btn-sm" @click="setEditItem(item)">Edit</button>
+                </div>
+                <div class="col-2">
+                    <button class="btn btn-warning btn-sm" @click="openDeleteModal(item)">Delete</button>
+                </div>
+            </div>
+        </div>
+        <div class="card_body">
+            <div class="row space-bottom">
+                <div class="col-3">
+                    <div class="est-item_property-label">
+                        Code:
+                    </div>
+                    <div class="est-item_property-value" x-text="item.code" x-show="editItem != item"></div>
+                    <div class="est-item_property-field" x-show="editItem == item">
+                        {{edit_item_form.code}}
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="est-item_property-label">
+                        Cost / {{unit_name}}:
+                    </div>
+                    <div class="est-item_property-value" x-text="formatCurrency(item.cost_rate)" x-show="editItem != item"></div>
+                    <div class="est-item_property-field" x-show="editItem == item">
+                        {{edit_item_form.cost_rate}}
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="est-item_property-label">
+                        {{markup_name}}:
+                    </div>
+                    <div class="est-item_property-value" x-text="item.charge_multiplier" x-show="editItem != item"></div>
+                    <div class="est-item_property-field" x-show="editItem == item">
+                        {{edit_item_form.charge_multiplier}}
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="est-item_property-label">
+                        Charge / {{unit_name}}:
+                    </div>
+                    <div class="est-item_property-value" x-text="formatCurrency(item.charge_rate)" x-show="editItem != item"></div>
+                    <div class="est-item_property-field" x-show="editItem == item">
+                        {{edit_item_form.charge_rate}}
+                    </div>
+                </div>
+            </div>
+            <div class="row space-bottom" x-show="editItem == item">
+                <div class="col-2">
+                    <button class="btn btn-warning btn-sm" @click="routeCancelItem(editDraft)"
+                        type="button">cancel</button>
+                </div>
+                <div class="col-7"></div>
+
+                <div class="col-2"><button class="btn btn-success btn-sm" type="submit"
+                        @click="routeItemSaveAction(editDraft)">save</button></div>
+            </div>
+        </div>
     </div>
 </div>
-<div class="row catalogue_row__item" x-show="editItem == item">
-    {% include 'catalogue/includes/item_form.html' with formTarget="editDraft" %}
-</div>
-<hr />
