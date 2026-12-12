@@ -2,21 +2,12 @@
     <div class="card est-item">
         <div class="card-header">
             <div class="row">
-                <div class="col-7 h5" x-text="item.name">
-                </div>
-                <div class="col-1"></div>
-
-                <div class="col-2">
-                    <button class="btn btn-info btn-sm" @click="setEditItem(item)">Edit</button>
-                </div>
-                <div class="col-2">
-                    <button class="btn btn-danger btn-sm" @click="openDeleteModal(item)">Delete</button>
-                </div>
+                <div class="col-12 h5" x-text="item.name"></div>
             </div>
         </div>
         <div class="card_body">
             <div class="row">
-                <div class="col-6 col-md-3 space-bottom">
+                <div class="col-6 col-md-4 space-bottom">
                     <div class="est-item_property-label">
                         Code:
                     </div>
@@ -25,7 +16,7 @@
                         {{edit_item_form.code}}
                     </div>
                 </div>
-                <div class="col-6 col-md-3 space-bottom">
+                <div class="col-6 col-md-2 space-bottom">
                     <div class="est-item_property-label">
                         Cost / {{unit_name}}:
                     </div>
@@ -53,7 +44,7 @@
                     </div>
                 </div>
             </div>
-            <hr x-show="editItem == item" />
+            <hr />
             <div class="row space-bottom" x-show="editItem == item">
                 <div class="col-2">
                     <button class="btn btn-warning btn-sm" @click="routeCancelItem(editDraft)"
@@ -63,6 +54,16 @@
 
                 <div class="col-2"><button class="btn btn-success btn-sm" type="submit"
                         @click="routeItemSaveAction(editDraft)">save</button></div>
+            </div>
+            <div class="row space-bottom" x-show="editItem != item">
+                <div class="col-3">
+                    <button class="btn btn-info btn-sm" @click="setEditItem(item)">Edit</button>
+                </div>
+                <div class="col-4 col-md-5"></div>
+
+                <div class="col-3">
+                    <button class="btn btn-danger btn-sm" @click="openDeleteModal(item)">Delete</button>
+                </div>
             </div>
         </div>
     </div>
