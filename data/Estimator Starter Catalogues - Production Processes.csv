@@ -5,7 +5,8 @@ finishing-1,Finishing - Standard,,25,3.5,87.5
 finishing-2,Finishing - Advanced,,32,4,128
 assembly-1,Assembly - Standard,,25,3.5,87.5
 assembly-2,Assembly - Advanced,,25,4,100
-cadcam-1,CAD Design,,40,4,160
+design-1,Design/mockup/modeling,,35,3.5,122.5
+cadcam-1,CAM Nesting & Tooling,,40,4,160
 cadcam-2,CNC Setup,,30,4,120
 cadcam-3,CNC Milling - 2D,,40,3,120
 cadcam-4,CNC Milling - Advanced / 3D,,65,3,195

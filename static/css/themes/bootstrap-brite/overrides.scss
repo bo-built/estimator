@@ -1,0 +1,13 @@
+.state {
+    &_prospective {
+        background-color: #af69f0;
+    }
+
+    &_active {
+        background-color: #a2e436;
+    }
+
+    &_complete {
+        background-color: #22d2ed;
+    }
+}

@@ -1,0 +1,11 @@
+.state_prospective {
+  background-color: #af69f0;
+}
+.state_active {
+  background-color: #a2e436;
+}
+.state_complete {
+  background-color: #22d2ed;
+}
+
+/*# sourceMappingURL=overrides.css.map */

@@ -16,8 +16,9 @@ from estimator.services import (
 
 
 class AutheniticatedUserTestCase(TestCase):
-    def setUp(self):
-        self.user = User.objects.create_user(
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = User.objects.create_user(
             username='glenns@cloud9.com',
             email='glenns@cloud9.com',
             password='sup3rs@f3',
@@ -27,10 +28,11 @@ class AutheniticatedUserTestCase(TestCase):
 
 
 class PreloadCatalogueTestCase(AutheniticatedUserTestCase):
-    def setUp(self):
-        super().setUp()
-        preload_materials_catalogue(user=self.user)
-        preload_production_process_catalogue(user=self.user)
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        preload_materials_catalogue(user=cls.user)
+        preload_production_process_catalogue(user=cls.user)
 
 
 class TestCreateProjectService(AutheniticatedUserTestCase):

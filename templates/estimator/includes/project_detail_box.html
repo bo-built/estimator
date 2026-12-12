@@ -1,26 +1,39 @@
 <div class="card mb-3">
     <div class="card-header">
         <div class="row">
-            <div class="col-8">Project Details</div>
-            <div class="col-4">
-                <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
-                <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
+            <div class="col-9">
+                <h2 class="h4" x-text="project.project_name"></h2>
             </div>
+            <div class="col-3">
+                <span class="badge state_prospective" x-show="project.state=='prospective'">Prospective</span>
+                <span class="badge state_active" x-show="project.state=='in progress'">Active</span>
+                <span class="badge state_complete" x-show="project.state=='complete'">Complete</span>
+            </div>
+
         </div>
     </div>
 
     <div x-show="!editDetails"> <!-- Static view -->
         <div class="card-body">
-            <h2 x-text="project.project_name"></h2>
-            <p x-text="project.description"></p>
-        </div>
-        <div class="card-footer">
-            <div style="text-align: right;">
-                Invoiced Amount: <span x-text="formatCurrency(project.invoiced_charge)"></span>
+            <div class="row">
+                <div class="col-12" x-text="project.description"></div>
             </div>
-        </div>
-    </div> <!-- /Static view -->
-
+            <div class="card-footer">
+                <div class="row">
+                    <div class="col-2">
+                        <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
+                        <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
+                    </div>
+                    <div class="col-4"></div>
+                    <div class="col-6">
+                        <div style="text-align: right;">
+                            Invoiced Amount: <span x-text="formatCurrency(project.invoiced_charge)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- /Static view -->
+    </div>
     <div x-show="editDetails"> <!-- Edit view -->
         <form method="POST" @submit.prevent="updateProjectDetails()">
             <div class="card-body">

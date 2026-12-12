@@ -1,0 +1,15 @@
+name,description,estimate item type,code,estimated_quantity,actual_quantity
+Bookseller Market Cart,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-4348,3,3.5
+,,material,lmbr-walnut-54,9,11
+,,material,finish-marine,1.5,1
+,,material,mdf12,1,2
+,,material,acrylic-clear,2,1.75
+,,production_proces,design-1,12,16
+,,production_proces,cadcam-1,6,3
+,,production_proces,cadcam-2,4,3
+,,production_proces,cadcam-3,4,4
+,,production_proces,laser-1,2,2
+,,production_proces,millwork-1,2,2
+,,production_proces,assembly-1,3,4
+,,production_proces,assembly-2,6,2
+,,production_proces,finishing-1,9,7

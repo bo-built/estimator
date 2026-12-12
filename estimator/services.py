@@ -131,21 +131,9 @@ def preload_demo_project(*, user) -> Project:
     project = create_project(user=user, project_name=project_name, description=description)
 
     materials = {
-        'bbply-48-34': 3,
-        'finish-marinecoat': 1.5,
-        'lmbr-white-oak-54': 12,
-        'mdf12': 1,
     }
 
     production_processes = {
-        'cadcam-1': 20,
-        'cadcam-3': 3,
-        'cadcam-2': 1,
-        'millwork-1': 1,
-        'laser-1': 3,
-        'assembly-1': 3,
-        'assembly-2': 3,
-        'finishing-1': 5,
     }
 
     for code, quantity in materials.items():

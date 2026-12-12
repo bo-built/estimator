@@ -85,6 +85,7 @@ class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
             'api_url',
             'project_name',
             'description',
+            'state',
             'estimated_charge',
             'invoiced_charge',
             'estimated_cost',
@@ -108,6 +109,7 @@ class ProjectSerializer(serializers.HyperlinkedModelSerializer):
             'production_process_api_url',
             'project_name',
             'description',
+            'state',
             'estimated_charge',
             'invoiced_charge',
             'estimated_cost',
@@ -126,6 +128,7 @@ class ProjectInfoSerializer(serializers.Serializer):
         decimal_places=2,
         required=False
     )
+    state = serializers.CharField(max_length=12, required=False)
 
     def validate_project_name(self, value):
         if not services.project_name_is_unique(

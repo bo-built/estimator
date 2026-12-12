@@ -29,6 +29,17 @@ class Project(models.Model):
     estimated_profit = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     realized_profit = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    state = models.CharField(
+        max_length=12,
+        choices=(
+            ('prospective', 'prospective'),
+            ('in progress', 'in progress'),
+            ('complete', 'complete'),
+        ),
+        default='prospective',
+        db_index=True,
+    )
+
     class Meta:
         unique_together = ('user', 'project_name')
 
