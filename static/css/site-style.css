@@ -54,4 +54,27 @@ ol.breadcrumb {
   padding-bottom: 0;
 }
 
+.light-label {
+  font-weight: 200;
+  font-size: larger;
+}
+
+.medium-label {
+  font-weight: 200;
+  font-size: x-large;
+}
+
+.big-value {
+  font-weight: 600;
+  font-size: x-large;
+}
+
+.bottom-border {
+  border-bottom: 0.5px solid gray;
+}
+
+.text-right {
+  text-align: right;
+}
+
 /*# sourceMappingURL=site-style.css.map */

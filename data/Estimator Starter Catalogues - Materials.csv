@@ -1,23 +1,39 @@
 code,name,description,cost_rate,charge_multiplier
-bbply-4348,"Birch Plywood - 3/4"" X 4'X8'",,72,
-bbply-12-48,"Birch Plywood - 1/2"" X 4'X8'",,56,
-bbply-18-48,"Birch Plywood - 1/8"" X 4'X8'",,18,
-bbply-bending,Bending Ply,,30,
-mdf34,"MDF - 3/4"" X 4'X8'",,33,
-mdf12,"MDF - 1/2"" X 4'X8'",,27,
-mdf18,"MDF - 1/8"" X 4'X8'",,16,
-acrylic-clear,"Acrylic Sheet - Clear, 4x8",,120,
-acrylic-neon,"Acrylic Sheet - Neon, 4x8",,160,
-acrylic-solid,"Acrylic Sheet - Solid Color, 4x8",,140,
-lmbr-walnut-84,"Lumber - Walnut, 8/4",,8,
-lmbr-walnut-64,"Lumber - Walnut, 6/4",,7.5,
-lmbr-walnut-54,"Lumber - Walnut, 5/4",,6.9,
-lmbr-woak-84,"Lumber - White Oak, 8/4",,9.9,
-lmbr-woak-64,"Lumber - White Oak, 6/4",,8.75,
-lmbr-woak-54,"Lumber - White Oak, 5/4",,7.2,
-lmbr-cherry-84,"Lumber - Cherry, 8/4",,7.6,
-lmbr-cherry-64,"Lumber - Cherry, 6/4",,6.75,
-lmbr-cherry-54,"Lumber - Cherry, 5/4",,5.75,
-finish-rubio,Finish - Rubio Monocoat,,45,1.5
-finish-marine,Finish - Exterior Marine Coat,,30,1.5
-finish-clear,Finish - Interior Clear Coat,,22.5,1.5
+bbply-3448,"Birch Plywood - 3/4"" X 4'X8'",,72,1.5
+bbply-12-48,"Birch Plywood - 1/2"" X 4'X8'",,56,1.5
+bbply-18-48,"Birch Plywood - 1/8"" X 4'X8'",,18,1.5
+bbply-bending,Bending Ply,,30,1.5
+mdf34,"MDF - 3/4"" X 4'X8'",,33,1.5
+mdf12,"MDF - 1/2"" X 4'X8'",,27,1.5
+mdf18,"MDF - 1/8"" X 4'X8'",,16,1.5
+acrylic-clear,"Acrylic Sheet - Clear, 4x8",,120,1.5
+acrylic-neon,"Acrylic Sheet - Neon, 4x8",,160,1.5
+acrylic-solid,"Acrylic Sheet - Solid Color, 4x8",,140,1.5
+lmbr-walnut-84,"Lumber - Walnut, 8/4",,8,1.75
+lmbr-walnut-64,"Lumber - Walnut, 6/4",,7.5,1.75
+lmbr-walnut-54,"Lumber - Walnut, 5/4",,6.9,1.75
+lmbr-woak-84,"Lumber - White Oak, 8/4",,9.9,1.75
+lmbr-woak-64,"Lumber - White Oak, 6/4",,8.75,1.75
+lmbr-woak-54,"Lumber - White Oak, 5/4",,7.2,1.75
+lmbr-cherry-84,"Lumber - Cherry, 8/4",,7.6,1.5
+lmbr-cherry-64,"Lumber - Cherry, 6/4",,6.75,1.5
+lmbr-cherry-54,"Lumber - Cherry, 5/4",,5.75,1.5
+lmbr-maple-84,"Lumber - Maple, 8/4",,9.2,1.5
+lmbr-maple-64,"Lumber - Maple, 6/4",,7.82,1.5
+lmbr-maple-54,"Lumber - Maple, 5/4",,6.5,1.5
+finish-rubio,Finish - Rubio Monocoat,,45,1.25
+finish-marine,Finish - Exterior Marine Coat,,30,1.25
+finish-clear,Finish - Interior Clear Coat,,22.5,1.25
+finish-rubio-sheen,Finish - Rubio Monocoat Sheen Plus,,35,1.25
+hrdw-apron-brace,Hardware - Apron Braces (set of 4),,25,1.25
+cnsm-f-screws,Consumables - Furniture Screws,,0.6,2
+cnsm-f-bolts,Consumables - Threaded Inserts & Bolts,,1.25,2
+cnsm-gn-supply,Consumables - General Finish Supplies,,30,2
+c-chan-42,"C Channel - 42""",,65,1.25
+c-chan-36,"C Channel - 36""",,50,1.25
+c-chan-24,"C Channel - 24""",,35,1.25
+c-chan-18,"C Channel - 18""",,28,1.25
+vnply-maple-3448,"Veneer Plywood - Maple 3/4"" x 4'x8'",,112,1.5
+vnply-maple-1248,"Veneer Plywood - Maple 1/2"" x 4'x8'",,85,1.5
+vnply-cherry-3448,"Veneer Plywood - Cherry 3/4"" x 4'x8'",,98,1.5
+vnply-cherry-1248,"Veneer Plywood - Cherry 1/2"" x 4'x8'",,65,1.5

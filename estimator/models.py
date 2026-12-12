@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.db import models
+from django.db.models import Sum
 from django.contrib.auth.models import User
 from django.urls import reverse
 
@@ -61,6 +62,13 @@ class Project(models.Model):
     @property
     def production_process_api_url(self):
         return reverse('estimator_api:project_production', kwargs={'project_pk': self.pk})
+
+    @classmethod
+    def completed_aggregate_for_user(cls, user, field):
+        project_set = user.project_set.filter(state='complete')
+        aggregate_qs = project_set.aggregate(
+            total=Sum(field))
+        return aggregate_qs['total'] or 0
 
     def set_calculated_totals(self, save=False):
         self.set_estimated_charge()

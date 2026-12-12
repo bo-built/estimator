@@ -11,6 +11,11 @@ urlpatterns = [
         name='project_list',
     ),
     path(
+        'estimator/api/overview/',
+        api_views.FinancialOverviewApi.as_view(),
+        name='financial_overview',
+    ),
+    path(
         'estimator/api/project/<int:project_pk>/',
         api_views.ProjectApi.as_view(),
         name='project_detail',

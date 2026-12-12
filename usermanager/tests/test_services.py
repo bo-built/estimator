@@ -164,3 +164,13 @@ class TestUserManagerUserCreationServices(UserServicesTestBase):
         )
 
         self.assertTrue(new_user.check_password(self.new_user_data['password']))
+
+
+class DemoUserTestCase(TestCase):
+    def test_generate_test_user(self):
+        demo_user = services.generate_demo_user()
+        self.assertTrue(demo_user.project_set.count() > 1)
+        self.assertTrue(demo_user.materialtype_set.count() > 1)
+        self.assertTrue(demo_user.productionprocesstype_set.count() > 1)
+        self.assertTrue(demo_user.appuser.is_demo)
+        self.assertIsNotNone(demo_user.appuser.expiration)

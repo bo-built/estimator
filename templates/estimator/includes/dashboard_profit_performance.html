@@ -1,0 +1,67 @@
+<div class="row space-bottom"> <!-- profit summary -->
+    <div class="col-12 col-md-3">
+        <div class="medium-label">Profit Performance</div>
+        <div>
+            <span class="light-label">
+                Completed Projects:
+            </span><span class="big-value" x-text="summaryData.completed_project_count">
+            </span>
+        </div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="light-label">
+            Total Revenue
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.revenue)">
+        </div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="light-label">
+            Total Realized Costs
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.realized_costs)">
+        </div>
+    </div>
+</div>
+<div class="row space-bottom">
+    <div class="col-3 d-none d-md-block"></div>
+    <div class="col-6 col-md-4">
+        <div class="light-label">
+            Total Realized Profits
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.realized_profit)">
+        </div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="light-label">
+            Realized profit margin
+        </div>
+        <div class="big-value" x-text="`${summaryData.realized_profit_margin}%`">
+        </div>
+    </div>
+</div>
+<div class="row space-bottom">
+    <div class="col-3 d-none d-md-block"></div>
+    <div class="col-12 col-md-7">
+        <div class="progress">
+            <!-- Part 1: Remaining Cost / Remainder -->
+            <div class="progress-bar bg-secondary"
+                role="progressbar"
+                :style="`width: ${100 - (summaryData?.realized_profit_margin || 0)}%`"
+                :aria-valuenow="100 - (summaryData?.realized_profit_margin || 0)"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                x-text="`Porject Costs: ${100 - (summaryData?.realized_profit_margin || 0)}%`">
+            </div>
+            <!-- Part 2: Profit Margin -->
+            <div class="progress-bar bg-info"
+                role="progressbar"
+                :style="`width: ${summaryData?.realized_profit_margin || 0}%`"
+                :aria-valuenow="summaryData?.realized_profit_margin || 0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                x-text="`Profit: ${summaryData?.realized_profit_margin || 0}%`">
+            </div>
+        </div>
+    </div>
+</div> <!-- /profit summary -->

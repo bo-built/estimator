@@ -7,7 +7,7 @@ from django.conf import settings
 
 from usermanager.models import AppUser
 from catalogue.services import preload_materials_catalogue, preload_production_process_catalogue
-from estimator.services import preload_demo_project
+from estimator.services import preload_demo_projects
 
 
 def email_is_unique(email, exclude_user=None) -> bool:
@@ -192,7 +192,7 @@ def generate_demo_user():
 
     preload_production_process_catalogue(user=user, flush=False, replace=False)
     preload_materials_catalogue(user=user, flush=False, replace=False)
-    preload_demo_project(user=user)
+    preload_demo_projects(user=user)
     return user
 
 

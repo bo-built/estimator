@@ -5,6 +5,11 @@ app_name = 'estimator'
 
 urlpatterns = [
     path(
+        'dashboard/',
+        views.Dashboard.as_view(),
+        name='dashboard'
+    ),
+    path(
         'projects/',
         views.ProjectLandingPage.as_view(),
         name='projects_landing_page'

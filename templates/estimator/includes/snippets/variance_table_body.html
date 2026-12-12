@@ -1,0 +1,30 @@
+<tr>
+    <th class=" light-label">Cost</th>
+    <td x-text="formatCurrency({{data_target}}.estimated_costs)"></td>
+    <td x-text="formatCurrency({{data_target}}.realized_costs)"></td>
+    <td>
+        <span x-text="formatCurrency({{data_target}}.cost_variance)"></span>
+
+        <small class="d-block d-sm-none"
+            x-text="`${ {{data_target}}?.cost_variance_pct || 0}%`">
+        </small>
+    </td>
+    <td class="d-none d-sm-table-cell"
+        x-text="`${ {{data_target}}?.cost_variance_pct || 0}%`">
+    </td>
+</tr>
+<tr>
+    <th class="light-label">Profit</th>
+    <td x-text="formatCurrency({{data_target}}.estimated_profit)"></td>
+    <td x-text="formatCurrency({{data_target}}.realized_profit)"></td>
+    <td>
+        <span x-text="formatCurrency({{data_target}}.profit_variance)"></span>
+
+        <small class="d-block d-sm-none"
+            x-text="`${ {{data_target}}?.profit_variance_pct || 0}%`">
+        </small>
+    </td>
+    <td class="d-none d-sm-table-cell"
+        x-text="`${ {{data_target}}?.profit_variance_pct || 0}%`">
+    </td>
+</tr>

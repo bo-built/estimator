@@ -8,4 +8,19 @@
   background-color: #22d2ed;
 }
 
+.progress-bar.bg-secondary {
+  background-color: rgb(233, 230, 230) !important;
+  color: black;
+}
+
+.progress-bar.bg-info {
+  color: black;
+}
+
+.progress {
+  height: 2.3em;
+  font-weight: 600;
+  color: black;
+}
+
 /*# sourceMappingURL=overrides.css.map */

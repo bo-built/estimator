@@ -1,0 +1,25 @@
+<div class="card space-bottom">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-8 h5" x-text="project.project_name"></div>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-12" x-text="project.description"></div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="row">
+            <div class="col-1"></div>
+            <div class="col-8">
+                <a class="btn btn-info btn-sm" :href="project.pk + '/'">View</a>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-danger btn-sm" @click="openDeleteModal(project)">Delete</button>
+            </div>
+        </div>
+
+    </div>
+</div>

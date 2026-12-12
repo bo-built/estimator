@@ -1,4 +1,5 @@
-import decimal
+import csv
+from decimal import Decimal
 from django.db import transaction
 
 from estimator.models import (
@@ -22,11 +23,12 @@ def project_name_is_unique(*, user, project_name, exclude_project=None) -> bool:
 
 
 @transaction.atomic
-def create_project(user, project_name, description=None):
+def create_project(user, project_name, description=None, state='prospective'):
     project = Project.objects.create(
         user=user,
         project_name=project_name.strip(),
-        description=description
+        description=description,
+        state=state,
     )
     WorkAggregate.objects.create(project=project)
     MaterialAggregate.objects.create(project=project)
@@ -54,6 +56,7 @@ def add_estimate_item_to_project(
     description=None,
     cost_rate=None,
     charge_multiplier=None,
+    actual_quantity=None,
 ) -> object:
     estimate_item = _class.objects.create(
         project=project,
@@ -62,7 +65,8 @@ def add_estimate_item_to_project(
         description=description or source_item.name,
         cost_rate=cost_rate or source_item.cost_rate,
         charge_multiplier=charge_multiplier or source_item.charge_multiplier,
-        estimated_quantity=estimated_quantity
+        estimated_quantity=estimated_quantity,
+        actual_quantity=actual_quantity
     )
     estimate_item.update_calculations()
     estimate_item.save()
@@ -122,37 +126,63 @@ def remove_estimate_item_from_project(estimate_item) -> Project:
     return project
 
 
-def preload_demo_project(*, user) -> Project:
-    project_name = 'Bookseller Market Cart'
-    description = (
-        'A knockdown book stand for small bookshop seller to take to markets. Use exterior grade '
-        'plywood, hardwood face framing to hide any raw edges, and laser etched branding elements. '
-    )
-    project = create_project(user=user, project_name=project_name, description=description)
-
-    materials = {
-    }
-
-    production_processes = {
-    }
-
-    for code, quantity in materials.items():
-        source_item = user.materialtype_set.get(code=code)
-        _class = MaterialItemEstimate
-        add_estimate_item_to_project(
-            project=project,
-            _class=_class,
-            source_item=source_item,
-            estimated_quantity=decimal.Decimal(quantity)
-        )
-
-    for code, quantity in production_processes.items():
-        source_item = user.productionprocesstype_set.get(code=code)
-        _class = ProductionProcess
-        add_estimate_item_to_project(
-            project=project,
-            _class=_class,
-            source_item=source_item,
-            estimated_quantity=decimal.Decimal(quantity)
-        )
-    return project
+def preload_demo_projects(*, user) -> list:
+    with open(
+        "data/Estimator Starter Catalogues - Projects.csv",
+        mode="r",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+        projects = []
+        reader = csv.DictReader(file)
+        lines = list(reader)
+        current_project_name = ''
+        current_project = None
+        current_item_type_name = 'material'
+        for line in lines:
+            project_name = line['name']
+            line_item_type = line['estimate item type'].strip() or None
+            current_item_type_name = line_item_type or current_item_type_name
+            if project_name and project_name != current_project_name:
+                current_project = create_project(
+                    user=user,
+                    project_name=project_name,
+                    description=line['description'],
+                    state=line['state'],
+                )
+                # line_invoiced_charge = line['invoiced_charge'].strip() or None
+                # if line_invoiced_charge:
+                #     update_project(project=current_project, invoiced_charge=Decimal(
+                #         line_invoiced_charge)
+                #     )
+                projects.append(current_project)
+                current_project_name = project_name
+            actual_quantity = line['actual_quantity'].strip() or None
+            # if line['actual_quantity'].strip() == '':
+            #     import pdb
+            #     pdb.set_trace()
+            if actual_quantity is not None:
+                actual_quantity = Decimal(actual_quantity)
+            if current_item_type_name == 'material':
+                source_item = user.materialtype_set.get(code=line['code'])
+                add_estimate_item_to_project(
+                    project=current_project,
+                    _class=MaterialItemEstimate,
+                    source_item=source_item,
+                    estimated_quantity=Decimal(line['estimated_quantity']),
+                    actual_quantity=actual_quantity
+                )
+            elif current_item_type_name == 'production_process':
+                source_item = user.productionprocesstype_set.get(code=line['code'])
+                add_estimate_item_to_project(
+                    project=current_project,
+                    _class=ProductionProcess,
+                    source_item=source_item,
+                    estimated_quantity=Decimal(line['estimated_quantity']),
+                    actual_quantity=actual_quantity
+                )
+    for project in projects:
+        project.refresh_from_db
+        if project.state != 'prospective':
+            update_project(project=project, invoiced_charge=project.estimated_charge)
+    return projects

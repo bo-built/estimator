@@ -1,15 +1,61 @@
-name,description,estimate item type,code,estimated_quantity,actual_quantity
-Bookseller Market Cart,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-4348,3,3.5
-,,material,lmbr-walnut-54,9,11
-,,material,finish-marine,1.5,1
-,,material,mdf12,1,2
-,,material,acrylic-clear,2,1.75
-,,production_proces,design-1,12,16
-,,production_proces,cadcam-1,6,3
-,,production_proces,cadcam-2,4,3
-,,production_proces,cadcam-3,4,4
-,,production_proces,laser-1,2,2
-,,production_proces,millwork-1,2,2
-,,production_proces,assembly-1,3,4
-,,production_proces,assembly-2,6,2
-,,production_proces,finishing-1,9,7
+name,state,invoiced_charge,description,estimate item type,code,estimated_quantity,actual_quantity
+Bookseller Market Cart,in progress,6700,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-3448,3,3.5
+,,,,,lmbr-walnut-54,9,16
+,,,,,finish-marine,1,2
+,,,,,mdf12,1,2
+,,,,,acrylic-clear,2,2
+,,,,production_process,design-1,12,22
+,,,,,cadcam-1,6,7
+,,,,,cadcam-2,4,4
+,,,,,cadcam-3,4,4
+,,,,,laser-1,2,3
+,,,,,millwork-1,2,4
+,,,,,assembly-1,3,4
+,,,,,assembly-2,6,5.5
+,,,,,finishing-1,9,10
+White Oak Dining Table,complete,5000,Custom solid white oak dining table with tapered legs and a natural oil finish.,material,lmbr-woak-64,50,65
+,,,,material,cnsm-f-bolts,20,18
+,,,,,cnsm-gn-supply,1,3
+,,,,,finish-rubio-sheen,1,2
+,,,,,finish-rubio,2,2
+,,,,,c-chan-24,2,2
+,,,,production_process,millwork-1,6,9
+,,,,,millwork-2,4,4
+,,,,,assembly-2,16,16
+,,,,,finishing-1,6,8
+,,,,,handling-1,3,3
+Modular Seating Prototype,complete,7500,Design and fabrication of a functional seating prototype using CNC-machined plywood components.,material,bbply-3448,4,3
+,,,,production_process,design-1,36,48
+,,,,,cadcam-1,6,6
+,,,,,cadcam-2,2,3
+,,,,,cadcam-3,5,4
+,,,,,assembly-2,7,7
+Built-In Library Shelving,complete,9900,Custom floor-to-ceiling bookshelves with integrated base cabinets and adjustable shelves.,material,vnply-maple-3448,7,9
+,,,,,vnply-maple-1248,4,4
+,,,,,finish-rubio,3,3
+,,,,,finish-rubio-sheen,2,2
+,,,,,lmbr-maple-54,22,20
+,,,,production_process,design-1,18,24
+,,,,,cadcam-1,6,7
+,,,,,cadcam-2,4,4
+,,,,,cadcam-3,8,8
+,,,,,millwork-1,5,5
+,,,,,assembly-1,6,5.5
+,,,,,assembly-2,5,8
+,,,,,finishing-1,10,12
+Botanical Wall Installation,prospective,,CNC-cut decorative plywood panels forming a large botanical-inspired feature wall.,material,bbply-3448,5,
+,,,,,bbply-bending,3,
+,,,,,finish-clear,3,
+,,,,production_process,design-1,22,
+,,,,,cadcam-1,9,
+,,,,,cadcam-2,6,
+,,,,,cadcam-3,10,
+,,,,,millwork-1,3,
+,,,,,assembly-1,6,
+,,,,,assembly-2,12,
+,,,,,finishing-1,12,
+Exterior Business Signage,complete,3000,"Dimensional business lettering CNC-cut from weather-resistant material, painted and prepared for installation.",material,acrylic-solid,3,2.25
+,,,,production_process,design-1,8,8
+,,,,,cadcam-1,4,2
+,,,,,laser-1,2.5,3
+,,,,,handling-1,3,3

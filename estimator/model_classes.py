@@ -1,6 +1,6 @@
 from decimal import Decimal
 from django.db import models
-from django.db.models import Sum
+from django.db.models import F, Sum
 
 
 class AggregateCalculationModel(models.Model):
@@ -16,6 +16,18 @@ class AggregateCalculationModel(models.Model):
         abstract = True
 
     project = models.OneToOneField('Project', on_delete=models.CASCADE)
+    estimated_quantity = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        blank=True,
+        null=True,
+    )
+    actual_quantity = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        blank=True,
+        null=True,
+    )
     estimated_charge = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -54,13 +66,30 @@ class AggregateCalculationModel(models.Model):
             ' property.'
         )
 
+    @classmethod
+    def completed_aggregate_for_user(cls, user, field):
+        project_set = user.project_set.filter(state='complete')
+        aggregate_qs = cls.objects.filter(project__in=project_set).aggregate(
+            total=Sum(field))
+        return aggregate_qs['total'] or 0
+
     def aggregate_values(self):
         self.set_estimated_cost()
         self.set_estimated_charge()
         self.set_estimated_profit()
         self.set_realized_cost()
         self.set_realized_profit()
+        self.set_estimated_quantity()
+        self.set_actual_quantity()
         self.save()
+
+    def set_estimated_quantity(self):
+        sum = self.queryset.aggregate(total=Sum('estimated_quantity'))
+        self.estimated_quantity = sum['total'] or 0
+
+    def set_actual_quantity(self):
+        sum = self.queryset.aggregate(total=Sum('actual_quantity'))
+        self.actual_quantity = sum['total'] or 0
 
     def set_estimated_cost(self):
         sum = self.queryset.aggregate(total=Sum('estimated_cost'))
@@ -180,3 +209,24 @@ class EstimatableCalculationModel(models.Model):
             (self.estimated_charge or Decimal("0")) -
             (quantity_for_calculation or Decimal("0"))
         )
+
+    @classmethod
+    def get_accurate_estimate_count_for_user(cls, user):
+        return cls.objects.filter(
+            project__in=user.project_set.filter(state='complete').all(),
+            estimated_quantity=F('actual_quantity')
+        ).count()
+
+    @classmethod
+    def get_actual_quantity_under_estimate_count_for_user(cls, user):
+        return cls.objects.filter(
+            project__in=user.project_set.filter(state='complete').all(),
+            actual_quantity__lt=F('estimated_quantity')
+        ).count()
+
+    @classmethod
+    def get_actual_quantity_over_estimate_count_for_user(cls, user):
+        return cls.objects.filter(
+            project__in=user.project_set.filter(state='complete').all(),
+            actual_quantity__gt=F('estimated_quantity')
+        ).count()

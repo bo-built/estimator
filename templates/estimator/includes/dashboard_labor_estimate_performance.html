@@ -1,0 +1,29 @@
+<div class="row space-bottom"> <!-- estimate performance summary -->
+    <div class="row">
+        <div class="col-12 col-md-3 medium-label">Labor Estimates</div>
+        <div class="col-12 col-md-7">
+            <table class="table" style="border: 0px;">
+                {% include 'estimator/includes/snippets/variance_table_header.html' %}
+                <tbody>
+                    {% include 'estimator/includes/snippets/variance_table_body.html' with data_target="summaryData.production_estimates" %}
+
+                    <tr>
+                        <th class="light-label">Hours</th>
+                        <td x-text="summaryData.production_estimates.estimated_hours"></td>
+                        <td x-text="summaryData.production_estimates.actual_hours"></td>
+                        <td>
+                            <span x-text="summaryData.production_estimates.hours_variance"></span>
+
+                            <small class="d-block d-sm-none"
+                                x-text="`${summaryData.production_estimates.hours_variance_pct || 0}%`">
+                            </small>
+                        </td>
+                        <td class="d-none d-sm-table-cell"
+                            x-text="`${summaryData.production_estimates.hours_variance_pct || 0}%`">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

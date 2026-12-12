@@ -63,3 +63,25 @@ class ProjectDetailPage(ProtectedView):
             'edit_item_form': forms.EstimateItemForm(x_model='estimateItemDraft'),
         }
         return HttpResponse(template.render(context, request))
+
+
+class Dashboard(ProtectedView):
+    def get(self, request):
+        template = loader.get_template('estimator/dashboard.html')
+
+        breadcrumbs = [
+            {
+                'link': reverse('home'),
+                'name': 'Home'
+            },
+            {
+                'link': reverse('estimator:dashboard'),
+                'name': 'Dashboard'
+            },
+        ]
+
+        context = {
+            'breadcrumbs': breadcrumbs,
+            'fetch_url': reverse('estimator_api:financial_overview')
+        }
+        return HttpResponse(template.render(context, request))
