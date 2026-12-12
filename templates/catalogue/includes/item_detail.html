@@ -15,8 +15,8 @@
             </div>
         </div>
         <div class="card_body">
-            <div class="row space-bottom">
-                <div class="col-3">
+            <div class="row">
+                <div class="col-6 col-md-3 space-bottom">
                     <div class="est-item_property-label">
                         Code:
                     </div>
@@ -25,7 +25,7 @@
                         {{edit_item_form.code}}
                     </div>
                 </div>
-                <div class="col-3">
+                <div class="col-6 col-md-3 space-bottom">
                     <div class="est-item_property-label">
                         Cost / {{unit_name}}:
                     </div>
@@ -34,7 +34,7 @@
                         {{edit_item_form.cost_rate}}
                     </div>
                 </div>
-                <div class="col-3">
+                <div class="col-6 col-md-3 space-bottom">
                     <div class="est-item_property-label">
                         {{markup_name}}:
                     </div>
@@ -43,7 +43,7 @@
                         {{edit_item_form.charge_multiplier}}
                     </div>
                 </div>
-                <div class="col-3">
+                <div class="col-6 col-md-3 space-bottom">
                     <div class="est-item_property-label">
                         Charge / {{unit_name}}:
                     </div>
@@ -53,6 +53,7 @@
                     </div>
                 </div>
             </div>
+            <hr x-show="editItem == item" />
             <div class="row space-bottom" x-show="editItem == item">
                 <div class="col-2">
                     <button class="btn btn-warning btn-sm" @click="routeCancelItem(editDraft)"

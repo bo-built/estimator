@@ -29,6 +29,8 @@ document.addEventListener('alpine:init', () => {
             const query = this.filterTerm.trim().toLowerCase();
             if (!query) return this.activeCatalogue;
 
+            this.oneOffItem.name = this.filterTerm.trim();
+
             return this.activeCatalogue.filter(item => {
                 const nameMatch = item.name?.toLowerCase().includes(query);
                 const codeMatch = item.code?.toLowerCase().includes(query);

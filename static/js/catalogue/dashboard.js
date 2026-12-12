@@ -10,6 +10,8 @@ document.addEventListener('alpine:init', () => {
         postUrl: null,
         deleteItemModal: null,
         deleteTarget: { name: null, pk: null },
+        filterTerm: '',
+        filterCatalogue: [],
 
         getBlankItem() {
             return {
@@ -241,6 +243,17 @@ document.addEventListener('alpine:init', () => {
             } catch (error) {
                 console.error('Failed to update item:', error);
             }
+        },
+
+        get filterCatalogue() {
+            const query = this.filterTerm.trim().toLowerCase();
+            if (!query) return this.catalogue;
+
+            return this.catalogue.filter(item => {
+                const nameMatch = item.name?.toLowerCase().includes(query);
+                const codeMatch = item.code?.toLowerCase().includes(query);
+                return nameMatch || codeMatch;
+            });
         },
 
         async initDashoard(fetchUrl) {

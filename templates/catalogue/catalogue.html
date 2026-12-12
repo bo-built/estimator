@@ -9,9 +9,30 @@
 <div x-data="dashboardApp" x-init="initDashoard('{{fetch_url}}')">
 
     <div class="row">
-        <div class="col-12">
-            <h2>{{header}} Catalogue</h2>
+        <div class="col-8">
+            <h2>{{header}}</h2>
         </div>
+        <div class="col-4">
+            <button class="btn btn-info btn-sm"
+                @click="showNewItem=!showNewItem"
+                x-show="catalogueLoaded && !showNewItem">+ item</button>
+        </div>
+    </div>
+    <hr />
+    <div class="row">
+        <div class="col-12">
+            <div class="input-group mb-3">
+                <span class="input-group-text" id="basic-addon1">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text"
+                    x-model="filterTerm"
+                    class="form-control"
+                    placeholder="Filter items ...">
+            </div>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-12" id="materials_loader" x-show="!catalogueLoaded">
             <div class="spinner-border text-info" role="status">
                 <span class="visually-hidden"></span>
@@ -19,16 +40,11 @@
         </div>
         <div class="col-12" id="materials container" x-show="catalogueLoaded">
             <div class="row">
-                <div class="col-12">
-                    <button class="btn btn-info btn-sm"
-                        @click="showNewItem=!showNewItem"
-                        x-show="!showNewItem">+ item</button>
-                </div>
             </div>
             <div class="row catalogue_row" x-show="showNewItem">
                 {% include 'catalogue/includes/item_form.html' %}
             </div>
-            <template x-for="item in catalogue" :key="item.pk">
+            <template x-for="item in filterCatalogue" :key="item.pk">
                 <div class="catalogue_row font-light">
                     {% include 'catalogue/includes/item_detail.html' %}
                 </div>

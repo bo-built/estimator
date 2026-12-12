@@ -19,7 +19,7 @@ class MaterialCatalogue(CatalogueView):
     def get(self, request):
         context = {
             'fetch_url': reverse('catalogue_api:material_catalogue'),
-            'header': 'Materials',
+            'header': 'Material Catalogue',
             'unit_name': 'Unit',
             'markup_name': 'Markup Multiplier',
             'new_item_form': self.new_item_form,
@@ -32,7 +32,7 @@ class ProductionProcessCatalogue(CatalogueView):
     def get(self, request):
         context = {
             'fetch_url': reverse('catalogue_api:work_catalogue'),
-            'header': 'Production Process',
+            'header': 'Production Processes',
             'unit_name': 'Hour',
             'markup_name': 'Rate Multiplier',
             'new_item_form': self.new_item_form,
