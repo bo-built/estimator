@@ -6,61 +6,53 @@
 
     </div>
     <div class="card-body">
-        <div class="row space-bottom">
-            <div class="col-12">
-                <div x-text="project.description"></div>
-                <hr />
+        <div class="row">
+            <div class="col-12 col-md-5">
+                <div class="light-label">Description</div>
+                <p x-text="project.description"></p>
             </div>
-        </div>
-        <div class="row space-bottom">
-            <div class="col-4">
-                <div class="label-light">
-                    Estimated Charge
+            <div class="col-12 col-md-7">
+                <div class="row space-bottom">
+                    <div class="col-4">
+                        <div class="light-label">Est. Cost</div>
+                        <div x-text="formatCurrency(project.estimated_cost)"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="light-label">Real Cost</div>
+                        <div x-text="formatCurrency(project.realized_cost)"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="light-label">Variance</div>
+                        <div>
+                            <span x-text="formatCurrency(project.cost_variance)"
+                                class="variant"
+                                :class="onTargetClass(project.cost_variance_percentage)"></span>
+                            <span x-text="`(${project.cost_variance_percentage || 0}%)`"
+                                :class="onTargetClass(project.cost_variance_percentage)"></span>
+                        </div>
+                    </div>
                 </div>
-                <div class="label-light" x-text="formatCurrency(project.estimated_charge)">
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="cost-range">
+                            <div class="cost-range-target"></div>
+                            <div class="cost-range-marker"
+                                :style="{
+                                    left: Math.max(
+                                        0,
+                                        Math.min(100, 50 + project.cost_variance_percentage)
+                                    ) + '%'
+                                }">
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="col-4">
-                <div class="label-light">
-                    Estimated Cost
+                <div class="row g-0 small text-muted mt-2">
+                    <div class="col-4 text-start">−50%</div>
+                    <div class="col-4 text-center">On estimate</div>
+                    <div class="col-4 text-end">+50%</div>
                 </div>
-                <div class="label-light" x-text="formatCurrency(project.estimated_cost)">
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="label-light">
-                    Estimated Profit
-                </div>
-                <div class="label-light" x-text="formatCurrency(project.estimated_profit)">
-                </div>
-            </div>
-        </div>
-        <div class="row space-bottom">
-            <div class="col-4">
-                <div class="label-light">
-                    Invoiced
-                </div>
-                <div class="label-light data-point_bold" x-text="formatCurrency(project.invoiced_charge)"
-                    :class="comparativeClass(project.invoiced_charge, project.estimated_charge)">
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="label-light">
-                    Actual Cost
-                </div>
-                <div class="label-light data-point_bold" x-text="formatCurrency(project.realized_cost)"
-                    :class="comparativeClass(project.estimated_cost, project.realized_cost)">
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="label-light">
-                    Actual Profit
-                </div>
-                <div class="label-light data-point_bold" x-text="formatCurrency(project.realized_profit)"
-                    x-show="project.state === 'complete'"
-                    :class="comparativeClass(project.realized_profit, project.estimated_profit)">
-                </div>
-                <div class="label-light data-point_bold" x-show="project.state !== 'complete'">$-</div>
             </div>
         </div>
     </div>

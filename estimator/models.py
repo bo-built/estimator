@@ -41,8 +41,11 @@ class Project(models.Model):
         db_index=True,
     )
 
+    completed_at = models.DateTimeField(blank=True, null=True)
+
     class Meta:
         unique_together = ('user', 'project_name')
+        ordering = ('completed_at', 'project_name')
 
     def __str__(self):
         return '<pk: {}> {} // {}'.format(
@@ -69,6 +72,26 @@ class Project(models.Model):
         aggregate_qs = project_set.aggregate(
             total=Sum(field))
         return aggregate_qs['total'] or 0
+
+    @property
+    def cost_ratio(self):
+        if not self.estimated_cost:
+            return None
+
+        return self.realized_cost / self.estimated_cost
+
+    @property
+    def cost_variance(self):
+        if not self.estimated_cost:
+            return None
+        return self.realized_cost - self.estimated_cost
+
+    @property
+    def cost_variance_percentage(self):
+        if self.cost_ratio is None:
+            return None
+
+        return (round(self.cost_ratio, 1) - 1) * 100
 
     def set_calculated_totals(self, save=False):
         self.set_estimated_charge()

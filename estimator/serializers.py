@@ -49,6 +49,8 @@ class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
             'estimated_profit',
             'realized_cost',
             'realized_profit',
+            'cost_ratio',
+            'cost_variance_percentage',
         ]
 
 
@@ -92,6 +94,8 @@ class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
             'realized_cost',
             'estimated_profit',
             'realized_profit',
+            'cost_ratio',
+            'cost_variance_percentage',
             'work_items',
             'material_items',
             'work_calculation',
@@ -116,6 +120,9 @@ class ProjectSerializer(serializers.HyperlinkedModelSerializer):
             'realized_cost',
             'estimated_profit',
             'realized_profit',
+            'cost_variance',
+            'cost_ratio',
+            'cost_variance_percentage',
         ]
 
 

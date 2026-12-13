@@ -230,3 +230,17 @@ class EstimatableCalculationModel(models.Model):
             project__in=user.project_set.filter(state='complete').all(),
             actual_quantity__gt=F('estimated_quantity')
         ).count()
+
+    @property
+    def cost_ratio(self):
+        if not self.estimated_cost:
+            return None
+
+        return self.realized_cost / self.estimated_cost
+
+    @property
+    def cost_variance_percentage(self):
+        if self.cost_ratio is None:
+            return None
+
+        return (self.cost_ratio - 1) * 100

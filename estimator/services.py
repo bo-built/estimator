@@ -1,4 +1,5 @@
 import csv
+from django.utils import timezone
 from decimal import Decimal
 from django.db import transaction
 
@@ -64,6 +65,7 @@ def complete_project(project):
 
     project.set_calculated_totals()
     project.state = 'complete'
+    project.completed_at = timezone.now()
     project.save()
     return project
 

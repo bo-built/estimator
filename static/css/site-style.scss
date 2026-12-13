@@ -1,3 +1,8 @@
+$variance-success: #22d2ed;
+$variance-warning: #ffc700;
+$variance-danger: #f56565;
+$marker-color: #5e615e;
+
 .body {
     padding-top: 50px;
 }
@@ -103,5 +108,57 @@ ol.breadcrumb {
 
     &_negative {
         color: rgb(189 7 55);
+    }
+}
+
+.cost-range {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border: 2px solid #000;
+    border-radius: 10px;
+
+    background: linear-gradient(to right,
+            $variance-danger 0%,
+            $variance-warning 35%,
+            $variance-success 50%,
+            $variance-warning 65%,
+            $variance-danger 100%);
+}
+
+.cost-range-target {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 24px;
+    background-color: black;
+    transform: translate(-50%, -50%);
+}
+
+.cost-range-marker {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    border: 2px solid black;
+    border-radius: 50%;
+    background-color: $marker-color;
+    transform: translate(-50%, -50%);
+}
+
+.variant {
+    font-weight: bold;
+
+    &_danger {
+        color: $variance-danger;
+    }
+
+    &_warning {
+        color: #ff8c00;
+    }
+
+    &_success {
+        color: $variance-success;
     }
 }

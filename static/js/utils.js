@@ -70,3 +70,17 @@ function comparativeClass(should_be_bigger, should_be_smaller) {
         return 'data-point_negative';
     }
 }
+
+function onTargetClass(relevant_percent) {
+    absolute_value = Math.abs(relevant_percent);
+    if (absolute_value >= 35) {
+        return 'variant_danger';
+    }
+    if (absolute_value >= 16) {
+        return 'variant_warning';
+    }
+    if (absolute_value < 16) {
+        return 'variant_success';
+    }
+    return '';
+}
