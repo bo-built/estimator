@@ -36,7 +36,7 @@
         <div class="light-label">
             Realized profit margin
         </div>
-        <div class="big-value" x-text="`${summaryData.realized_profit_margin}%`">
+        <div class="big-value" x-text="`${summaryData.realized_profit_margin ?? 0}%`">
         </div>
     </div>
 </div>
@@ -51,7 +51,7 @@
                 :aria-valuenow="100 - (summaryData?.realized_profit_margin || 0)"
                 aria-valuemin="0"
                 aria-valuemax="100"
-                x-text="`Porject Costs: ${100 - (summaryData?.realized_profit_margin || 0)}%`">
+                x-text="`Project Costs: ${100 - (summaryData?.realized_profit_margin || 0)}%`">
             </div>
             <!-- Part 2: Profit Margin -->
             <div class="progress-bar bg-info"

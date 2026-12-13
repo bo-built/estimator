@@ -12,14 +12,20 @@
                         <td x-text="summaryData.production_estimates.estimated_hours"></td>
                         <td x-text="summaryData.production_estimates.actual_hours"></td>
                         <td>
-                            <span x-text="summaryData.production_estimates.hours_variance"></span>
+                            <span x-text="summaryData.production_estimates.hours_variance"
+                                class="data-point_bold"
+                                :class="comparativeClass(summaryData.production_estimates?.estimated_hours, summaryData.production_estimates?.actual_hours)"></span>
 
                             <small class="d-block d-sm-none"
-                                x-text="`${summaryData.production_estimates.hours_variance_pct || 0}%`">
+                                x-text="`${summaryData.production_estimates.hours_variance_pct || 0}%`"
+                                class="data-point_bold"
+                                :class="comparativeClass(summaryData.production_estimates?.estimated_hours, summaryData.production_estimates?.actual_hours)">
                             </small>
                         </td>
-                        <td class="d-none d-sm-table-cell"
-                            x-text="`${summaryData.production_estimates.hours_variance_pct || 0}%`">
+                        <td class="d-none d-sm-table-cell">
+                            <span x-text=" `${summaryData.production_estimates.hours_variance_pct || 0}%`"
+                                class="data-point_bold"
+                                :class="comparativeClass(summaryData.production_estimates?.estimated_hours, summaryData.production_estimates?.actual_hours)"></span>
                         </td>
                     </tr>
                 </tbody>

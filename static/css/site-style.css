@@ -77,4 +77,14 @@ ol.breadcrumb {
   text-align: right;
 }
 
+.data-point_bold {
+  font-weight: bold;
+}
+.data-point_positive {
+  color: rgb(4, 144, 4);
+}
+.data-point_negative {
+  color: rgb(189, 7, 55);
+}
+
 /*# sourceMappingURL=site-style.css.map */

@@ -91,3 +91,17 @@ ol.breadcrumb {
 .text-right {
     text-align: right;
 }
+
+.data-point {
+    &_bold {
+        font-weight: bold;
+    }
+
+    &_positive {
+        color: rgb(4 144 4);
+    }
+
+    &_negative {
+        color: rgb(189 7 55);
+    }
+}

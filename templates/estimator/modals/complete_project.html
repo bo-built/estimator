@@ -1,0 +1,27 @@
+<div class="modal fade" x-ref="completeProjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">complete project</h5>
+                <button type="button" class="btn-close" aria-label="Close" @click="closeCompleteModal()">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+            <form>
+                <div class="modal-body">
+                    <div>
+                        <p><strong>WARNING:</strong> This action will copy estimated quantities/hours to
+                            any empty actual values. If you have not set an invoiced charge, the estimated charge
+                            will be used. Zero values will persist. You will still be able to edit actual values.</p>
+                        <p>Are you sure you want to continue?</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success btn-sm"
+                        @click="updateProjectState('complete')">Confirm</button>
+                    <button type="button" class="btn btn-primary btn-sm" @click="closeCompleteModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

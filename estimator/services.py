@@ -47,6 +47,28 @@ def update_project(project, **kwargs):
 
 
 @transaction.atomic
+def complete_project(project):
+    ''' Sets any None value actual_quanitites to their estimated quantity
+        Should let 0 stay 0.
+    '''
+    for item in project.materialitemestimate_set.filter(actual_quantity__isnull=True):
+        item.actual_quantity = item.estimated_quantity
+        item.save()
+
+    for item in project.productionprocess_set.filter(actual_quantity__isnull=True):
+        item.actual_quantity = item.estimated_quantity
+        item.save()
+
+    if project.invoiced_charge is None:
+        project.invoiced_charge = project.estimated_charge
+
+    project.set_calculated_totals()
+    project.state = 'complete'
+    project.save()
+    return project
+
+
+@transaction.atomic
 def add_estimate_item_to_project(
     _class,
     project,

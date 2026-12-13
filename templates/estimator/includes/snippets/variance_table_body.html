@@ -3,14 +3,18 @@
     <td x-text="formatCurrency({{data_target}}.estimated_costs)"></td>
     <td x-text="formatCurrency({{data_target}}.realized_costs)"></td>
     <td>
-        <span x-text="formatCurrency({{data_target}}.cost_variance)"></span>
-
-        <small class="d-block d-sm-none"
-            x-text="`${ {{data_target}}?.cost_variance_pct || 0}%`">
+        <span x-text="formatCurrency({{data_target}}.cost_variance)"
+            class="data-point_bold"
+            :class="comparativeClass({{data_target}}?.estimated_costs, {{data_target}}?.realized_costs)"></span>
+        <small class="d-block d-sm-none data-point_bold"
+            x-text="`${ {{data_target}}?.cost_variance_pct || 0}%`"
+            :class="comparativeClass({{data_target}}?.estimated_costs, {{data_target}}?.realized_costs)">
         </small>
     </td>
-    <td class="d-none d-sm-table-cell"
-        x-text="`${ {{data_target}}?.cost_variance_pct || 0}%`">
+    <td class="d-none d-sm-table-cell">
+        <span x-text="`${ {{data_target}}?.cost_variance_pct || 0}%`"
+            class="data-point_bold"
+            :class="comparativeClass({{data_target}}?.estimated_costs, {{data_target}}?.realized_costs)"></span>
     </td>
 </tr>
 <tr>
@@ -18,13 +22,18 @@
     <td x-text="formatCurrency({{data_target}}.estimated_profit)"></td>
     <td x-text="formatCurrency({{data_target}}.realized_profit)"></td>
     <td>
-        <span x-text="formatCurrency({{data_target}}.profit_variance)"></span>
+        <span x-text="formatCurrency({{data_target}}.profit_variance)"
+            class="data-point_bold"
+            :class="comparativeClass({{data_target}}?.realized_profit, {{data_target}}?.estimated_profit)"></span>
 
-        <small class="d-block d-sm-none"
-            x-text="`${ {{data_target}}?.profit_variance_pct || 0}%`">
+        <small class="d-block d-sm-none data-point_bold"
+            x-text="`${ {{data_target}}?.profit_variance_pct || 0}%`"
+            :class="comparativeClass({{data_target}}?.realized_profit, {{data_target}}?.estimated_profit)">
         </small>
     </td>
-    <td class="d-none d-sm-table-cell"
-        x-text="`${ {{data_target}}?.profit_variance_pct || 0}%`">
+    <td class="d-none d-sm-table-cell">
+        <span x-text="`${ {{data_target}}?.profit_variance_pct || 0}%`"
+            class="data-point_bold"
+            :class="comparativeClass({{data_target}}?.realized_profit, {{data_target}}?.estimated_profit)"></span>
     </td>
 </tr>

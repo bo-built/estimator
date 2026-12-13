@@ -71,14 +71,14 @@
                     </div>
                     <div class="col-4">
                         <div>Actual Cost</div>
-                        <div x-text="item.realized_cost" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-text="formatCurrency(item.realized_cost)" x-show="!itemIsBeingEdited(item)"></div>
                         <div x-show="itemIsBeingEdited(item)">
                             {{ edit_item_form.realized_cost }}
                         </div>
                     </div>
                     <div class="col-4">
                         <div>Actual Profit</div>
-                        <div x-text="item.realized_profit" x-show="!itemIsBeingEdited(item)"></div>
+                        <div x-text="formatCurrency(item.realized_profit)" x-show="!itemIsBeingEdited(item)"></div>
                         <div x-show="itemIsBeingEdited(item)">
                             {{ edit_item_form.realized_profit }}
                         </div>

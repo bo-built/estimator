@@ -7,11 +7,13 @@ from catalogue.services import preload_materials_catalogue, preload_production_p
 from estimator.models import MaterialItemEstimate, ProductionProcess
 from estimator.services import (
     create_project,
+    complete_project,
     add_estimate_item_to_project,
     update_project_estimate_item,
     update_project,
     remove_estimate_item_from_project,
     add_one_off_estimate_item_to_project,
+    preload_demo_projects,
 )
 
 
@@ -98,6 +100,102 @@ class EstimateItemTestMixin:
         expected_estimated_charge = expected_estimated_cost * override_charge_multiplier
         self.assertEqual(expected_estimated_cost, estimable_item.estimated_cost)
         self.assertEqual(expected_estimated_charge, estimable_item.estimated_charge)
+
+
+class TestCompleteProjectService(PreloadCatalogueTestCase):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        preload_demo_projects(user=cls.user)
+
+    def _set_up_items_for_meaningful_testing(self, queryset):
+        i = 0
+        for item in queryset:
+            if i % 3 == 0:
+                item.actual_quantity = 0
+                item.save()
+                self.zero_actuals.append(item)
+            elif i % 3 == 1:
+                item.actual_quantity = None
+                item.save()
+                self.unset_actuals.append(item)
+            else:
+                item.actual_quantity = item.estimated_quantity + 3
+                item.save()
+                self.set_actuals.append(item)
+            i += 1
+
+    def test_complete_project_sets_unset_material_actuals_to_estimated_quantities(self):
+        project_to_close = self.user.project_set.filter(state='in progress').first()
+        self.unset_actuals = []
+        self.zero_actuals = []
+        self.set_actuals = []
+        self._set_up_items_for_meaningful_testing(project_to_close.materialitemestimate_set.all())
+        complete_project(project_to_close)
+
+        for item in self.unset_actuals:
+
+            item.refresh_from_db()
+            self.assertEqual(item.estimated_quantity, item.actual_quantity)
+
+        for item in self.zero_actuals:
+            item.refresh_from_db()
+            self.assertEqual(0, item.actual_quantity)
+
+        for item in self.set_actuals:
+            item.refresh_from_db()
+            self.assertEqual(item.estimated_quantity + 3, item.actual_quantity)
+
+        project_to_close.refresh_from_db()
+        self.assertEqual(project_to_close.state, 'complete')
+
+    def test_complete_project_sets_unset_production_actuals_to_estimated_quantities(self):
+        project_to_close = self.user.project_set.filter(state='complete').first()
+        self.unset_actuals = []
+        self.zero_actuals = []
+        self.set_actuals = []
+        self._set_up_items_for_meaningful_testing(project_to_close.productionprocess_set.all())
+        complete_project(project_to_close)
+
+        for item in self.unset_actuals:
+
+            item.refresh_from_db()
+            self.assertEqual(item.estimated_quantity, item.actual_quantity)
+
+        for item in self.zero_actuals:
+            item.refresh_from_db()
+            self.assertEqual(0, item.actual_quantity)
+
+        for item in self.set_actuals:
+            item.refresh_from_db()
+            self.assertEqual(item.estimated_quantity + 3, item.actual_quantity)
+
+        project_to_close.refresh_from_db()
+        self.assertEqual(project_to_close.state, 'complete')
+
+    def test_complete_project_sets_unset_invioiced_charge_to_estimate(self):
+        project_to_close = self.user.project_set.filter(state='complete').first()
+        project_to_close.invoiced_charge = None
+        project_to_close.save()
+        complete_project(project_to_close)
+        project_to_close.refresh_from_db()
+        self.assertEqual(project_to_close.invoiced_charge, project_to_close.estimated_charge)
+
+    def test_complete_project_leaves_zero_invoice(self):
+        project_to_close = self.user.project_set.filter(state='complete').first()
+        project_to_close.invoiced_charge = 0
+        project_to_close.save()
+        complete_project(project_to_close)
+        project_to_close.refresh_from_db()
+        self.assertEqual(project_to_close.invoiced_charge, 0)
+
+    def test_complete_project_preserves_invoiced_charge(self):
+        project_to_close = self.user.project_set.filter(state='complete').first()
+        project_to_close.invoiced_charge = 5000
+        project_to_close.save()
+        complete_project(project_to_close)
+        project_to_close.refresh_from_db()
+        self.assertEqual(project_to_close.invoiced_charge, 5000)
 
 
 class TestAddMaterialEstimateItemToProject(EstimateItemTestMixin, PreloadCatalogueTestCase):

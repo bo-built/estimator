@@ -24,6 +24,7 @@ document.addEventListener('alpine:init', () => {
         catalogueAddUrl: null,
         filterTerm: '',
         oneOffItem: {},
+        completeProjectModal: null,
 
         get filterCatalogue() {
             const query = this.filterTerm.trim().toLowerCase();
@@ -125,6 +126,35 @@ document.addEventListener('alpine:init', () => {
                 } else {
                     Object.assign(this.project, data.project);
                     this.editDetails = false;
+                }
+            } catch (error) {
+                console.error('Failed to update item:', error);
+            }
+        },
+
+        closeCompleteModal() {
+            this.completeProjectModal.hide();
+        },
+
+        async updateProjectState(new_state) {
+            try {
+                const response = await fetch(this.project.api_url + 'move/', {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                    body: JSON.stringify({ state: new_state }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    console.error('Errors:', data);
+                    return;
+                } else {
+                    Object.assign(this.project, data.project);
+                    this.closeCompleteModal();
                 }
             } catch (error) {
                 console.error('Failed to update item:', error);
@@ -303,6 +333,13 @@ document.addEventListener('alpine:init', () => {
 
             this.addItemModal = new bootstrap.Modal(this.$refs.addItemModal);
             this.$refs.addItemModal.addEventListener('hide.bs.modal', () => {
+                if (document.activeElement instanceof HTMLElement) {
+                    document.activeElement.blur();
+                }
+            });
+
+            this.completeProjectModal = new bootstrap.Modal(this.$refs.completeProjectModal);
+            this.$refs.completeProjectModal.addEventListener('hide.bs.modal', () => {
                 if (document.activeElement instanceof HTMLElement) {
                     document.activeElement.blur();
                 }

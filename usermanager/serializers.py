@@ -10,7 +10,7 @@ class UserProfileSerializer(serializers.Serializer):
     last_name = serializers.CharField(max_length=150, required=False)
     email = serializers.EmailField(max_length=255, required=False)
     username = serializers.CharField(max_length=150, required=False)
-    is_demo = serializers.CharField(
+    is_demo = serializers.BooleanField(
         source="appuser.is_demo",
         read_only=True
     )

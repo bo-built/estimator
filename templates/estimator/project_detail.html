@@ -15,6 +15,17 @@
         </div>
     </div>
     <div x-show="projectLoaded && materialLoaded && prodProcessLoaded">
+        <div class="row space-bottom">
+            <div class="col-12">
+                <button class="btn btn-success float-end"
+                    x-show="project.state=='in progress'" @click="completeProjectModal.show()">Mark Complete</button>
+                <button class=" btn btn-warning float-end"
+                    x-show="project.state=='complete'" @click="updateProjectState('in progress')">Return to Production</button>
+                <button class="btn btn-info float-end"
+                    x-show="project.state=='prospective'" @click="updateProjectState('in progress')">Move to Production</button>
+            </div>
+
+        </div>
         <div class="row" id="project_details">
             <div class="col-12 col-lg-6">
                 {% include 'estimator/includes/project_detail_box.html' %}
@@ -50,6 +61,7 @@
         </div> <!-- end production container -->
     </div> <!-- end project loaded container -->
     {% include 'estimator/modals/add_item.html' %}
+    {% include 'estimator/modals/complete_project.html' %}
 </div>
 
 {% endblock %}

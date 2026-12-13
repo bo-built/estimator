@@ -137,6 +137,52 @@ class ProjectApi(AuthenticatedApiView):
             )
 
 
+class ProjectStateAPI(AuthenticatedApiView):
+    def patch(self, request, project_pk):
+        project = get_object_or_404(
+            Project,
+            user=request.user,
+            pk=project_pk
+        )
+        new_state = request.data.get('state')
+
+        try:
+            if new_state == 'complete':
+                try:
+                    project = services.complete_project(project)
+                except Exception as exc:  # noqa TO DO
+                    return Response(
+                        {
+                            'status': 'error',
+                            'message': 'POST error',
+                        },
+                        status=status.HTTP_418_IM_A_TEAPOT
+                    )
+            elif new_state == 'in progress':
+                project.state = 'in progress'
+                project.save()
+            elif new_state == 'prospective':
+                project.state = 'prospective'
+                project.save()
+
+            project.refresh_from_db()
+            serializer = serializers.ProjectSerializer(project)
+            return Response(
+                {
+                    'status': 'Ok',
+                    'project': serializer.data,
+                }
+            )
+        except Exception as exc:  # noqa TO DO
+            return Response(
+                {
+                    'status': 'error',
+                    'message': 'POST error',
+                },
+                status=status.HTTP_418_IM_A_TEAPOT
+            )
+
+
 class DeleteProjectApi(AuthenticatedApiView):
     def delete(self, request, project_pk=None):
         project = get_object_or_404(

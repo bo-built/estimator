@@ -18,8 +18,8 @@
             <ul>
                 <li><strong>Reusable catalogues</strong>: Create and maintain catalogues of materials and
                     production processes, including default costs and pricing multipliers.</li>
-                <li><strong>Flexible project estimates</strong>: Add catalogue itstrongs to projects, override
-                    default costs and pricing for individual jobs, or create one-off itstrongs
+                <li><strong>Flexible project estimates</strong>: Add catalogue items to projects, override
+                    default costs and pricing for individual jobs, or create one-off items
                     specific to a project.</li>
                 <li><strong>Automated calculations</strong>: Calculate estimated costs, recommended charges,
                     and projected profit based on material quantities, production hours,
@@ -27,10 +27,13 @@
                 <li><strong>Actual cost and revenue tracking</strong>: Record actual material usage, production
                     hours, and invoiced amounts. Project totals and profitability recalculate
                     automatically as actuals are entered.</li>
+                <li><strong>Business performance dashboard</strong>: Review aggregate profitability across completed projects, compare
+                    estimated and actual material costs and production hours, and identify opportunities
+                    to improve estimating accuracy and production efficiency</li>
             </ul>
             <h4>Tech Stack</h4>
-            <p>The backend is built with Python and Django, with an emphasis on reusable data models,
-                self-documenting code, automated test coverage,
+            <p>The backend is built with Python and Django, with an emphasis on isolated user environments,
+                reusable data models, self-documenting code, automated test coverage,
                 service-layer business logic, and consistent calculations across project estimates
                 and actuals.</p>
             <p>The frontend uses Django forms and serializers, Bootstrap for styling (specifically, a
@@ -67,14 +70,15 @@
                     </div>
                 </div> <!-- END LOADING BOX -->
 
-                <div class="card" x-show="Boolean(user?.is_demo) || generate_demo_status === 'success'"> <!-- SUCCESS BOX -->
+                <div class="card" x-show="(user?.is_demo && generate_demo_status === 'static') || generate_demo_status === 'success'"> <!-- SUCCESS BOX -->
                     <div class="card-body">
                         <div class="alert alert-success">
                             <p><strong>Welcome to your demo!</strong></p>
                             <p>You have about <span x-text="user.hours_until_expiration"></span> hours until it expires. </p>
                             <p>View your <a href="{% url 'catalogue:production_process_catalogue_dasboard' %}">production processes</a>
                                 or <a href="{% url 'catalogue:material_catalogue_dasboard' %}">materials catalogue</a>
-                                to get started, or head right to your <a href="{% url 'estimator:projects_landing_page' %}">projects</a>!</p>
+                                to get started, check out the <a href="{% url 'estimator:dashboard' %}">business performance dashboard</a>,
+                                or head right to your <a href="{% url 'estimator:projects_landing_page' %}">projects</a>!</p>
                         </div>
                     </div>
                 </div> <!-- END SUCCESS BOX -->
@@ -85,7 +89,8 @@
                         <div class="alert alert-danger" x-show="generate_demo_status == 'error'">
                             Error generating demo account. Try again?
                         </div>
-                        <p>You'll get a temporary account with preloaded material and production process catalogues, plus a sample project to explore.</p>
+                        <p>You'll get a temporary account with preloaded material and production process
+                            catalogues, plus a set of sample projects to explore.</p>
                         <form @submit.prevent="generateDemoUser()">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-lg btn-success btn-full">
