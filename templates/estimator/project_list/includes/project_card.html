@@ -1,0 +1,79 @@
+<div class="card space-bottom">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-8 h5" x-text="project.project_name"></div>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <div class="row space-bottom">
+            <div class="col-12">
+                <div x-text="project.description"></div>
+                <hr />
+            </div>
+        </div>
+        <div class="row space-bottom">
+            <div class="col-4">
+                <div class="label-light">
+                    Estimated Charge
+                </div>
+                <div class="label-light" x-text="formatCurrency(project.estimated_charge)">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="label-light">
+                    Estimated Cost
+                </div>
+                <div class="label-light" x-text="formatCurrency(project.estimated_cost)">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="label-light">
+                    Estimated Profit
+                </div>
+                <div class="label-light" x-text="formatCurrency(project.estimated_profit)">
+                </div>
+            </div>
+        </div>
+        <div class="row space-bottom">
+            <div class="col-4">
+                <div class="label-light">
+                    Invoiced
+                </div>
+                <div class="label-light data-point_bold" x-text="formatCurrency(project.invoiced_charge)"
+                    :class="comparativeClass(project.invoiced_charge, project.estimated_charge)">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="label-light">
+                    Actual Cost
+                </div>
+                <div class="label-light data-point_bold" x-text="formatCurrency(project.realized_cost)"
+                    :class="comparativeClass(project.estimated_cost, project.realized_cost)">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="label-light">
+                    Actual Profit
+                </div>
+                <div class="label-light data-point_bold" x-text="formatCurrency(project.realized_profit)"
+                    x-show="project.state === 'complete'"
+                    :class="comparativeClass(project.realized_profit, project.estimated_profit)">
+                </div>
+                <div class="label-light data-point_bold" x-show="project.state !== 'complete'">$-</div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="row">
+            <div class="col-1"></div>
+            <div class="col-8">
+                <a class="btn btn-info btn-sm" :href="project.pk + '/'">View</a>
+            </div>
+            <div class="col-3">
+                <button class="btn btn-danger btn-sm" @click="openDeleteModal(project)">Delete</button>
+            </div>
+        </div>
+
+    </div>
+</div>

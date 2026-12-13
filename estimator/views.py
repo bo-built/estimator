@@ -9,7 +9,7 @@ from estimator import forms
 
 class ProjectLandingPage(ProtectedView):
     def get(self, request):
-        template = loader.get_template('estimator/project_list.html')
+        template = loader.get_template('estimator/project_list/project_list.html')
         breadcrumbs = [
             {
                 'link': reverse('home'),

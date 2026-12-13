@@ -180,9 +180,6 @@ def preload_demo_projects(*, user) -> list:
                 projects.append(current_project)
                 current_project_name = project_name
             actual_quantity = line['actual_quantity'].strip() or None
-            # if line['actual_quantity'].strip() == '':
-            #     import pdb
-            #     pdb.set_trace()
             if actual_quantity is not None:
                 actual_quantity = Decimal(actual_quantity)
             if current_item_type_name == 'material':
@@ -205,6 +202,6 @@ def preload_demo_projects(*, user) -> list:
                 )
     for project in projects:
         project.refresh_from_db
-        if project.state != 'prospective':
+        if project.state != 'prospective' and project.invoiced_charge is None:
             update_project(project=project, invoiced_charge=project.estimated_charge)
     return projects

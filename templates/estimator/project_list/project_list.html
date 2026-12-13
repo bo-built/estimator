@@ -24,25 +24,26 @@
 	<div x-show="projectsLoaded">
 		<h2>In Progress</h2>
 		<template x-for="project in projects.filter(p => p.state === 'in progress')" :key="project.pk">
-			{% include 'estimator/includes/project_list_detail.html' %}
-		</template>
-		<h2>Prospective</h2>
-		<template x-for="project in projects.filter(p => p.state === 'prospective')" :key="project.pk">
-			{% include 'estimator/includes/project_list_detail.html' %}
-		</template>
-		<h2>Complete</h2>
-		<template x-for="project in projects.filter(p => p.state === 'complete')" :key="project.pk">
-			{% include 'estimator/includes/project_list_detail.html' %}
+			{% include 'estimator/project_list/includes/project_card.html' %}
 		</template>
 
 		<div class="row">
 			<div class="col-12">
-				{% include 'estimator/includes/new_project_form.html' %}
+				{% include 'estimator/project_list/includes/new_project_form.html' %}
 			</div>
 		</div>
+
+		<h2>Prospective</h2>
+		<template x-for="project in projects.filter(p => p.state === 'prospective')" :key="project.pk">
+			{% include 'estimator/project_list/includes/project_card.html' %}
+		</template>
+		<h2>Complete</h2>
+		<template x-for="project in projects.filter(p => p.state === 'complete')" :key="project.pk">
+			{% include 'estimator/project_list/includes/project_card.html' %}
+		</template>
 	</div>
 
-	{% include 'estimator/modals/delete_project.html' %}
+	{% include 'estimator/project_list/includes/delete_project.html' %}
 </div>
 
 {% endblock %}

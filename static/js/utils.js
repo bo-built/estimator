@@ -62,3 +62,11 @@ function capitalize(word) {
     if (!word) return '';
     return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 }
+
+function comparativeClass(should_be_bigger, should_be_smaller) {
+    if (should_be_bigger >= should_be_smaller) {
+        return 'data-point_positive';
+    } else {
+        return 'data-point_negative';
+    }
+}
