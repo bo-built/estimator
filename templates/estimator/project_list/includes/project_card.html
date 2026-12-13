@@ -32,27 +32,7 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="row">
-                    <div class="col-12">
-                        <div class="cost-range">
-                            <div class="cost-range-target"></div>
-                            <div class="cost-range-marker"
-                                :style="{
-                                    left: Math.max(
-                                        0,
-                                        Math.min(100, 50 + project.cost_variance_percentage)
-                                    ) + '%'
-                                }">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row g-0 small text-muted mt-2">
-                    <div class="col-4 text-start">−50%</div>
-                    <div class="col-4 text-center">On estimate</div>
-                    <div class="col-4 text-end">+50%</div>
-                </div>
+                {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='project.cost_variance_percentage' %}
             </div>
         </div>
     </div>

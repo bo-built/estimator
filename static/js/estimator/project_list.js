@@ -6,6 +6,7 @@ document.addEventListener('alpine:init', () => {
         newProject: { project_name: null, description: null },
         deleteItemModal: null,
         deleteTarget: { project_name: null, pk: null },
+        newItemModal: null,
 
         resetNewProject() {
             this.newProject = { project_name: null, description: null };
@@ -36,8 +37,17 @@ document.addEventListener('alpine:init', () => {
             } else {
                 // TODO: insert alphabetically
                 this.projects.push(data.project);
+                this.closeNewItemModal();
                 this.resetNewProject();
             }
+        },
+
+        openNewItemModal(item) {
+            this.newItemModal.show();
+        },
+
+        closeNewItemModal() {
+            this.newItemModal.hide();
         },
 
         openDeleteModal(item) {
@@ -79,6 +89,13 @@ document.addEventListener('alpine:init', () => {
 
             this.deleteItemModal = new bootstrap.Modal(this.$refs.deleteItemModal);
             this.$refs.deleteItemModal.addEventListener('hide.bs.modal', () => {
+                if (document.activeElement instanceof HTMLElement) {
+                    document.activeElement.blur();
+                }
+            });
+
+            this.newItemModal = new bootstrap.Modal(this.$refs.newItemModal);
+            this.$refs.newItemModal.addEventListener('hide.bs.modal', () => {
                 if (document.activeElement instanceof HTMLElement) {
                     document.activeElement.blur();
                 }

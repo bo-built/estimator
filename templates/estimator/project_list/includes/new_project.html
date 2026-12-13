@@ -1,0 +1,30 @@
+<div class="modal fade" x-ref="newItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create Project</h5>
+                <button type="button" class="btn-close" aria-label="Close" @click="closeNewItemModal()">
+                    <span aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" @submit.prevent="submitNewProject()">
+                    {% csrf_token %}
+                    <div class="col-12" x-show="newProjectError">
+                        <div class="alert alert-danger">
+                            <strong>error:</strong> <span x-text="newProjectError"></span>
+                        </div>
+                    </div>
+                    {{new_project_form.as_p}}
+                    <div class="col-1">
+                        <button type="submit" id="submit_new_project" class="btn btn-primary btn-sm">Save</button>
+                    </div>
+                    <div class="col-1" x-show="newProjectError">
+                        <button type="button" id="clear_new_project" class="btn btn-info btn-sm"
+                            @click="resetNewProject()">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
