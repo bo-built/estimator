@@ -1,19 +1,19 @@
 name,state,invoiced_charge,description,estimate item type,code,estimated_quantity,actual_quantity
-Bookseller Market Cart,in progress,6700,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-3448,3,3.5
+Bookseller Market Cart,in progress,6700,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-3448,3,
 ,,,,,lmbr-walnut-54,9,16
-,,,,,finish-marine,1,2
-,,,,,mdf12,1,2
+,,,,,finish-marine,1,
+,,,,,mdf12,1,
 ,,,,,acrylic-clear,2,2
 ,,,,production_process,design-1,12,22
 ,,,,,cadcam-1,6,7
 ,,,,,cadcam-2,4,4
 ,,,,,cadcam-3,4,4
-,,,,,laser-1,2,3
+,,,,,laser-1,2,
 ,,,,,millwork-1,2,4
-,,,,,assembly-1,3,4
-,,,,,assembly-2,6,5.5
-,,,,,finishing-1,9,10
-White Oak Dining Table,complete,5000,Custom solid white oak dining table with tapered legs and a natural oil finish.,material,lmbr-woak-64,50,65
+,,,,,assembly-1,3,
+,,,,,assembly-2,6,
+,,,,,finishing-1,9,
+White Oak Dining Table,complete,,Custom solid white oak dining table with tapered legs and a natural oil finish.,material,lmbr-woak-64,50,65
 ,,,,material,cnsm-f-bolts,20,18
 ,,,,,cnsm-gn-supply,1,3
 ,,,,,finish-rubio-sheen,1,2
@@ -30,7 +30,7 @@ Modular Seating Prototype,complete,7500,Design and fabrication of a functional s
 ,,,,,cadcam-2,2,3
 ,,,,,cadcam-3,5,4
 ,,,,,assembly-2,7,7
-Built-In Library Shelving,complete,9900,Custom floor-to-ceiling bookshelves with integrated base cabinets and adjustable shelves.,material,vnply-maple-3448,7,9
+Built-In Library Shelving,complete,,Custom floor-to-ceiling bookshelves with integrated base cabinets and adjustable shelves.,material,vnply-maple-3448,7,9
 ,,,,,vnply-maple-1248,4,4
 ,,,,,finish-rubio,3,3
 ,,,,,finish-rubio-sheen,2,2
@@ -54,8 +54,18 @@ Botanical Wall Installation,prospective,,CNC-cut decorative plywood panels formi
 ,,,,,assembly-1,6,
 ,,,,,assembly-2,12,
 ,,,,,finishing-1,12,
-Exterior Business Signage,complete,3000,"Dimensional business lettering CNC-cut from weather-resistant material, painted and prepared for installation.",material,acrylic-solid,3,2.25
+Coffee Shop Sign Lettering,complete,3000,"Dimensional business lettering CNC-cut from weather-resistant material, painted and prepared for installation.",material,acrylic-solid,3,2.25
 ,,,,production_process,design-1,8,8
 ,,,,,cadcam-1,4,2
 ,,,,,laser-1,2.5,3
 ,,,,,handling-1,3,3
+Walnut Entryway Bench,complete,,Custom solid walnut bench for shoe storage with seating.,material,lmbr-walnut-64,22,65
+,,,,material,cnsm-f-bolts,8,8
+,,,,,cnsm-gn-supply,1,3
+,,,,,finish-rubio-sheen,1,1
+,,,,,finish-rubio,0.5,1
+,,,,,lmbr-walnut-54,17,2
+,,,,production_process,millwork-1,4,7
+,,,,,millwork-2,3,5
+,,,,,assembly-2,12,8
+,,,,,finishing-1,5,5

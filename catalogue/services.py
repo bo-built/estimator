@@ -2,7 +2,7 @@ import csv
 from decimal import Decimal
 from django.db import transaction
 
-from catalogue.models import MaterialType, ProductionProcessType
+from catalogue.models import MaterialType, ProductionProcessType, CatalogueCategory
 
 
 def search_catalogue_items(*, user, model, search_term) -> list:
@@ -26,6 +26,7 @@ def load_estimate_catalogue_from_file(
     file_path,
     user,
     catalogue_item_model,
+    type,
     flush=False,
     replace=True
 ) -> list:
@@ -42,7 +43,15 @@ def load_estimate_catalogue_from_file(
     ) as file:
         reader = csv.DictReader(file)
         lines = list(reader)
+        current_category_name = ''
         for line in lines:
+            if current_category_name != line['category']:
+                category, created = CatalogueCategory.objects.get_or_create(
+                    user=user,
+                    name=line['category'],
+                    catalogue=type,
+                )
+
             catalogue_item = None
             code = line['code']
             exists = catalogue_item_model.objects.filter(code=code, user=user).first()
@@ -56,6 +65,7 @@ def load_estimate_catalogue_from_file(
                 catalogue_item.description = line['description']
                 catalogue_item.cost_rate = Decimal(line['cost_rate'])
                 catalogue_item.charge_multiplier = Decimal(line['charge_multiplier'] or 2)
+                catalogue_item.category = category
                 catalogue_item.save()
                 catalogue_items.append(catalogue_item)
     return catalogue_items
@@ -66,6 +76,7 @@ def preload_production_process_catalogue(*, user, flush=False, replace=True):
         user=user,
         file_path="data/Estimator Starter Catalogues - Production Processes.csv",
         catalogue_item_model=ProductionProcessType,
+        type='production',
         flush=flush,
         replace=replace
     )
@@ -77,7 +88,18 @@ def preload_materials_catalogue(*, user, flush=False, replace=True):
         user=user,
         file_path="data/Estimator Starter Catalogues - Materials.csv",
         catalogue_item_model=MaterialType,
+        type='material',
         flush=flush,
         replace=replace
     )
     return material_items
+
+
+@transaction.atomic
+def generate_misc_categories_for_user(*, user):
+    for catalogue in ['material', 'process']:
+        CatalogueCategory.objects.create(
+            user=user,
+            catalogue=catalogue,
+            name='Miscellaneous',
+        )

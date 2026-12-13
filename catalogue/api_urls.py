@@ -6,6 +6,11 @@ app_name = 'catalogue_api'
 
 urlpatterns = [
     path(
+        'catalogue/api/category/<str:catalogue_type>/',
+        api_views.CatalogueCategoryApi.as_view(),
+        name='catalogue_category',
+    ),
+    path(
         'catalogue/api/workitems/',
         api_views.WorkItemsApi.as_view(),
         name='work_catalogue',

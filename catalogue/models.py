@@ -3,6 +3,30 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 
 
+class CatalogueCategory(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    catalogue = models.CharField(
+        max_length=15,
+        choices=(
+            ('material', 'material'),
+            ('production', 'production'),
+        ),
+        db_index=True,
+    )
+    name = models.CharField(max_length=100)
+    normalized_name = models.CharField(max_length=100)
+
+    class Meta:
+        unique_together = ('user', 'catalogue', 'normalized_name')
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        self.normalized_name = self.name.strip().lower()
+        super().save(*args, **kwargs)
+
+
 class EstimableItemModel(models.Model):
     """ Model class for items that are added to estimates, e.g. Material or work Type.
 
@@ -12,7 +36,7 @@ class EstimableItemModel(models.Model):
     class Meta:
         abstract = True
         unique_together = ('code', 'user', )
-        ordering = ('name', )
+        ordering = ('category__normalized_name', 'name')
 
     field_help_texts = {}
 
@@ -24,6 +48,7 @@ class EstimableItemModel(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=255, db_index=True)
+    category = models.ForeignKey(CatalogueCategory, null=True, on_delete=models.SET_NULL)
     code = models.CharField(max_length=100, db_index=True)
     description = models.TextField(blank=True)
     cost_rate = models.DecimalField(max_digits=10, decimal_places=2)
@@ -34,6 +59,14 @@ class EstimableItemModel(models.Model):
         if self.cost_rate and self.charge_multiplier:
             return self.cost_rate * self.charge_multiplier
         return 0
+
+    @property
+    def category_name(self):
+        return self.category.name
+
+    @property
+    def category_pk(self):
+        return self.category.pk
 
 
 class ProductionProcessType(EstimableItemModel):

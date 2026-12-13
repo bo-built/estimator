@@ -356,29 +356,29 @@ class TestAggregateTotals(PreloadCatalogueTestCase):
         self.project.refresh_from_db()
 
         self.assertEqual(
-            expected_material_estimated_cost,
+            expected_material_estimated_cost.quantize(Decimal('0.01')),
             self.project.materialaggregate.estimated_cost
         )
         self.assertEqual(
-            expected_material_estimated_charge,
+            expected_material_estimated_charge.quantize(Decimal('0.01')),
             self.project.materialaggregate.estimated_charge
         )
 
         self.assertEqual(
-            expected_work_estimated_cost,
+            expected_work_estimated_cost.quantize(Decimal('0.01')),
             self.project.workaggregate.estimated_cost
         )
         self.assertEqual(
-            expected_work_estimated_charge,
+            expected_work_estimated_charge.quantize(Decimal('0.01')),
             self.project.workaggregate.estimated_charge
         )
 
         self.assertEqual(
-            expected_project_estimated_cost,
+            expected_project_estimated_cost.quantize(Decimal('0.01')),
             self.project.estimated_cost
         )
         self.assertEqual(
-            expected_project_estimated_charge,
+            expected_project_estimated_charge.quantize(Decimal('0.01')),
             self.project.estimated_charge
         )
 

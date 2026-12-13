@@ -8,6 +8,13 @@ from catalogue.models import ProductionProcessType, MaterialType
 from catalogue import serializers, services
 
 
+class CatalogueCategoryApi(AuthenticatedApiView):
+    def get(self, request, catalogue_type):
+        categories = request.user.cataloguecategory_set.filter(catalogue=catalogue_type).all()
+        serializer = serializers.CatalogueCategorySerializer(categories, many=True)
+        return Response(serializer.data)
+
+
 class CatalogueItemApi(AuthenticatedApiView):
     """ Base API Class for both Material Type Items and Work Type Items
     """
@@ -128,7 +135,10 @@ class CatalogueItemApi(AuthenticatedApiView):
                     },
                     status=status.HTTP_400_BAD_REQUEST
                 )
-        except:  # noqa TO DO
+        except Exception as exc:  # noqa TO DO
+
+            import pdb
+            pdb.set_trace()
             return Response(
                 {
                     'status': 'error',

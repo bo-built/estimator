@@ -2,7 +2,11 @@
     <div class="card est-item">
         <div class="card-header">
             <div class="row">
-                <div class="col-12 h5" x-text="item.name"></div>
+                <div class="col-12 h5" x-text="`${item.category?.name}: ${item?.name}`" x-show="editItem != item"></div>
+
+                <div class="est-item_property-field" x-show="editItem == item">
+                    {{edit_item_form.category}}: {{edit_item_form.name}}
+                </div>
             </div>
         </div>
         <div class="card_body">

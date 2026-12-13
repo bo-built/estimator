@@ -35,7 +35,8 @@ document.addEventListener('alpine:init', () => {
             return this.activeCatalogue.filter(item => {
                 const nameMatch = item.name?.toLowerCase().includes(query);
                 const codeMatch = item.code?.toLowerCase().includes(query);
-                return nameMatch || codeMatch;
+                const categoryMatch = item.category_name?.toLowerCase().includes(query);
+                return nameMatch || codeMatch || categoryMatch;
             });
         },
 

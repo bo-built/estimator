@@ -1,15 +1,16 @@
-code,name,description,cost_rate,charge_multiplier,charge / hr
-millwork-1,Millwork - Standard,,25,3,75
-millwork-2,Millwork - Advanced,,32,3.25,104
-finishing-1,Finishing - Standard,,25,3,75
-finishing-2,Finishing - Advanced,,32,3.25,104
-assembly-1,Assembly - Standard,,25,3,75
-assembly-2,Assembly - Advanced,,25,3.25,81.25
-design-1,Design/mockup/modeling,,35,3,105
-cadcam-1,CAM Nesting & Tooling,,40,3.25,130
-cadcam-2,CNC Setup,,30,3.25,97.5
-cadcam-3,CNC Milling - 2D,,40,3,120
-cadcam-4,CNC Milling - Advanced / 3D,,65,3,195
-laser-1,Laser Cutting,,35,3,105
-laser-1,Laser Engraving,,35,3.25,113.75
-handling-1,Parts Handling,,25,2,50
+category,code,name,description,cost_rate,charge_multiplier,charge / hr
+Millwork,millwork-1,Standard,,25,3,75
+Millwork,millwork-2,Advanced,,32,3.25,104
+Finishing,finishing-1,Standard,,25,3,75
+Finishing,finishing-2,Advanced,,32,3.25,104
+Finishing,sanding,Sanding,,25,3,
+Assembly,assembly-1,Standard,,25,3,75
+Assembly,assembly-2,Advanced,,25,3.25,81.25
+CAD,design-1,Design/mockup/modeling,,35,3,105
+CAD,cadcam-1,Nesting & Tooling,,40,3.25,130
+CAM,cadcam-2,CNC Setup,,30,3.25,97.5
+CAM,cadcam-3,CNC Milling - 2D,,40,3,120
+CAM,cadcam-4,CNC Milling - Advanced / 3D,,65,3,195
+CAM,laser-1,Laser Cutting,,35,3,105
+CAM,laser-1,Laser Engraving,,35,3.25,113.75
+Handling & Misc.,handling-1,Parts Handling,,25,2,50
