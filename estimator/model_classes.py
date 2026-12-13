@@ -2,8 +2,32 @@ from decimal import Decimal
 from django.db import models
 from django.db.models import F, Sum
 
+from catalogue.models import CatalogueCategory
 
-class AggregateCalculationModel(models.Model):
+
+class VarianceCalculatorMixin(object):
+    @property
+    def cost_ratio(self):
+        if not self.estimated_cost:
+            return None
+
+        return self.realized_cost / self.estimated_cost
+
+    @property
+    def cost_variance(self):
+        if not self.estimated_cost:
+            return None
+        return self.realized_cost - self.estimated_cost
+
+    @property
+    def cost_variance_percentage(self):
+        if self.cost_ratio is None:
+            return None
+
+        return (round(self.cost_ratio, 1) - 1) * 100
+
+
+class AggregateCalculationModel(models.Model, VarianceCalculatorMixin):
     """ This Model Class holds all of the aggregated calculations for a Project.
         It calculates the totals of e.g. all linked material estimates into a
         single sum.
@@ -112,7 +136,7 @@ class AggregateCalculationModel(models.Model):
         self.realized_profit = sum['total'] or 0
 
 
-class EstimatableCalculationModel(models.Model):
+class EstimatableCalculationModel(models.Model, VarianceCalculatorMixin):
     """ This Model Class represents single instances of e.g. a material or
         production process, which needs to be estimated in order to calculate a
         total  estimate for a project.
@@ -136,6 +160,12 @@ class EstimatableCalculationModel(models.Model):
     project = models.ForeignKey('Project', on_delete=models.CASCADE)
 
     name = models.CharField(max_length=255, blank=True, null=True)
+    category = models.ForeignKey(
+        CatalogueCategory,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL
+    )
     description = models.TextField(blank=True)
 
     estimated_quantity = models.DecimalField(max_digits=10, decimal_places=2, default=0)

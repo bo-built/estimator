@@ -4,7 +4,7 @@
             <div class="col-9">
                 <h2 class="h4" x-text="project.project_name"></h2>
             </div>
-            <div class="col-3">
+            <div class="col-3 text-end">
                 <span class="badge state_prospective" x-show="project.state=='prospective'">Prospective</span>
                 <span class="badge state_active" x-show="project.state=='in progress'">Active</span>
                 <span class="badge state_complete" x-show="project.state=='complete'">Complete</span>
@@ -20,13 +20,13 @@
             </div>
             <div class="card-footer">
                 <div class="row">
-                    <div class="col-2">
+                    <div class="col-2 text-end">
                         <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
                         <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
                     </div>
                     <div class="col-4"></div>
                     <div class="col-6">
-                        <div style="text-align: right;">
+                        <div class="text-end">
                             Invoiced Amount: <span x-text="formatCurrency(project.invoiced_charge)"></span>
                         </div>
                     </div>

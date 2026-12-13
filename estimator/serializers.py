@@ -10,6 +10,8 @@ from estimator.models import (
     MaterialAggregate,
 )
 
+from catalogue.serializers import CatalogueCategorySerializer
+
 
 class AggregateEstimateBaseSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
@@ -19,6 +21,9 @@ class AggregateEstimateBaseSerializer(serializers.HyperlinkedModelSerializer):
             'estimated_profit',
             'realized_cost',
             'realized_profit',
+            'cost_variance',
+            'cost_ratio',
+            'cost_variance_percentage',
         ]
 
 
@@ -33,12 +38,15 @@ class AggregateMaterialCalculationSerializer(AggregateEstimateBaseSerializer):
 
 
 class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
+    category = CatalogueCategorySerializer()
+
     class Meta:
         fields = [
             'pk',
             'api_url',
             'estimate_type',
             'name',
+            'category',
             'description',
             'estimated_quantity',
             'cost_rate',
@@ -49,6 +57,7 @@ class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
             'estimated_profit',
             'realized_cost',
             'realized_profit',
+            'cost_variance',
             'cost_ratio',
             'cost_variance_percentage',
         ]
@@ -65,14 +74,6 @@ class MaterialItemEstimateSerializer(EstimableItemBaseSerializer):
 
 
 class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
-    work_items = ProductionProcessSerializer(
-        source='productionprocess_set',
-        many=True,
-    )
-    material_items = MaterialItemEstimateSerializer(
-        source='materialitemestimate_set',
-        many=True,
-    )
     work_calculation = AggregateWorkCalculationSerializer(
         source='workaggregate',
     )
@@ -85,6 +86,8 @@ class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
         fields = [
             'pk',
             'api_url',
+            'materials_api_url',
+            'production_process_api_url',
             'project_name',
             'description',
             'state',
@@ -94,10 +97,9 @@ class ProjectDetailSerializer(serializers.HyperlinkedModelSerializer):
             'realized_cost',
             'estimated_profit',
             'realized_profit',
+            'cost_variance',
             'cost_ratio',
             'cost_variance_percentage',
-            'work_items',
-            'material_items',
             'work_calculation',
             'materials_calculation',
         ]
@@ -112,6 +114,7 @@ class ProjectSerializer(serializers.HyperlinkedModelSerializer):
             'materials_api_url',
             'production_process_api_url',
             'project_name',
+            'completed_at',
             'description',
             'state',
             'estimated_charge',

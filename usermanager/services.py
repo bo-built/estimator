@@ -163,7 +163,7 @@ def generate_unique_demo_username_and_email():
     animal = secrets.choice(ANIMALS)
     username_base = f"{color}-{animal}"
 
-    username_postfix_number = 0
+    username_postfix_number = 6487
     username_is_verified_unique = False
     while not username_is_verified_unique:
         username = f"{username_base}-{username_postfix_number + 1}"
@@ -172,6 +172,7 @@ def generate_unique_demo_username_and_email():
         ).count()
         if existing_count == 0:
             username_is_verified_unique = True
+        username_postfix_number += 1
 
     email = f"{username}@app.demo"
     return (username, email)
@@ -204,3 +205,14 @@ def generate_demo_user():
 @transaction.atomic
 def delete_user(user):
     user.delete()
+
+
+def scrub_demo_users(force_all=False):
+    users = User.objects.filter(appuser__is_demo=True)
+
+    if not force_all:
+        users = users.filter(appuser__expiration__lt=timezone.now())
+
+    total_deleted, deleted_by_model = users.delete()
+
+    return deleted_by_model.get(User._meta.label, 0)

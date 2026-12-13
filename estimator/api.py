@@ -31,7 +31,7 @@ class ProjectApi(AuthenticatedApiView):
                 user=request.user,
                 pk=project_pk
             )
-            serializer = serializers.ProjectSerializer(project)
+            serializer = serializers.ProjectDetailSerializer(project)
         else:
             projects = request.user.project_set.all()
             serializer = serializers.ProjectSerializer(projects, many=True)

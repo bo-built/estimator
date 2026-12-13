@@ -48,6 +48,10 @@ ol.breadcrumb {
         margin-bottom: 20px
     }
 
+    &-bottom_extra {
+        margin-bottom: 30px;
+    }
+
     &-top {
         margin-top: 20px
     }
@@ -115,7 +119,7 @@ ol.breadcrumb {
     position: relative;
     width: 100%;
     height: 10px;
-    border: 2px solid #000;
+    border: 1px solid #000;
     border-radius: 10px;
 
     background: linear-gradient(to right,
@@ -130,7 +134,7 @@ ol.breadcrumb {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 2px;
+    width: 1px;
     height: 24px;
     background-color: black;
     transform: translate(-50%, -50%);

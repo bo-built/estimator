@@ -2,17 +2,17 @@
     <div class="row space-bottom">
         <div class="card">
             <div class="card-header">
-                <div class="h5" x-text="item.name"
-                    style="display: inline-block; width: 85%"></div>
-                <div style="display: inline-block;">
-                    <button x-show="!itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
-                        Edit
-                    </button>
-                    <button x-show="itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
-                        Cancel
-                    </button>
+                <div class="row">
+                    <div class="col-9 h5" x-text="`${item.category?.name}: ${item?.name}`"></div>
+                    <div class="col-3 text-end">
+                        <button x-show="!itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
+                            Edit
+                        </button>
+                        <button x-show="itemIsBeingEdited(item)" class="btn btn-sm btn-outline-warning" @click="toggleEstimateItemEdit(item)">
+                            Cancel
+                        </button>
+                    </div>
                 </div>
-
             </div>
             <div class="card-body">
                 <div class="row space-bottom"> <!-- ROW 1 -->

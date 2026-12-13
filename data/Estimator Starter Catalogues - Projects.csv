@@ -1,71 +1,297 @@
-name,state,invoiced_charge,description,estimate item type,code,estimated_quantity,actual_quantity
-Bookseller Market Cart,in progress,6700,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-3448,3,
-,,,,,lmbr-walnut-54,9,16
-,,,,,finish-marine,1,
-,,,,,mdf12,1,
-,,,,,acrylic-clear,2,2
-,,,,production_process,design-1,12,22
-,,,,,cadcam-1,6,7
-,,,,,cadcam-2,4,4
-,,,,,cadcam-3,4,4
-,,,,,laser-1,2,
-,,,,,millwork-1,2,4
-,,,,,assembly-1,3,
-,,,,,assembly-2,6,
-,,,,,finishing-1,9,
-White Oak Dining Table,complete,,Custom solid white oak dining table with tapered legs and a natural oil finish.,material,lmbr-woak-64,50,65
-,,,,material,cnsm-f-bolts,20,18
-,,,,,cnsm-gn-supply,1,3
-,,,,,finish-rubio-sheen,1,2
-,,,,,finish-rubio,2,2
-,,,,,c-chan-24,2,2
-,,,,production_process,millwork-1,6,9
-,,,,,millwork-2,4,4
-,,,,,assembly-2,16,16
-,,,,,finishing-1,6,8
-,,,,,handling-1,3,3
-Modular Seating Prototype,complete,7500,Design and fabrication of a functional seating prototype using CNC-machined plywood components.,material,bbply-3448,4,3
-,,,,production_process,design-1,36,48
-,,,,,cadcam-1,6,6
-,,,,,cadcam-2,2,3
-,,,,,cadcam-3,5,4
-,,,,,assembly-2,7,7
-Built-In Library Shelving,complete,,Custom floor-to-ceiling bookshelves with integrated base cabinets and adjustable shelves.,material,vnply-maple-3448,7,9
-,,,,,vnply-maple-1248,4,4
-,,,,,finish-rubio,3,3
-,,,,,finish-rubio-sheen,2,2
-,,,,,lmbr-maple-54,22,20
-,,,,production_process,design-1,18,24
-,,,,,cadcam-1,6,7
-,,,,,cadcam-2,4,4
-,,,,,cadcam-3,8,8
-,,,,,millwork-1,5,5
-,,,,,assembly-1,6,5.5
-,,,,,assembly-2,5,8
-,,,,,finishing-1,10,12
-Botanical Wall Installation,prospective,,CNC-cut decorative plywood panels forming a large botanical-inspired feature wall.,material,bbply-3448,5,
-,,,,,bbply-bending,3,
-,,,,,finish-clear,3,
-,,,,production_process,design-1,22,
-,,,,,cadcam-1,9,
-,,,,,cadcam-2,6,
-,,,,,cadcam-3,10,
-,,,,,millwork-1,3,
-,,,,,assembly-1,6,
-,,,,,assembly-2,12,
-,,,,,finishing-1,12,
-Coffee Shop Sign Lettering,complete,3000,"Dimensional business lettering CNC-cut from weather-resistant material, painted and prepared for installation.",material,acrylic-solid,3,2.25
-,,,,production_process,design-1,8,8
-,,,,,cadcam-1,4,2
-,,,,,laser-1,2.5,3
-,,,,,handling-1,3,3
-Walnut Entryway Bench,complete,,Custom solid walnut bench for shoe storage with seating.,material,lmbr-walnut-64,22,65
-,,,,material,cnsm-f-bolts,8,8
-,,,,,cnsm-gn-supply,1,3
-,,,,,finish-rubio-sheen,1,1
-,,,,,finish-rubio,0.5,1
-,,,,,lmbr-walnut-54,17,2
-,,,,production_process,millwork-1,4,7
-,,,,,millwork-2,3,5
-,,,,,assembly-2,12,8
-,,,,,finishing-1,5,5
+name,state,invoiced_charge,description,estimate item type,code,estimated_quantity,actual_quantity,completed_at
+Bookseller Market Cart,in progress,6700,"A knockdown book stand for small bookshop seller to take to markets. Use exterior grade  plywood, hardwood face framing to hide any raw edges, and laser etched branding elements.",material,bbply-3448,3,,
+,,,,,lmbr-walnut-54,9,16,
+,,,,,finish-marine,1,,
+,,,,,mdf12,1,,
+,,,,,acrylic-clear,2,2,
+,,,,production_process,design-1,12,22,
+,,,,,cadcam-1,6,7,
+,,,,,cadcam-2,4,4,
+,,,,,cadcam-3,4,4,
+,,,,,laser-1,2,,
+,,,,,millwork-1,2,4,
+,,,,,assembly-1,3,,
+,,,,,assembly-2,6,,
+,,,,,finishing-1,9,,
+White Oak Dining Table,complete,,Custom solid white oak dining table with tapered legs and a natural oil finish.,material,lmbr-woak-64,50,65,2025-09-08T17:00:00Z
+,,,,material,cnsm-f-bolts,20,18,
+,,,,,cnsm-gn-supply,1,3,
+,,,,,finish-rubio-sheen,1,2,
+,,,,,finish-rubio,2,2,
+,,,,,c-chan-24,2,2,
+,,,,production_process,millwork-1,6,9,
+,,,,,millwork-2,4,4,
+,,,,,assembly-2,16,16,
+,,,,,finishing-1,6,8,
+,,,,,handling-1,3,3,
+Modular Seating Prototype,complete,7500,Design and fabrication of a functional seating prototype using CNC-machined plywood components.,material,bbply-3448,4,3,2026-11-23T17:00:00Z
+,,,,production_process,design-1,36,48,
+,,,,,cadcam-1,6,6,
+,,,,,cadcam-2,2,3,
+,,,,,cadcam-3,5,4,
+,,,,,assembly-2,7,7,
+Built-In Library Shelving,complete,,Custom floor-to-ceiling bookshelves with integrated base cabinets and adjustable shelves.,material,vnply-maple-3448,7,9,2026-10-15T17:00:00Z
+,,,,,vnply-maple-1248,4,4,
+,,,,,finish-rubio,3,3,
+,,,,,finish-rubio-sheen,2,2,
+,,,,,lmbr-maple-54,22,20,
+,,,,production_process,design-1,18,24,
+,,,,,cadcam-1,6,7,
+,,,,,cadcam-2,4,4,
+,,,,,cadcam-3,8,8,
+,,,,,millwork-1,5,5,
+,,,,,assembly-1,6,5.5,
+,,,,,assembly-2,5,8,
+,,,,,finishing-1,10,12,
+Botanical Wall Installation,prospective,,CNC-cut decorative plywood panels forming a large botanical-inspired feature wall.,material,bbply-3448,5,,
+,,,,,bbply-bending,3,,
+,,,,,finish-clear,3,,
+,,,,production_process,design-1,22,,
+,,,,,cadcam-1,9,,
+,,,,,cadcam-2,6,,
+,,,,,cadcam-3,10,,
+,,,,,millwork-1,3,,
+,,,,,assembly-1,6,,
+,,,,,assembly-2,12,,
+,,,,,finishing-1,12,,
+Coffee Shop Sign Lettering,complete,3000,"Dimensional business lettering CNC-cut from weather-resistant material, painted and prepared for installation.",material,acrylic-solid,3,2.25,2026-02-08T17:00:00Z
+,,,,production_process,design-1,8,8,
+,,,,,cadcam-1,4,2,
+,,,,,laser-1,2.5,3,
+,,,,,handling-1,3,3,
+Walnut Entryway Bench,complete,,Custom solid walnut bench for shoe storage with seating.,material,lmbr-walnut-64,22,65,2026-01-15T17:00:00Z
+,,,,material,cnsm-f-bolts,8,8,
+,,,,,cnsm-gn-supply,1,3,
+,,,,,finish-rubio-sheen,1,1,
+,,,,,finish-rubio,0.5,1,
+,,,,,lmbr-walnut-54,17,2,
+,,,,production_process,millwork-1,4,7,
+,,,,,millwork-2,3,5,
+,,,,,assembly-2,12,8,
+,,,,,finishing-1,5,5,
+Walnut Floating Shelves,complete,,Three solid walnut floating shelves with concealed mounting hardware.,material,lmbr-walnut-64,24,35.5,2025-10-08T17:00:00Z
+,,,,,cnsm-f-bolts,12,19,
+,,,,,finish-rubio,1,1.5,
+,,,,production_process,design-1,3,4.25,
+,,,,,millwork-1,5,7,
+,,,,,sanding,3,4,
+,,,,,finishing-1,3,5,
+Museum Display Plinths,complete,,Set of six painted MDF exhibition plinths in graduated heights.,material,mdf34,8,8,2026-03-15T17:00:00Z
+,,,,,mdf12,3,1.75,
+,,,,,cnsm-f-screws,80,62.25,
+,,,,,finish-clear,3,2,
+,,,,production_process,design-1,5,3.25,
+,,,,,cadcam-1,3,3,
+,,,,,cadcam-2,2,1,
+,,,,,cadcam-3,5,3.75,
+,,,,,assembly-1,12,8.75,
+,,,,,sanding,6,4.25,
+,,,,,finishing-2,10,6.75,
+Cherry Media Console,complete,,Low cherry media cabinet with veneered panels and solid wood edging.,material,vnply-cherry-3448,3,1.5,2025-10-23T17:00:00Z
+,,,,,vnply-cherry-1248,2,1.5,
+,,,,,lmbr-cherry-54,18,9.75,
+,,,,,cnsm-f-screws,35,40.5,
+,,,,,finish-rubio,2,1,
+,,,,production_process,design-1,8,5.25,
+,,,,,millwork-1,6,5.5,
+,,,,,cadcam-1,3,3.5,
+,,,,,cadcam-2,2,1.5,
+,,,,,cadcam-3,4,2.25,
+,,,,,assembly-2,12,6,
+,,,,,finishing-1,7,6.75,
+Retail Acrylic Display,complete,,Countertop display stands cut from clear and colored acrylic.,material,acrylic-clear,3,3.5,2026-04-15T17:00:00Z
+,,,,,acrylic-solid,2,2.5,
+,,,,,cnsm-f-bolts,24,29,
+,,,,production_process,design-1,8,9.75,
+,,,,,cadcam-1,4,3.75,
+,,,,,cadcam-2,3,3,
+,,,,,cadcam-3,7,8.5,
+,,,,,assembly-1,6,5,
+,,,,,handling-1,2,1.75,
+Maple Reception Desk,complete,,Custom reception desk with maple veneer and curved plywood front.,material,vnply-maple-3448,6,5.75,2025-07-08T17:00:00Z
+,,,,,bbply-bending,4,4,
+,,,,,bbply-3448,4,4,
+,,,,,lmbr-maple-54,20,12,
+,,,,,finish-clear,4,3.75,
+,,,,,cnsm-f-screws,100,89,
+,,,,production_process,design-1,18,12.75,
+,,,,,cadcam-1,7,6,
+,,,,,cadcam-2,4,3,
+,,,,,cadcam-3,9,10.25,
+,,,,,assembly-2,22,21.75,
+,,,,,sanding,8,5.5,
+,,,,,finishing-2,14,10.5,
+Outdoor Cafe Menu Board,complete,,Exterior menu board with dimensional lettering and sealed plywood backing.,material,bbply-3448,2,2.5,2026-05-15T17:00:00Z
+,,,,,acrylic-solid,1,0.75,
+,,,,,finish-marine,2,2.5,
+,,,,,cnsm-f-screws,24,29,
+,,,,production_process,design-1,5,4.75,
+,,,,,cadcam-1,2,1.5,
+,,,,,cadcam-2,2,2.5,
+,,,,,cadcam-3,4,4.25,
+,,,,,assembly-1,4,4.5,
+,,,,,finishing-1,4,3.25,
+White Oak Coffee Table,complete,,Solid oak coffee table with sculpted legs and reinforced top.,material,lmbr-woak-84,28,31,2025-07-23T17:00:00Z
+,,,,,lmbr-woak-54,12,16.25,
+,,,,,c-chan-18,2,2.5,
+,,,,,finish-rubio,1,1,
+,,,,,cnsm-f-bolts,12,10.75,
+,,,,production_process,design-1,5,6.25,
+,,,,,millwork-2,8,9,
+,,,,,sanding,5,6.25,
+,,,,,assembly-2,6,6.5,
+,,,,,finishing-1,4,4.75,
+Trade Show Product Risers,complete,,Nested plywood product risers for a portable trade show display.,material,bbply-3448,5,6,2025-09-23T17:00:00Z
+,,,,,bbply-12-48,2,3.25,
+,,,,,finish-clear,2,2.25,
+,,,,,cnsm-f-screws,50,65,
+,,,,production_process,design-1,8,11.75,
+,,,,,cadcam-1,4,6,
+,,,,,cadcam-2,2,2.25,
+,,,,,cadcam-3,6,6.5,
+,,,,,assembly-1,9,12.75,
+,,,,,finishing-1,6,8.25,
+Acoustic Wall Panels,complete,,Decorative slotted plywood panels for a recording studio feature wall.,material,bbply-3448,10,7,2026-09-15T17:00:00Z
+,,,,,lmbr-maple-54,20,16.5,
+,,,,,finish-clear,4,3,
+,,,,,cnsm-f-screws,100,61.25,
+,,,,production_process,design-1,12,9.75,
+,,,,,cadcam-1,8,8.5,
+,,,,,cadcam-2,4,3.5,
+,,,,,cadcam-3,15,8,
+,,,,,sanding,10,10,
+,,,,,finishing-1,9,8.25,
+,,,,,handling-1,5,4.75,
+Cherry Bedside Tables,complete,,Matching pair of cherry bedside tables with veneered cabinet bodies.,material,lmbr-cherry-54,24,22,2025-08-08T17:00:00Z
+,,,,,vnply-cherry-3448,2,1.75,
+,,,,,vnply-cherry-1248,1,0.75,
+,,,,,finish-rubio,2,1.5,
+,,,,,cnsm-f-screws,30,34.75,
+,,,,production_process,design-1,6,7,
+,,,,,millwork-1,8,10.5,
+,,,,,cadcam-1,2,2.25,
+,,,,,cadcam-2,2,2,
+,,,,,cadcam-3,3,2.25,
+,,,,,assembly-2,12,13.25,
+,,,,,finishing-1,6,7.5,
+Gallery Wayfinding Signs,complete,,Set of routed acrylic directional signs for a gallery.,material,acrylic-solid,3,3.75,2025-11-23T17:00:00Z
+,,,,,acrylic-clear,1,1,
+,,,,,cnsm-f-bolts,24,28.25,
+,,,,production_process,design-1,10,10.5,
+,,,,,cadcam-1,4,6.25,
+,,,,,cadcam-2,3,4.5,
+,,,,,cadcam-3,6,9,
+,,,,,handling-1,3,4,
+Maple Workbench,complete,,Heavy maple workbench with plywood storage shelves.,material,lmbr-maple-84,48,55.5,2026-06-15T17:00:00Z
+,,,,,bbply-3448,3,2.75,
+,,,,,cnsm-f-bolts,24,25.75,
+,,,,,finish-rubio,2,3,
+,,,,production_process,design-1,5,7,
+,,,,,millwork-2,12,11.75,
+,,,,,assembly-2,10,10,
+,,,,,sanding,5,6,
+,,,,,finishing-1,5,4.5,
+Curved Exhibition Backdrop,complete,,Freestanding curved exhibition backdrop with a painted MDF skin.,material,bbply-3448,8,7.5,2025-08-23T17:00:00Z
+,,,,,bbply-bending,8,7.75,
+,,,,,mdf12,4,4.25,
+,,,,,cnsm-f-screws,120,98.5,
+,,,,,finish-clear,4,2.5,
+,,,,production_process,design-1,20,17.75,
+,,,,,cadcam-1,8,8.5,
+,,,,,cadcam-2,4,2.5,
+,,,,,cadcam-3,12,9.75,
+,,,,,assembly-2,26,22.5,
+,,,,,finishing-2,16,17,
+,,,,,handling-1,8,8.25,
+Walnut Record Cabinet,complete,,Walnut record storage cabinet with plywood dividers.,material,lmbr-walnut-54,35,28.75,2026-07-23T17:00:00Z
+,,,,,bbply-3448,4,3,
+,,,,,finish-rubio,2,1.5,
+,,,,,cnsm-f-screws,40,23.5,
+,,,,production_process,design-1,8,6.25,
+,,,,,millwork-1,8,4.5,
+,,,,,cadcam-1,4,3.75,
+,,,,,cadcam-2,2,1.25,
+,,,,,cadcam-3,5,2.5,
+,,,,,assembly-2,12,4.5,
+,,,,,finishing-1,7,2.5,
+Restaurant Table Tops,complete,,Batch of six solid white oak restaurant table tops.,material,lmbr-woak-64,120,135.25,2026-11-08T17:00:00Z
+,,,,,c-chan-24,12,13.75,
+,,,,,finish-rubio,6,4.5,
+,,,,,cnsm-f-bolts,48,59.5,
+,,,,production_process,millwork-1,22,17,
+,,,,,sanding,14,10.75,
+,,,,,assembly-1,12,9,
+,,,,,finishing-1,14,13.5,
+,,,,,handling-1,6,6.5,
+Interactive Exhibit Housing,complete,,CNC-machined plywood enclosure with clear acrylic viewing panels.,material,bbply-3448,5,2.75,2026-02-23T17:00:00Z
+,,,,,acrylic-clear,2,1.5,
+,,,,,cnsm-f-bolts,30,21.75,
+,,,,,finish-clear,2,1.75,
+,,,,production_process,design-1,24,22.5,
+,,,,,cadcam-1,7,5.25,
+,,,,,cadcam-2,4,2.25,
+,,,,,cadcam-3,8,5.5,
+,,,,,assembly-2,16,10.25,
+,,,,,finishing-1,6,2.75,
+Maple Window Seat,complete,,Built-in maple window seat with storage compartments.,material,vnply-maple-3448,5,6.5,2026-08-15T17:00:00Z
+,,,,,vnply-maple-1248,2,2.25,
+,,,,,lmbr-maple-54,18,20.25,
+,,,,,finish-clear,3,4.25,
+,,,,,cnsm-f-screws,70,62.5,
+,,,,production_process,design-1,10,12.75,
+,,,,,cadcam-1,4,5,
+,,,,,cadcam-2,3,2.75,
+,,,,,cadcam-3,7,9.25,
+,,,,,millwork-1,5,6.75,
+,,,,,assembly-2,14,13,
+,,,,,finishing-1,8,7.75,
+Sculptural Oak Wall Relief,complete,,Three-dimensional CNC-carved oak decorative wall relief.,material,lmbr-woak-84,35,26.5,2026-07-08T17:00:00Z
+,,,,,finish-rubio,2,1,
+,,,,,cnsm-gn-supply,2,1,
+,,,,production_process,design-1,14,10,
+,,,,,cadcam-1,8,7.75,
+,,,,,cadcam-2,4,2,
+,,,,,cadcam-4,12,11,
+,,,,,sanding,10,9.5,
+,,,,,finishing-1,5,2.5,
+Portable Merchandising Kiosk,complete,,Knockdown plywood kiosk with removable acrylic signage.,material,bbply-3448,7,6.25,2025-11-08T17:00:00Z
+,,,,,acrylic-solid,2,1.75,
+,,,,,lmbr-maple-54,16,8,
+,,,,,cnsm-f-bolts,40,21.75,
+,,,,,finish-clear,3,2.75,
+,,,,production_process,design-1,16,10.25,
+,,,,,cadcam-1,6,4.5,
+,,,,,cadcam-2,4,3.25,
+,,,,,cadcam-3,10,10.25,
+,,,,,assembly-2,16,16.75,
+,,,,,finishing-1,8,4.75,
+Cherry Dining Bench,complete,,Solid cherry dining bench with tapered legs.,material,lmbr-cherry-84,25,6.25,2025-12-08T17:00:00Z
+,,,,,lmbr-cherry-54,10,5,
+,,,,,finish-rubio,1,0.75,
+,,,,,cnsm-f-bolts,8,6,
+,,,,production_process,design-1,4,1.75,
+,,,,,millwork-2,7,4.75,
+,,,,,assembly-2,5,3.5,
+,,,,,sanding,4,3,
+,,,,,finishing-1,4,2.75,
+Office Privacy Screens,complete,,Set of CNC-cut decorative plywood desk privacy screens.,material,bbply-12-48,8,6.25,2025-12-23T17:00:00Z
+,,,,,lmbr-maple-54,24,13.5,
+,,,,,finish-clear,3,1.75,
+,,,,,cnsm-f-screws,48,22.75,
+,,,,production_process,design-1,9,8.5,
+,,,,,cadcam-1,5,2.5,
+,,,,,cadcam-2,3,2,
+,,,,,cadcam-3,9,4.25,
+,,,,,assembly-1,8,6.25,
+,,,,,finishing-1,6,6.5,
+Walnut Conference Table,complete,,Large solid walnut conference table with reinforced top and detachable base.,material,lmbr-walnut-84,110,154.5,2025-06-15T17:00:00Z
+,,,,,lmbr-walnut-64,30,33,
+,,,,,c-chan-42,4,5.5,
+,,,,,cnsm-f-bolts,32,51.5,
+,,,,,finish-rubio,4,4.5,
+,,,,production_process,design-1,14,15.5,
+,,,,,millwork-2,22,35.5,
+,,,,,assembly-2,18,23.75,
+,,,,,sanding,12,20,
+,,,,,finishing-2,10,14.25,
+,,,,,handling-1,6,8.5,

@@ -33,6 +33,9 @@ ol.breadcrumb {
 .space-bottom {
   margin-bottom: 20px;
 }
+.space-bottom_extra {
+  margin-bottom: 30px;
+}
 .space-top {
   margin-top: 20px;
 }
@@ -91,7 +94,7 @@ ol.breadcrumb {
   position: relative;
   width: 100%;
   height: 10px;
-  border: 2px solid #000;
+  border: 1px solid #000;
   border-radius: 10px;
   background: linear-gradient(to right, #f56565 0%, #ffc700 35%, #22d2ed 50%, #ffc700 65%, #f56565 100%);
 }
@@ -100,7 +103,7 @@ ol.breadcrumb {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 2px;
+  width: 1px;
   height: 24px;
   background-color: black;
   transform: translate(-50%, -50%);

@@ -85,6 +85,7 @@ def add_estimate_item_to_project(
     estimate_item = _class.objects.create(
         project=project,
         source=source_item,
+        category=source_item.category,
         name=name or source_item.name,
         description=description or source_item.name,
         cost_rate=cost_rate or source_item.cost_rate,
@@ -167,6 +168,7 @@ def preload_demo_projects(*, user) -> list:
             project_name = line['name']
             line_item_type = line['estimate item type'].strip() or None
             current_item_type_name = line_item_type or current_item_type_name
+            completed_at = line['completed_at'].strip() or None
             if project_name and project_name != current_project_name:
                 current_project = create_project(
                     user=user,
@@ -179,11 +181,15 @@ def preload_demo_projects(*, user) -> list:
                 #     update_project(project=current_project, invoiced_charge=Decimal(
                 #         line_invoiced_charge)
                 #     )
+                if completed_at:
+                    current_project.completed_at = completed_at
+                    current_project.save()
                 projects.append(current_project)
                 current_project_name = project_name
             actual_quantity = line['actual_quantity'].strip() or None
             if actual_quantity is not None:
                 actual_quantity = Decimal(actual_quantity)
+
             if current_item_type_name == 'material':
                 source_item = user.materialtype_set.get(code=line['code'])
                 add_estimate_item_to_project(

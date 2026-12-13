@@ -30,7 +30,7 @@ class ProjectLandingPage(ProtectedView):
 
 class ProjectDetailPage(ProtectedView):
     def get(self, request, project_pk):
-        template = loader.get_template('estimator/project_detail.html')
+        template = loader.get_template('estimator/project_detail/dashboard.html')
 
         project = get_object_or_404(
             request.user.project_set,

@@ -1,0 +1,20 @@
+<div class="row space-bottom">
+    <div class="col-4">
+        <div class="light-label">Est. Cost</div>
+        <div x-text="formatCurrency({{data_source}}.estimated_cost)"></div>
+    </div>
+    <div class="col-4">
+        <div class="light-label">Real Cost</div>
+        <div x-text="formatCurrency({{data_source}}.realized_cost)"></div>
+    </div>
+    <div class="col-4">
+        <div class="light-label">Variance</div>
+        <div>
+            <span x-text="formatCurrency({{data_source}}.cost_variance)"
+                class="variant"
+                :class="onTargetClass({{data_source}}.cost_variance_percentage)"></span>
+            <span x-text="`(${ {{data_source}}.cost_variance_percentage || 0}%)`"
+                :class="onTargetClass({{data_source}}.cost_variance_percentage)"></span>
+        </div>
+    </div>
+</div>

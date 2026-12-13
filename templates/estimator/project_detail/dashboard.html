@@ -28,24 +28,56 @@
         </div>
         <div class="row" id="project_details">
             <div class="col-12 col-lg-6">
-                {% include 'estimator/includes/project_detail_box.html' %}
+                {% include 'estimator/project_detail/project_detail_box.html' %}
             </div>
             <div class="col-12 col-lg-1"></div>
             <div class="col-12 col-lg-5">
-                {% include 'estimator/includes/project_finance_summary.html' %}
+                {% include 'estimator/project_detail/project_finance_summary.html' %}
             </div>
         </div> <!-- end project details row -->
+        <div class="row space-top">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header" role="h2">
+                        Estimate Accuracy
+                    </div>
+                    <div class="card-body">
+                        <div class="row space-bottom_extra">
+                            <div class="h4">Overall</div>
+                            <div>
+                                {% include 'estimator/includes/snippets/accuracy_data_points.html' with data_source='project' %}
+                                {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='project.cost_variance_percentage' %}
+                            </div>
+                        </div>
+                        <div class="row space-bottom_extra">
+                            <div class="h4">Materials</div>
+                            <div>
+                                {% include 'estimator/includes/snippets/accuracy_data_points.html' with data_source='project.materials_calculation' %}
+                                {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='project.materials_calculation.cost_variance_percentage' %}
+                            </div>
+                        </div>
+                        <div class="row space-bottom_extra">
+                            <div class="h4">Production Labor</div>
+                            <div>
+                                {% include 'estimator/includes/snippets/accuracy_data_points.html' with data_source='project.work_calculation.materials_calculation' %}
+                                {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='project.work_calculation.cost_variance_percentage' %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div id="materials">
             <div class="row space-bottom space-top">
                 <div class="col-12 col-lg-8">
                     <h3>Estimated Materials</h3>
                 </div>
-                <div class="col-12 col-lg-4">
+                <div class="col-12 col-lg-4 text-end">
                     <button class="btn btn-info" @click="showMaterialCatalogue()">Add Material to Estimate</button>
                 </div>
             </div>
-            {% include 'estimator/includes/project_material_cards.html' %}
+            {% include 'estimator/project_detail/project_material_cards.html' %}
         </div> <!-- end materials container -->
 
         <div id="production_processes">
@@ -53,15 +85,15 @@
                 <div class="col-12 col-lg-8">
                     <h3>Estimated Production Processes</h3>
                 </div>
-                <div class="col-12 col-lg-4">
+                <div class="col-12 col-lg-4 text-end">
                     <button class="btn btn-info" @click="showProcessCatalogue()">Add Production Process to Estimate</button>
                 </div>
             </div>
-            {% include 'estimator/includes/project_process_cards.html' %}
+            {% include 'estimator/project_detail/project_process_cards.html' %}
         </div> <!-- end production container -->
     </div> <!-- end project loaded container -->
-    {% include 'estimator/modals/add_item.html' %}
-    {% include 'estimator/modals/complete_project.html' %}
+    {% include 'estimator/project_detail/modals/add_item.html' %}
+    {% include 'estimator/project_detail/modals/complete_project.html' %}
 </div>
 
 {% endblock %}
