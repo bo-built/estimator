@@ -22,7 +22,7 @@ class VarianceCalculatorMixin(object):
         if self.cost_ratio is None:
             return None
 
-        return (round(self.cost_ratio, 1) - 1) * 100
+        return round((self.cost_ratio - 1) * 100, 2)
 
 
 class AggregateCalculationModel(models.Model, VarianceCalculatorMixin):
