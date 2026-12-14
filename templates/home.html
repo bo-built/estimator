@@ -8,7 +8,7 @@
 {% block page_content %}
 <div x-data="pageApp" x-init="initPage('{% url 'userapi:get_user' %}', '{% url 'userapi:create_demo_user' %}')">
     <div class="row">
-        <div class="col-md-7"> <!--- ABOUT -->
+        <div class="col-md-7 order-2 order-md-1"> <!--- ABOUT -->
             <h2>Welcome to Fabricator Estimator</h2>
             <div class="space-bottom"><em>A fabrication project estimating and cost tracking application</em></div>
             <h3>About</h3>
@@ -16,11 +16,13 @@
                 involving a variety of materials and production processes.</p>
             <p>Drawing on my professional experience in both software engineering and custom fabrication,
                 I developed this application to address challenges I encountered in estimating project costs,
-                establishing consistent pricing, tracking actual production costs, and evaluating estimating
-                accuracy.</p>
-            <p>The goal is to provide a continuous feedback loop between project estimation, production,
-                and performance analysis, allowing historical project data to inform future
-                estimation methodologies.</p>
+                establishing consistent pricing, tracking actual production costs, and understanding the
+                accuracy of my estimates.</p>
+            <p>The primary goal of Fabricator Estimator is to help businesses develop more accurate and
+                reliable estimating practices over time. By establishing a continuous feedback loop between
+                project estimation, production, and performance analysis, the application enables businesses
+                to identify systematic estimating discrepancies and use historical project data to inform
+                future estimates.</p>
             <h4>Key Features:</h4>
             <ul>
                 <li><strong>Reusable catalogues</strong>: Create and maintain catalogues of materials and
@@ -34,40 +36,17 @@
                 <li><strong>Actual cost and revenue tracking</strong>: Record actual material usage, production
                     hours, and invoiced amounts. Project totals and profitability recalculate
                     automatically as actuals are entered.</li>
-                <li><strong>Business performance dashboard</strong>: Review aggregate profitability across completed projects, compare
-                    estimated and actual material costs and production hours, and identify opportunities
-                    to improve estimating accuracy and production efficiency</li>
+                <li><strong>Project-level estimating analysis</strong>: Compare estimated and actual costs
+                    for individual projects, with separate assessments of overall, material, and production
+                    labor estimating accuracy.</li>
+                <li><strong>Aggregate estimating performance</strong>: Evaluate estimating accuracy across
+                    completed projects, identify patterns of overestimation and underestimation, and compare
+                    aggregate estimated and actual material costs and production hours.</li>
+                <li><strong>Financial performance reporting</strong>: Review revenue, realized costs,
+                    profitability, and profit margins across completed projects.</li>
             </ul>
-            <h4>Tech Stack</h4>
-            <p>The backend is built with Python and Django, with an emphasis on isolated user environments,
-                reusable data models, self-documenting code, automated test coverage,
-                service-layer business logic, and consistent calculations across project estimates
-                and actuals.</p>
-            <p>The frontend uses Django forms and serializers, Bootstrap for styling (specifically, a
-                <a href="https://bootswatch.com/" target="_blank">Bootswatch template</a>), and Alpine.js
-                for lightweight client-side interactivity.
-            </p>
-            </p>
-        </div> <!--- END ABOUT -->
-        <div class="col-md-1"></div>
-        <div class="col-md-4">
-            <div class="row">
 
-                <div class="card space-bottom" x-show="!user && generate_demo_status!='success'"> <!-- LOGIN BOX -->
-                    <div class="card-header h5">Log In</div>
-                    <div class="card-body">
-                        <form class="form" method="post" action="{% url 'user:login' %}">
-                            {% csrf_token %}
-                            {{ login_form.as_p }}
-                            <button type="submit" class="btn btn-primary space-bottom">Log in</button>
-                        </form>
-                        <div class="card-footer">
-                            <p>Don't have an account?</p>
-                            <a href="{% url 'user:register' %}" class="btn btn-primary btn-full">Sign Up</a>
-                        </div>
-                    </div>
-                </div><!-- END LOGIN BOX -->
-
+            <div class="space-top space-bottom">
                 <div class="card" x-show="!user && generate_demo_status =='loading'"> <!-- LOADING BOX -->
                     <div class="card-body">
                         Generating demo account...
@@ -106,6 +85,36 @@
                         </form>
                     </div>
                 </div><!-- END DEMO BOX -->
+            </div>
+            <h4>Tech Stack</h4>
+            <p>The backend is built with Python and Django, with an emphasis on isolated user environments,
+                reusable data models, self-documenting code, automated test coverage,
+                service-layer business logic, and consistent calculations across project estimates
+                and actuals.</p>
+            <p>The frontend uses Django forms and serializers, Bootstrap for styling (specifically, a
+                <a href="https://bootswatch.com/" target="_blank">Bootswatch template</a>), and Alpine.js
+                for lightweight client-side interactivity.
+            </p>
+            </p>
+        </div> <!--- END ABOUT -->
+        <div class="col-md-1 order-3 order-md-2"></div>
+        <div class="col-md-4 order-1 order-md-3">
+            <div class="row">
+
+                <div class="card space-bottom" x-show="!user && generate_demo_status!='success'"> <!-- LOGIN BOX -->
+                    <div class="card-header h5">Log In</div>
+                    <div class="card-body">
+                        <form class="form" method="post" action="{% url 'user:login' %}">
+                            {% csrf_token %}
+                            {{ login_form.as_p }}
+                            <button type="submit" class="btn btn-primary space-bottom">Log in</button>
+                        </form>
+                        <div class="card-footer">
+                            <p>Don't have an account?</p>
+                            <a href="{% url 'user:register' %}" class="btn btn-primary btn-full">Sign Up</a>
+                        </div>
+                    </div>
+                </div><!-- END LOGIN BOX -->
             </div>
         </div>
     </div>
