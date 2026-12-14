@@ -85,7 +85,6 @@ def add_estimate_item_to_project(
     estimate_item = _class.objects.create(
         project=project,
         source=source_item,
-        category=source_item.category,
         name=name or source_item.name,
         description=description or source_item.name,
         cost_rate=cost_rate or source_item.cost_rate,

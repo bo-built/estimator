@@ -46,11 +46,7 @@ def load_estimate_catalogue_from_file(
         current_category_name = ''
         for line in lines:
             if current_category_name != line['category']:
-                category, created = CatalogueCategory.objects.get_or_create(
-                    user=user,
-                    name=line['category'],
-                    catalogue=type,
-                )
+                current_category_name = line['category']
 
             catalogue_item = None
             code = line['code']
@@ -61,11 +57,10 @@ def load_estimate_catalogue_from_file(
                 catalogue_item = catalogue_item_model(user=user, code=code)
 
             if catalogue_item:
-                catalogue_item.name = line['name']
+                catalogue_item.name = "{}: {}".format(current_category_name, line['name'])
                 catalogue_item.description = line['description']
                 catalogue_item.cost_rate = Decimal(line['cost_rate'])
                 catalogue_item.charge_multiplier = Decimal(line['charge_multiplier'] or 2)
-                catalogue_item.category = category
                 catalogue_item.save()
                 catalogue_items.append(catalogue_item)
     return catalogue_items

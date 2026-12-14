@@ -9,7 +9,6 @@ from usermanager.models import AppUser
 from catalogue.services import (
     preload_materials_catalogue,
     preload_production_process_catalogue,
-    generate_misc_categories_for_user,
 )
 from estimator.services import preload_demo_projects
 
@@ -197,7 +196,6 @@ def generate_demo_user():
 
     preload_production_process_catalogue(user=user, flush=False, replace=False)
     preload_materials_catalogue(user=user, flush=False, replace=False)
-    generate_misc_categories_for_user(user=user)
     preload_demo_projects(user=user)
     return user
 

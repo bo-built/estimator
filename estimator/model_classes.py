@@ -2,8 +2,6 @@ from decimal import Decimal
 from django.db import models
 from django.db.models import F, Sum
 
-from catalogue.models import CatalogueCategory
-
 
 class VarianceCalculatorMixin(object):
     @property
@@ -160,12 +158,6 @@ class EstimatableCalculationModel(models.Model, VarianceCalculatorMixin):
     project = models.ForeignKey('Project', on_delete=models.CASCADE)
 
     name = models.CharField(max_length=255, blank=True, null=True)
-    category = models.ForeignKey(
-        CatalogueCategory,
-        blank=True,
-        null=True,
-        on_delete=models.SET_NULL
-    )
     description = models.TextField(blank=True)
 
     estimated_quantity = models.DecimalField(max_digits=10, decimal_places=2, default=0)

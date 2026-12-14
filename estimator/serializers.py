@@ -10,8 +10,6 @@ from estimator.models import (
     MaterialAggregate,
 )
 
-from catalogue.serializers import CatalogueCategorySerializer
-
 
 class AggregateEstimateBaseSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
@@ -38,7 +36,6 @@ class AggregateMaterialCalculationSerializer(AggregateEstimateBaseSerializer):
 
 
 class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
-    category = CatalogueCategorySerializer()
 
     class Meta:
         fields = [
@@ -46,7 +43,6 @@ class EstimableItemBaseSerializer(serializers.HyperlinkedModelSerializer):
             'api_url',
             'estimate_type',
             'name',
-            'category',
             'description',
             'estimated_quantity',
             'cost_rate',

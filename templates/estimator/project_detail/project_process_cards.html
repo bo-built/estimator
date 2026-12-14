@@ -3,7 +3,7 @@
         <div class="card">
             <div class="card-header">
                 <div class="row">
-                    <div class="col-9 h5" x-text="`${item.category?.name}: ${item?.name}`"></div>
+                    <div class="col-9 h5" x-text="item?.name"></div>
                     <div class="col-3 text-end">
                         <button x-show="!itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
                             Edit

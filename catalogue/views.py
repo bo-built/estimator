@@ -25,10 +25,6 @@ class MaterialCatalogue(ProtectedView):
     def get(self, request):
         context = {
             'fetch_url': reverse('catalogue_api:material_catalogue'),
-            'fetch_category_url': reverse(
-                'catalogue_api:catalogue_category',
-                kwargs={'catalogue_type': 'material'},
-            ),
             'header': 'Material Catalogue',
             'unit_name': 'Unit',
             'markup_name': 'Markup Multiplier',
@@ -56,10 +52,6 @@ class ProductionProcessCatalogue(ProtectedView):
     def get(self, request):
         context = {
             'fetch_url': reverse('catalogue_api:work_catalogue'),
-            'fetch_category_url': reverse(
-                'catalogue_api:catalogue_category',
-                kwargs={'catalogue_type': 'production'},
-            ),
             'header': 'Production Processes',
             'unit_name': 'Hour',
             'markup_name': 'Rate Multiplier',

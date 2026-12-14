@@ -1,7 +1,6 @@
 document.addEventListener('alpine:init', () => {
     Alpine.data('dashboardApp', () => ({
         catalogue: [],
-        categories: [],
         catalogueLoaded: false,
         editItem: null,
         editDraft: {},
@@ -9,7 +8,6 @@ document.addEventListener('alpine:init', () => {
         hasErrors: false,
         showNewItem: false,
         postUrl: null,
-        categoryUrl: null,
         deleteItemModal: null,
         deleteTarget: { name: null, pk: null },
         filterTerm: '',
@@ -160,8 +158,6 @@ document.addEventListener('alpine:init', () => {
             // Is called from routeItemSaveAction, which checks for errors first
             try {
                 let payload = this.newItemDraft;
-                let selected_category = this.categories.find(c => c.pk == this.newItemDraft.category);
-                payload['category'] = selected_category
                 const response = await fetch(this.postUrl, {
                     method: 'POST',
                     headers: {
@@ -256,12 +252,11 @@ document.addEventListener('alpine:init', () => {
             return this.catalogue.filter(item => {
                 const nameMatch = item.name?.toLowerCase().includes(query);
                 const codeMatch = item.code?.toLowerCase().includes(query);
-                const categoryMatch = item.category.name?.toLowerCase().includes(query);
-                return nameMatch || codeMatch || categoryMatch;
+                return nameMatch || codeMatch;
             });
         },
 
-        async initDashoard(fetchUrl, categoryUrl) {
+        async initDashoard(fetchUrl) {
             this.deleteItemModal = new bootstrap.Modal(this.$refs.deleteItemModal);
             this.$refs.deleteItemModal.addEventListener('hide.bs.modal', () => {
                 if (document.activeElement instanceof HTMLElement) {
@@ -272,13 +267,9 @@ document.addEventListener('alpine:init', () => {
             this.resetNewItemDraft();
             this.initializeItemDraft();
             this.postUrl = fetchUrl;
-            this.categoryUrl = categoryUrl;
             try {
                 const catalogue_response = await fetch(fetchUrl);
                 this.catalogue = await catalogue_response.json();
-
-                const category_response = await fetch(categoryUrl);
-                this.categories = await category_response.json();
             } catch (error) {
                 console.error('Error fetching catalogue data:', error);
             } finally {

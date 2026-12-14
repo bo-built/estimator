@@ -24,7 +24,12 @@
 			</div>
 		</div>
 	</div>
-	<div x-show="projectsLoaded">
+	<div x-show="projectsLoaded && !projects.length">
+		<div class="alert alert-warning">
+			You don't have any projects yet!
+		</div>
+	</div>
+	<div x-show="projectsLoaded && projects.length">
 		<h2>In Progress</h2>
 		<template x-for="project in projects.filter(p => p.state === 'in progress')" :key="project.pk">
 			{% include 'estimator/project_list/includes/project_card.html' %}

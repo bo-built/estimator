@@ -36,7 +36,7 @@ class EstimableItemModel(models.Model):
     class Meta:
         abstract = True
         unique_together = ('code', 'user', )
-        ordering = ('category__normalized_name', 'name')
+        ordering = ('name', )
 
     field_help_texts = {}
 
@@ -48,7 +48,6 @@ class EstimableItemModel(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=255, db_index=True)
-    category = models.ForeignKey(CatalogueCategory, null=True, on_delete=models.SET_NULL)
     code = models.CharField(max_length=100, db_index=True)
     description = models.TextField(blank=True)
     cost_rate = models.DecimalField(max_digits=10, decimal_places=2)
@@ -59,14 +58,6 @@ class EstimableItemModel(models.Model):
         if self.cost_rate and self.charge_multiplier:
             return self.cost_rate * self.charge_multiplier
         return 0
-
-    @property
-    def category_name(self):
-        return self.category.name
-
-    @property
-    def category_pk(self):
-        return self.category.pk
 
 
 class ProductionProcessType(EstimableItemModel):

@@ -17,20 +17,12 @@ class CatalogueCategorySerializer(serializers.HyperlinkedModelSerializer):
 
 
 class BaseItemTypeSerializer(serializers.HyperlinkedModelSerializer):
-    category = CatalogueCategorySerializer(read_only=True)
-
-    category_pk = serializers.PrimaryKeyRelatedField(
-        queryset=CatalogueCategory.objects.all(),
-        source='category'
-    )
 
     class Meta:
         fields = [
             'pk',
             'code',
             'name',
-            'category_pk',
-            'category',
             'description',
             'cost_rate',
             'charge_multiplier',
