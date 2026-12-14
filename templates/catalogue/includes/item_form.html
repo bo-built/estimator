@@ -1,24 +1,53 @@
-<div class="row space-bottom">
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                Create {{header}} Item
-            </div>
-            <div class="card-body">
-                {{ new_item_form.as_p }}
-            </div>
-            <div class="card-footer">
-                <div class="row">
-                    <div class="col-6">
-                        <button class="btn btn-warning btn-sm" @click="routeCancelItem(newItemDraft)"
-                            type="button">cancel</button>
+<form method="POST" @submit.prevent="routeItemSaveAction(newItemDraft)">
+    <div class="row space-bottom">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    Create {{header}} Item
+                </div>
+                <div class="card-body">
+                    <div class="row space-bottom">
+                        <div class="col-6">
+                            {{new_item_form.name.label}}
+                            {{new_item_form.name}}
+                            <div x-show="nameIsDuplicate(newItemDraft)" class="invalid-feedback">
+                                This name is already in use
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            {{new_item_form.code.label}}
+                            {{new_item_form.code}}
+                            <div x-show="codeIsDuplicate(newItemDraft)" class="invalid-feedback">
+                                This code is already in use
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-6 text-end">
-                        <button class="btn btn-success btn-sm" type="submit"
-                            @click="routeItemSaveAction(newItemDraft)">save</button>
+                    <div class="row space-bottom">
+                        <div class="col-4">
+                            <label>Cost / {{unit_name}}</label>
+                            {{new_item_form.cost_rate}}
+                        </div>
+                        <div class="col-4">
+                            <label>{{markup_name}}</label>
+                            {{new_item_form.charge_multiplier}}
+                        </div>
+                        <div class="col-4">
+                            {{new_item_form.charge_rate.label}}
+                            {{new_item_form.charge_rate}}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-6">
+                            <button class="btn btn-warning btn-sm" @click="routeCancelItem(newItemDraft)"
+                                type="button">cancel</button>
+                        </div>
+                        <div class="col-6 text-end">
+                            <button class="btn btn-success btn-sm" type="submit">save</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>

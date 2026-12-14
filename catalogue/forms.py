@@ -10,6 +10,7 @@ class EstimableItemQuickForm(forms.Form):
         for key, field in self.fields.items():
             field.widget.attrs['autocomplete'] = 'off'
             self.fields[key].widget.attrs['x-model'] = f'{self.x_model}.{key}'
+            self.fields[key].widget.attrs['class'] = 'form-control'
         self.fields['cost_rate'].widget.attrs['@input'] = (
             f'$nextTick(() => updateChargeRate({self.x_model}))'
         )
@@ -44,7 +45,7 @@ class EstimableItemQuickForm(forms.Form):
     cost_rate = forms.DecimalField(
         max_digits=8,
         decimal_places=2,
-        min_value=Decimal('0.01'),
+        min_value=Decimal('0.00'),
         max_value=Decimal('999999.99'),
         widget=forms.NumberInput(
             attrs={
@@ -57,7 +58,7 @@ class EstimableItemQuickForm(forms.Form):
     charge_multiplier = forms.DecimalField(
         max_digits=8,
         decimal_places=2,
-        min_value=Decimal('0.01'),
+        min_value=Decimal('0.00'),
         max_value=Decimal('999999.99'),
         widget=forms.NumberInput(
             attrs={
@@ -70,7 +71,7 @@ class EstimableItemQuickForm(forms.Form):
     charge_rate = forms.DecimalField(
         max_digits=8,
         decimal_places=2,
-        min_value=Decimal('0.01'),
+        min_value=Decimal('0.00'),
         max_value=Decimal('999999.99'),
         disabled=True,
         widget=forms.NumberInput(

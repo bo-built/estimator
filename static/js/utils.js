@@ -17,8 +17,7 @@ function getCookie(name) {
 function validNumber(val) {
     return val !== null &&
         String(val).trim() !== "" &&
-        Number.isFinite(Number(val)) &&
-        Number(val) > 0
+        Number.isFinite(Number(val))
 }
 
 function getNextParam() {

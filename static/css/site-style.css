@@ -4,6 +4,7 @@
 
 .field-error {
   border-color: red;
+  background-color: #ffe9e9;
 }
 
 .hidden {

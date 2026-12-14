@@ -55,12 +55,7 @@ document.addEventListener('alpine:init', () => {
             this.hasErrors = false;
             this.editItem = item;
             this.editDraft = { ...item };
-            this.editDraft.errors = {
-                name: false,
-                code: false,
-                cost_rate: false,
-                charge_multiplier: false,
-            };
+            this.editDraft.errors = [];
         },
 
         routeCancelItem(item) {
@@ -108,10 +103,7 @@ document.addEventListener('alpine:init', () => {
 
         clearErrorDisplays(item) {
             // Clear item errors
-            item.errors.name = false;
-            item.errors.code = false;
-            item.errors.cost_rate = false;
-            item.errors.charge_multiplier = false;
+            item.errors = [];
         },
 
         checkForErrors(item) {
@@ -119,20 +111,20 @@ document.addEventListener('alpine:init', () => {
             this.clearErrorDisplays(item);
             let hasErrors = false;
             if (!item.name?.trim() || this.nameIsDuplicate(item)) {
-                item.errors.name = true;
+                item.errors.push('A unique name is required');
                 hasErrors = true;
             }
             if (!item.code?.trim() || this.codeIsDuplicate(item)) {
-                item.errors.code = true;
+                item.errors.push('A unique code is required');
                 hasErrors = true;
             }
             if (!validNumber(item.cost_rate)) {
-                item.errors.cost_rate = true;
+                item.errors.push('Cost rate must be a number');
                 hasErrors = true;
 
             }
             if (!validNumber(item.charge_multiplier)) {
-                item.errors.charge_multiplier = true;
+                item.errors.push('Charge rate must be a number');
                 hasErrors = true;
             }
             return hasErrors;
@@ -199,7 +191,7 @@ document.addEventListener('alpine:init', () => {
                 const data = await response.json();
 
                 if (!response.ok) {
-                    console.error('Validation errors:', data);
+                    this.editDraft.errors.push('Something went wrong, please try again.');
                     return;
                 } else {
                     Object.assign(this.item, data.data);
