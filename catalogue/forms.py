@@ -30,6 +30,7 @@ class EstimableItemQuickForm(forms.Form):
         widget=forms.TextInput(attrs={
             'placeholder': 'Item name...',
             'required': True,
+            'style': 'width: 100%'
         })
     )
 

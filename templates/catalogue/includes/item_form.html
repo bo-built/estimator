@@ -1,14 +1,24 @@
-<table class="table table-borderless">
-    {{ new_item_form.as_table }}
-    <tr>
-        <td colspan="3"></td>
-        <td>
-            <button class="btn btn-warning btn-sm" @click="routeCancelItem(newItemDraft)"
-                type="button">cancel</button>
-        </td>
-        <td>
-            <button class="btn btn-success btn-sm" type="submit"
-                @click="routeItemSaveAction(newItemDraft)">save</button>
-        </td>
-    </tr>
-</table>
+<div class="row space-bottom">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                Create {{header}} Item
+            </div>
+            <div class="card-body">
+                {{ new_item_form.as_p }}
+            </div>
+            <div class="card-footer">
+                <div class="row">
+                    <div class="col-6">
+                        <button class="btn btn-warning btn-sm" @click="routeCancelItem(newItemDraft)"
+                            type="button">cancel</button>
+                    </div>
+                    <div class="col-6 text-end">
+                        <button class="btn btn-success btn-sm" type="submit"
+                            @click="routeItemSaveAction(newItemDraft)">save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
