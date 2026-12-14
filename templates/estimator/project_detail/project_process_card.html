@@ -1,30 +1,31 @@
-<template x-for="item in materials" :key="item.pk">
-    <div class="row space-bottom">
+
+<div class="row space-bottom">
+    <div class="col-12">
         <div class="card">
-            <div class="card-header">
+            <div class="card-body">
                 <div class="row">
                     <div class="col-9 h5" x-text="item?.name"></div>
                     <div class="col-3 text-end">
                         <button x-show="!itemIsBeingEdited(item)" class="btn btn-sm btn-outline-primary" @click="toggleEstimateItemEdit(item)">
                             Edit
                         </button>
-                        <button x-show="itemIsBeingEdited(item)" class="btn btn-sm btn-outline-warning" @click="toggleEstimateItemEdit(item)">
-                            Cancel
+
+                        <button x-show="itemIsBeingEdited(item)" class="btn btn-sm btn-outline-danger" @click="showDeleteItem()">
+                            Delete
                         </button>
                     </div>
                 </div>
-            </div>
-            <div class="card-body">
+                <hr class="light space-top space-bottom">
                 <div class="row space-bottom"> <!-- ROW 1 -->
                     <div class="col-4">
-                        <div>Estimated Quantity</div>
+                        <div>Estimated Hours</div>
                         <div x-text="item.estimated_quantity" x-show="!itemIsBeingEdited(item)"></div>
                         <div x-show="itemIsBeingEdited(item)">
                             {{ edit_item_form.estimated_quantity }}
                         </div>
                     </div>
                     <div class="col-4">
-                        <div>Unit Cost</div>
+                        <div>Cost / Hour</div>
                         <div x-text="item.cost_rate" x-show="!itemIsBeingEdited(item)"></div>
                         <div x-show="itemIsBeingEdited(item)">
                             {{ edit_item_form.cost_rate }}
@@ -40,7 +41,7 @@
                 </div> <!-- /ROW 1 -->
                 <div class="row space-bottom"> <!-- ROW 2 -->
                     <div class="col-4">
-                        <div>Markup Multiplier</div>
+                        <div>Rate Multiplier</div>
                         <div x-text="item.charge_multiplier" x-show="!itemIsBeingEdited(item)"></div>
                         <div x-show="itemIsBeingEdited(item)">
                             {{ edit_item_form.charge_multiplier }}
@@ -84,19 +85,19 @@
                         </div>
                     </div>
                 </div> <!-- /ROW 3 -->
+                <hr x-show="itemIsBeingEdited(item)" class="light space-top" />
                 <div class="row space-top" x-show="itemIsBeingEdited(item)"> <!-- ROW 4 -->
-                    <div class="col-2">
+                    <div class="col-6">
                         <button class="btn btn-sm btn-outline-success" @click="updateEstimateItem(item)">
                             Save
                         </button>
                     </div>
-                    <div class="col-7"></div>
-                    <div class="col-2">
-                        <button class="btn btn-sm btn-outline-danger" @click="deleteItemFromProject(item)">
-                            Delete
+                    <div class="col-6 text-end">
+                        <button x-show="itemIsBeingEdited(item)" class="btn btn-sm btn-outline-warning" @click="toggleEstimateItemEdit(item)">
+                            Cancel
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-</template>
+    </div>

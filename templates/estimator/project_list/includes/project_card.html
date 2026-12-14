@@ -1,35 +1,33 @@
-<div class="card space-bottom">
-    <div class="card-header">
-        <div class="row">
-            <div class="col-8 h5" x-text="project.project_name"></div>
-            <div class="col-4 text-end" x-show="project.state=='complete'">
-                <span>Completed: </span><span x-text="new Date(project.completed_at).toLocaleDateString('en-US')"></span>
+<div class="row space-bottom">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row space-bottom">
+                    <div class="col-8 h5" x-text="project.project_name"></div>
+                    <div class="col-4 text-end" x-show="project.state=='complete'">
+                        <span>Completed: </span><span x-text="new Date(project.completed_at).toLocaleDateString('en-US')"></span>
+                    </div>
+                </div>
+                <hr class="light space-top space-bottom"/>
+                <div class="row">
+                    <div class="col-12 col-md-5">
+                        <div class="light-label">Description</div>
+                        <p x-text="project.description"></p>
+                    </div>
+                    <div class="col-12 col-md-7">
+                        {% include 'estimator/includes/snippets/accuracy_data_points.html' with data_source='project' %}
+                        {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='project.cost_variance_percentage' %}
+                    </div>
+                </div>
+            </div>
+            <div class="row space-top space-bottom">
+                <div class="col-6 text-center">
+                    <a class="btn btn-info btn-sm" :href="project.pk + '/'">View</a>
+                </div>
+                <div class="col-6 text-center">
+                    <button class="btn btn-danger btn-sm" @click="openDeleteModal(project)">Delete</button>
+                </div>
             </div>
         </div>
-
-    </div>
-    <div class="card-body">
-        <div class="row">
-            <div class="col-12 col-md-5">
-                <div class="light-label">Description</div>
-                <p x-text="project.description"></p>
-            </div>
-            <div class="col-12 col-md-7">
-                {% include 'estimator/includes/snippets/accuracy_data_points.html' with data_source='project' %}
-                {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='project.cost_variance_percentage' %}
-            </div>
-        </div>
-    </div>
-    <div class="card-footer">
-        <div class="row">
-            <div class="col-1"></div>
-            <div class="col-8">
-                <a class="btn btn-info btn-sm" :href="project.pk + '/'">View</a>
-            </div>
-            <div class="col-3">
-                <button class="btn btn-danger btn-sm" @click="openDeleteModal(project)">Delete</button>
-            </div>
-        </div>
-
     </div>
 </div>

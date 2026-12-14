@@ -11,9 +11,12 @@
                     <a class="nav-link active" href="{% url 'user:home' %}">Home</a>
                 </li>
                 {% if user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'estimator:projects_landing_page' %}">Projects</a>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
-                        aria-haspopup="true" aria-expanded="false">Catalogue</a>
+                        aria-haspopup="true" aria-expanded="false">Catalogues</a>
                     <div class="dropdown-menu">
                         <a class="dropdown-item" href="{% url 'catalogue:material_catalogue_dasboard' %}">Materials</a>
                         <div class="dropdown-divider"></div>
@@ -21,13 +24,10 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'estimator:dashboard' %}">Dashboard</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'estimator:projects_landing_page' %}">Projects</a>
+                    <a class="nav-link" href="{% url 'estimator:dashboard' %}">Performance</a>
                 </li>
                 {% if not user.appuser.is_demo %}
-                <li class="nav-item">
+                <li class="nav-item tex-end">
                     <a class="nav-link" href="{% url 'user:profile' %}">Profile</a>
                 </li>
                 {% endif %}

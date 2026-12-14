@@ -88,7 +88,7 @@ class UserRegistrationSerializer(serializers.Serializer):
     )
 
     def validate(self, attrs):
-        if not settings.APP_USER_SETTINGS['use_username'] and not attrs.get("username"):
+        if settings.APP_USER_SETTINGS['use_username'] and not attrs.get("username"):
             raise serializers.ValidationError({"username": "This field is required."})
         if attrs.get("password") != attrs.get("confirm_password"):
             raise serializers.ValidationError({

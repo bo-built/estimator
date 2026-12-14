@@ -92,6 +92,13 @@ class EstimateItemForm(forms.Form):
         })
     )
 
+    estimated_profit = forms.DecimalField(
+        widget=forms.NumberInput(attrs={
+            'placeholder': 'Enter estimated profit',
+            'disabled': True,
+        })
+    )
+
     estimated_charge = forms.DecimalField(
         widget=forms.NumberInput(attrs={
             'placeholder': 'Enter estimated charge',

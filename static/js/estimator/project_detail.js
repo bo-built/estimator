@@ -1,6 +1,6 @@
 document.addEventListener('alpine:init', () => {
     Alpine.data('pageApp', () => ({
-        project: {},
+        project: {work_calculation: {}, materials_calculation: {}},
         projectApiUrl: null,
         projectLoaded: false,
         materialLoaded: false,
@@ -25,6 +25,7 @@ document.addEventListener('alpine:init', () => {
         filterTerm: '',
         oneOffItem: {},
         completeProjectModal: null,
+        deleteItemModal: null,
 
         get filterCatalogue() {
             const query = this.filterTerm.trim().toLowerCase();
@@ -275,6 +276,14 @@ document.addEventListener('alpine:init', () => {
             this.addItemModal.hide();
         },
 
+        showDeleteItem() {
+            this.deleteItemModal.show();
+        },
+
+        closeDeleteItem() {
+            this.deleteItemModal.hide();
+        },
+
         async deleteItemFromProject(item) {
             try {
                 let payload = {};
@@ -302,6 +311,7 @@ document.addEventListener('alpine:init', () => {
 
                     const projectResponse = await fetch(this.projectApiUrl);
                     this.project = await projectResponse.json();
+                    this.closeDeleteItem();
                 }
             } catch (error) {
                 console.error('Failed to update item:', error);
@@ -340,6 +350,13 @@ document.addEventListener('alpine:init', () => {
 
             this.completeProjectModal = new bootstrap.Modal(this.$refs.completeProjectModal);
             this.$refs.completeProjectModal.addEventListener('hide.bs.modal', () => {
+                if (document.activeElement instanceof HTMLElement) {
+                    document.activeElement.blur();
+                }
+            });
+
+            this.deleteItemModal = new bootstrap.Modal(this.$refs.deleteItemModal);
+            this.$refs.deleteItemModal.addEventListener('hide.bs.modal', () => {
                 if (document.activeElement instanceof HTMLElement) {
                     document.activeElement.blur();
                 }

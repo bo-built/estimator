@@ -1,34 +1,29 @@
 <div class="card mb-3">
-    <div class="card-header">
-        <div class="row">
-            <div class="col-9">
-                <h2 class="h4" x-text="project.project_name"></h2>
-            </div>
-            <div class="col-3 text-end">
-                <span class="badge state_prospective" x-show="project.state=='prospective'">Prospective</span>
-                <span class="badge state_active" x-show="project.state=='in progress'">Active</span>
-                <span class="badge state_complete" x-show="project.state=='complete'">Complete</span>
-            </div>
-
-        </div>
-    </div>
-
     <div x-show="!editDetails"> <!-- Static view -->
         <div class="card-body">
             <div class="row">
+                <div class="col-9">
+                    <h2 class="h4" x-text="project.project_name"></h2>
+                </div>
+                <div class="col-3 text-end">
+                    <span class="badge state_prospective" x-show="project.state=='prospective'">Prospective</span>
+                    <span class="badge state_active" x-show="project.state=='in progress'">Active</span>
+                    <span class="badge state_complete" x-show="project.state=='complete'">Complete</span>
+                </div>
+
+            </div>
+            <hr class="light space-top space-bottom" />
+            <div class="row">
                 <div class="col-12" x-text="project.description"></div>
             </div>
-            <div class="card-footer">
-                <div class="row">
-                    <div class="col-2 text-end">
-                        <button class="btn btn-info btn-sm float-end" x-show="!editDetails" @click="editDetails = true">Edit</button>
-                        <button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button>
-                    </div>
-                    <div class="col-4"></div>
-                    <div class="col-6">
-                        <div class="text-end">
-                            Invoiced Amount: <span x-text="formatCurrency(project.invoiced_charge)"></span>
-                        </div>
+            <hr class="light space-top space-bottom" />
+            <div class="row">
+                <div class="col-3">
+                    <button class="btn btn-info btn-sm" x-show="!editDetails" @click="editDetails = true">Edit</button>
+                </div>
+                <div class="col-9">
+                    <div class="text-end">
+                        Invoiced Amount: <span x-text="formatCurrency(project.invoiced_charge)"></span>
                     </div>
                 </div>
             </div>
@@ -37,20 +32,24 @@
     <div x-show="editDetails"> <!-- Edit view -->
         <form method="POST" @submit.prevent="updateProjectDetails()">
             <div class="card-body">
-                <div class="alert alert-danger" x-show="editProjectErrors.length > 0">
-                    <strong>Please correct the following errors:</strong>
-                    <ul>
-                        <template x-for="error in editProjectErrors">
-                            <li x-text="error"></li>
-                        </template>
-                    </ul>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="alert alert-danger" x-show="editProjectErrors.length > 0">
+                            <strong>Please correct the following errors:</strong>
+                            <ul>
+                                <template x-for="error in editProjectErrors">
+                                    <li x-text="error"></li>
+                                </template>
+                            </ul>
+                        </div>
+                        {% csrf_token %}
+                        {{ edit_form.as_p }}
+                    </div>
                 </div>
-                {% csrf_token %}
-                {{ edit_form.as_p }}
-
-            </div>
-            <div class="card-footer">
-                <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                <hr class="light space-top space-bottom" />
+                <div class="row">
+                    <div class="col-6"><button type="submit" class="btn btn-primary btn-sm">Save</button></div>
+                    <div class="col-6 text-end"><button class="btn btn-warning btn-sm float-end" x-show="editDetails" @click="cancelEditProjectDetail()">Cancel</button></div>
             </div>
         </form>
     </div> <!-- /Edit view -->

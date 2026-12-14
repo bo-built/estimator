@@ -7,40 +7,68 @@
 {% block page_content %}
 
 <div x-data="pageApp" x-init="initApp('{{fetch_url}}')">
-
-
-	<div class="row">
+	<div class="row space-bottom">
 		<div class="col-8">
-			<h3>Your Projects</h3>
+			<h1>Your Projects</h1>
 		</div>
-		<div class="col-4">
+
+		<div class="col-4 text-end">
 			<button class="btn btn-info btn-sm" @click="openNewItemModal()">+ Project</button>
 		</div>
 	</div>
-	<div x-show="!projectsLoaded">
+
+	<div class="row" x-show="!projectsLoaded">
 		<div class="col-12">
 			<div class="spinner-border text-info" role="status">
 				<span class="visually-hidden"></span>
 			</div>
 		</div>
 	</div>
-	<div x-show="projectsLoaded && !projects.length">
-		<div class="alert alert-warning">
-			You don't have any projects yet!
+
+	<div  class="row" x-show="projectsLoaded && !projects.length">
+		<div class="col-12">
+			<div class="alert alert-warning text-center">
+				<div class="space-bottom_extra"><strong>You don't have any projects yet!</strong></div>
+				<div>
+					<button class="btn btn-info btn-sm" @click="openNewItemModal()">Create a Project</button>
+				</div>
+			</div>
 		</div>
 	</div>
+
 	<div x-show="projectsLoaded && projects.length">
-		<h2>In Progress</h2>
+
+		<hr class="light"/>
+
+		<div class="row space-top">
+			<div class="col-12">
+
+				<h2>In Progress</h2>
+			</div>
+		</div>
+
+
 		<template x-for="project in projects.filter(p => p.state === 'in progress')" :key="project.pk">
 			{% include 'estimator/project_list/includes/project_card.html' %}
 		</template>
 
+		<hr class="light space-top space-bottom"/>
 
-		<h2>Prospective</h2>
+		<div class="row space-top">
+			<div class="col-12">
+				<h2>Prospective</h2>
+			</div>
+		</div>
 		<template x-for="project in projects.filter(p => p.state === 'prospective')" :key="project.pk">
 			{% include 'estimator/project_list/includes/project_card.html' %}
 		</template>
-		<h2>Complete</h2>
+		<hr class="light space-top space-bottom"/>
+
+		<div class="row space-top">
+			<div class="col-12">
+				<h2>Complete</h2>
+			</div>
+		</div>
 		<template x-for="project in projects.filter(p => p.state === 'complete')" :key="project.pk">
 			{% include 'estimator/project_list/includes/project_card.html' %}
 		</template>
