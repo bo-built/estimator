@@ -2,9 +2,9 @@
     style="height: 30px;">
 
     <div class="progress border-0 rounded-0 h-100"
-        :style="{ width: {{source}}.overestimated_projects.percent + '%' }">
+        :style="{ width: {{source}}.under_estimated_projects.percent + '%' }">
         <div class="progress-bar variant-bg_danger text-dark"
-            x-text="{{source}}.overestimated_projects.count">
+            x-text="{{source}}.under_estimated_projects.count">
         </div>
     </div>
 
@@ -16,10 +16,11 @@
     </div>
 
     <div class="progress border-0 rounded-0 h-100"
-        :style="{ width: {{source}}.under_estimated_projects.percent + '%' }">
+        :style="{ width: {{source}}.overestimated_projects.percent + '%' }">
         <div class="progress-bar variant-bg_warning text-dark"
-            x-text="{{source}}.under_estimated_projects.count">
+            x-text="{{source}}.overestimated_projects.count">
         </div>
     </div>
+
 
 </div>
