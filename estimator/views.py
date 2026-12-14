@@ -67,7 +67,7 @@ class ProjectDetailPage(ProtectedView):
 
 class Dashboard(ProtectedView):
     def get(self, request):
-        template = loader.get_template('estimator/dashboard.html')
+        template = loader.get_template('estimator/dashboard/dashboard.html')
 
         breadcrumbs = [
             {

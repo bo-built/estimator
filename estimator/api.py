@@ -13,13 +13,10 @@ from estimator.models import (
     Project,
     MaterialItemEstimate,
     ProductionProcess,
-    MaterialAggregate,
-    WorkAggregate,
 )
-from estimator.utils import get_variance_pct
 
+from estimator.metrics import UserMetrics
 from estimator import serializers
-
 from estimator import services
 
 
@@ -391,171 +388,8 @@ class FinancialOverviewApi(AuthenticatedApiView):
         In the future, this should be represented by a model, probably.
     '''
     def get(self, request):
-        completed_project_count = request.user.project_set.filter(state='complete').count()
-        prospective_project_count = request.user.project_set.filter(state='prospective').count()
-        inprogress_project_count = request.user.project_set.filter(state='in progress').count()
-
-        invoiced = Project.completed_aggregate_for_user(
-            request.user,
-            'invoiced_charge',
-        )
-
-        estimated_cost = Project.completed_aggregate_for_user(
-            request.user,
-            'estimated_cost',
-        )
-        realized_cost = Project.completed_aggregate_for_user(
-            request.user,
-            'realized_cost',
-        )
-
-        estimated_profit = Project.completed_aggregate_for_user(
-            request.user,
-            'estimated_profit',
-        )
-
-        estimated_revenue = Project.completed_aggregate_for_user(
-            request.user,
-            'estimated_charge',
-        )
-
-        realized_profit = Project.completed_aggregate_for_user(
-            request.user,
-            'realized_profit',
-        )
-
-        realized_profit_margin = (
-            round(realized_profit / invoiced, 4) * 100
-            if invoiced else None
-        )
-
-        cost_variance = realized_cost - estimated_cost
-        profit_variance = realized_profit - estimated_profit
-        revenue_variance = invoiced - estimated_revenue
-
-        cost_variance_pct = get_variance_pct(realized_cost, estimated_cost)
-        profit_variance_pct = get_variance_pct(realized_profit, estimated_profit)
-
-        material_estimated_cost = MaterialAggregate.completed_aggregate_for_user(
-            request.user,
-            'estimated_cost'
-        )
-
-        material_realized_cost = MaterialAggregate.completed_aggregate_for_user(
-            request.user,
-            'realized_cost'
-        )
-
-        material_cost_variance = material_realized_cost - material_estimated_cost
-        material_cost_variance_pct = get_variance_pct(
-            material_realized_cost, material_estimated_cost)
-
-        material_estimated_profit = MaterialAggregate.completed_aggregate_for_user(
-            request.user,
-            'estimated_profit'
-        )
-
-        material_realized_profit = MaterialAggregate.completed_aggregate_for_user(
-            request.user,
-            'realized_profit'
-        )
-        material_profit_variance = material_realized_profit - material_estimated_profit
-        material_profit_variance_pct = get_variance_pct(
-            material_realized_profit, material_estimated_profit)
-
-        estimated_material_units = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'estimated_quantity'
-        )
-
-        actual_material_units = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'actual_quantity'
-        )
-
-        production_estimated_cost = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'estimated_cost'
-        )
-
-        production_realized_cost = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'realized_cost'
-        )
-
-        production_cost_variance = production_realized_cost - production_estimated_cost
-        production_cost_variance_pct = get_variance_pct(
-            production_realized_cost, production_estimated_cost)
-
-        production_estimated_profit = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'estimated_profit'
-        )
-
-        production_realized_profit = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'realized_profit'
-        )
-
-        production_profit_variance = production_realized_profit - production_estimated_profit
-        production_profit_variance_pct = get_variance_pct(
-            production_realized_profit, production_estimated_profit)
-
-        production_estimated_hours = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'estimated_quantity'
-        )
-
-        production_actual_hours = WorkAggregate.completed_aggregate_for_user(
-            request.user,
-            'actual_quantity'
-        )
-
-        hours_variance = production_actual_hours - production_estimated_hours
-        hours_variance_pct = get_variance_pct(
-                    production_actual_hours, production_estimated_hours)
+        metrics = UserMetrics(request.user)
 
         return Response(
-            {
-                'completed_project_count': completed_project_count,
-                'prospective_project_count': prospective_project_count,
-                'in_progress_project_count': inprogress_project_count,
-                'estimated_costs': estimated_cost,
-                'realized_costs': realized_cost,
-                'estimated_profit': estimated_profit,
-                'realized_profit': realized_profit,
-                'revenue': invoiced,
-                'realized_profit_margin': realized_profit_margin,
-                'cost_variance': cost_variance,
-                'cost_variance_pct': cost_variance_pct,
-                'profit_variance': profit_variance,
-                'profit_variance_pct': profit_variance_pct,
-                'revenue_variance': revenue_variance,
-                'material_estimates': {
-                    'estimated_costs': material_estimated_cost,
-                    'realized_costs': material_realized_cost,
-                    'estimated_profit': material_estimated_profit,
-                    'realized_profit': material_realized_profit,
-                    'estimated_material_units': estimated_material_units,
-                    'actual_material_units': actual_material_units,
-                    'cost_variance': material_cost_variance,
-                    'cost_variance_pct': material_cost_variance_pct,
-                    'profit_variance': material_profit_variance,
-                    'profit_variance_pct': material_profit_variance_pct,
-                },
-                'production_estimates': {
-                    'estimated_costs': production_estimated_cost,
-                    'realized_costs': production_realized_cost,
-                    'estimated_profit': production_estimated_profit,
-                    'realized_profit': production_realized_profit,
-                    'estimated_hours': production_estimated_hours,
-                    'actual_hours': production_actual_hours,
-                    'cost_variance': production_cost_variance,
-                    'cost_variance_pct': production_cost_variance_pct,
-                    'profit_variance': production_profit_variance,
-                    'profit_variance_pct': production_profit_variance_pct,
-                    'hours_variance': hours_variance,
-                    'hours_variance_pct': hours_variance_pct,
-                }
-            },
+            metrics.data,
         )

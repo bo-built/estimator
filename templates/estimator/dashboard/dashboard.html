@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title_tag %}Your Projects{% endblock %}{% block extra_header %}
+<script src="{% static 'js/utils.js' %}"></script>
+<script src="{% static 'js/estimator/dashboard.js' %}"></script>
+{% endblock %}
+{% block page_content %}
+
+<div x-data="pageApp" x-init="initApp('{{fetch_url}}')">
+    <div class="row" x-show="!summaryLoaded"> <!-- loading -->
+        <div class="col-12" id="projects_loader">
+            <div class="spinner-border text-info" role="status">
+                <span class="visually-hidden"></span>
+            </div>
+        </div>
+    </div> <!-- done loading-->
+
+    <div x-show="summaryLoaded">
+        <div class="row space-bottom">
+            <div class="col-12">
+                <div class="card dashboard-card">
+                    <div class="card-body">
+                        <div class="row space-bottom">
+                            <div class="col-12">
+                                <div class="light-label">Completed projects:
+                                    <span x-text="summaryData.financial_performance.completed_projects_count"></span>
+                                </div>
+                            </div>
+                        </div>
+                        {% include 'estimator/dashboard/estimate_overall_performance.html' %}
+                        {% include 'includes/snippets/light-hr-row.html' %}
+                        {% include 'estimator/dashboard/actual_figures.html' %}
+                        {% include 'includes/snippets/light-hr-row.html' %}
+                        {% include 'estimator/dashboard/profit_performance.html' %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

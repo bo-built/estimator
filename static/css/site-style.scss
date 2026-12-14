@@ -1,4 +1,4 @@
-$variance-success: #22d2ed;
+$variance-success: #048a9f;
 $variance-warning: #ffc700;
 $variance-danger: #f56565;
 $marker-color: #5e615e;
@@ -52,9 +52,18 @@ ol.breadcrumb {
         margin-bottom: 30px;
     }
 
+    &-bottom_small {
+        margin-bottom: 10px;
+    }
+
     &-top {
         margin-top: 20px
     }
+}
+
+hr.light {
+    border-top: 1px solid;
+    border-color: #7d7d7d;
 }
 
 .project-summary-row {
@@ -89,7 +98,7 @@ ol.breadcrumb {
 }
 
 .big-value {
-    font-weight: 600;
+    font-weight: 200;
     font-size: x-large;
 }
 
@@ -164,5 +173,55 @@ ol.breadcrumb {
 
     &_success {
         color: $variance-success;
+    }
+}
+
+.variant-bg {
+    &_danger {
+        background-color: $variance-danger;
+    }
+
+    &_success {
+        background-color: $variance-success;
+        color: #fff;
+    }
+
+    &_warning {
+        background-color: #ff8c00;
+    }
+}
+
+.variant_key-bg {
+    &_danger {
+        color: $variance-danger;
+    }
+
+    &_success {
+        color: $variance-success;
+    }
+
+    &_warning {
+        color: #ff8c00;
+    }
+}
+
+:root {
+    --bs-border-width: 1px;
+    --bs-border-color: #000;
+}
+
+.breadcrumb {
+    border: 1px solid #000;
+}
+
+.dashboard-card {
+    h2 {
+        font-weight: 200;
+        line-height: 1.1;
+    }
+
+    h3 {
+        font-weight: 200;
+        line-height: 1.1;
     }
 }

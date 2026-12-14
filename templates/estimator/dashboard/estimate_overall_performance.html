@@ -1,0 +1,75 @@
+<div class="row space-bottom_small">
+    <div class="col-12">
+        <h2>Estimating Accuracy</h2>
+    </div>
+</div>
+
+<div class="row space-bottom_small">
+    <div class="col-12">
+        Projects estimated within +/-15% accuracy thershold:
+    </div>
+</div>
+<div class="row space-bottom">
+    <div class="col-4">
+        <div class="light-label">Overall</div>
+        <div class="big-value variant_success" x-text="`${summaryData.overall_estimate_performance.accurate_estimated_projects.percent ?? 0}%`"></div>
+    </div>
+    <div class="col-4">
+        <div class="light-label">Materials</div>
+        <div class="big-value variant_success" x-text="`${summaryData.material_estimate_performance.accurate_estimated_projects.percent ?? 0}%`"></div>
+    </div>
+    <div class="col-4">
+        <div class="light-label">Labor</div>
+        <div class="big-value variant_success" x-text="`${summaryData.work_estimate_performance.accurate_estimated_projects.percent ?? 0}%`"></div>
+    </div>
+</div>
+<div class="row space-bottom_small">
+    <div class="col-12">
+        <h2>Estimating Distribution</h2>
+    </div>
+    <div class="col-12">
+        Percentage of completed projects by accuracy category
+    </div>
+</div>
+<div class="row space-bottom">
+    <div class="col-12">
+        <div class="light-label">Overall</div>
+    </div>
+    <div class="col-12">
+        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData.overall_estimate_performance' %}
+    </div>
+</div>
+<div class="row space-bottom">
+    <div class="col-12">
+        <div class="light-label">Materials</div>
+    </div>
+    <div class="col-12">
+        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData.material_estimate_performance' %}
+    </div>
+</div>
+<div class="row space-bottom">
+    <div class="col-12">
+        <div class="light-label">Labor</div>
+    </div>
+    <div class="col-12">
+        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData.work_estimate_performance' %}
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex flex-wrap justify-content-center gap-3 small">
+            <span>
+                <i class="bi bi-square-fill variant_key-bg_danger"></i>
+                Overestimated
+            </span>
+            <span>
+                <i class="bi bi-square-fill variant_key-bg_success"></i>
+                Accurate
+            </span>
+            <span>
+                <i class="bi bi-square-fill variant_key-bg_warning"></i>
+                Underestimated
+            </span>
+        </div>
+    </div>
+</div>

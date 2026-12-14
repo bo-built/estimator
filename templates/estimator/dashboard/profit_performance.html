@@ -1,0 +1,37 @@
+<div class="row space-bottom_small">
+    <div class="col-12">
+        <h2>Financial Performance</h2>
+    </div>
+</div>
+
+<div class="row space-bottom"> <!-- profit summary -->
+
+    <div class="col-6 col-md-3 text-center">
+        <div class="light-label">
+            Total Revenue
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.financial_performance.revenue)">
+        </div>
+    </div>
+    <div class="col-6 col-md-3 text-center">
+        <div class="light-label">
+            Total Realized Costs
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.financial_performance.realized_costs)">
+        </div>
+    </div>
+    <div class="col-6 col-md-3 text-center">
+        <div class="light-label">
+            Total Realized Profits
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.financial_performance.realized_profit)">
+        </div>
+    </div>
+    <div class="col-6 col-md-3 text-center">
+        <div class="light-label">
+            Realized profit margin
+        </div>
+        <div class="big-value" x-text="`${summaryData.financial_performance.realized_profit_margin ?? 0}%`">
+        </div>
+    </div>
+</div>

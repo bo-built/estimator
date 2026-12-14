@@ -1,0 +1,77 @@
+<div class="row space-bottom_small">
+    <div class="col-12">
+        <h2>Estimated vs. Actual</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3>Hours</h3>
+    </div>
+</div>
+<div class="row space-bottom_extra"> <!-- profit summary -->
+    <div class="col-6 text-center">
+        <div class="light-label">
+            Estimated
+        </div>
+        <div class="big-value" x-text="summaryData.work_estimate_performance.estimated_hours">
+        </div>
+    </div>
+    <div class="col-6 text-center">
+        <div class="light-label">
+            Actual
+        </div>
+        <div class="big-value" x-text="summaryData.work_estimate_performance.actual_hours">
+        </div>
+    </div>
+    <div class="col-6"></div>
+    <div class="col-6 text-center">
+        <div class="light-label space-top">
+            variance
+        </div>
+        <div class="big-value">
+            <span x-show="summaryData.work_estimate_performance.hours_variance > 0">+</span>
+            <span x-text="summaryData.work_estimate_performance.hours_variance"></span>
+        </div>
+    </div>
+    <div class="col-12 space-top">
+        {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='summaryData.work_estimate_performance.hours_variance_pct' %}
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-12">
+        <h3>Material Costs</h3>
+    </div>
+</div>
+<div class="row"> <!-- profit summary -->
+
+    <div class="col-6 text-center">
+        <div class="light-label">
+            Estimated
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.material_estimate_performance.estimated_costs)">
+        </div>
+    </div>
+    <div class="col-6 text-center">
+        <div class="light-label">
+            Actual
+        </div>
+        <div class="big-value" x-text="formatCurrency(summaryData.material_estimate_performance.realized_costs)">
+        </div>
+    </div>
+    <div class="col-6"></div>
+    <div class="col-6 text-center">
+        <div class="light-label space-top">
+            variance
+        </div>
+        <div class="big-value">
+            <span x-show="summaryData.material_estimate_performance.costs_variance > 0">+</span>
+            <span x-text="formatCurrency(summaryData.material_estimate_performance.costs_variance)"></span>
+        </div>
+    </div>
+    <div class="col-12 space-top">
+        {% include 'estimator/includes/snippets/accuracy_percent_slide.html' with calculation_source='summaryData.material_estimate_performance.costs_variance_pct' %}
+    </div>
+</div>
