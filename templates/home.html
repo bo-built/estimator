@@ -49,9 +49,11 @@
             <div class="space-top space-bottom">
                 <div class="card" x-show="!user && generate_demo_status =='loading'"> <!-- LOADING BOX -->
                     <div class="card-body">
-                        Generating demo account...
-                        <div class="spinner-border text-info" role="status">
-                            <span class="visually-hidden"></span>
+                        <div class="alert alert-info">
+                            <strong>Setting up your demo account, this might take a minute...</strong>
+                            <div class="spinner-border text-warning text-center" role="status">
+                                <span class="visually-hidden"></span>
+                            </div>
                         </div>
                     </div>
                 </div> <!-- END LOADING BOX -->

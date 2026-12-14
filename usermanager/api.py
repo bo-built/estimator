@@ -141,23 +141,22 @@ class DemoUser(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        #try:
-        demo_user = services.generate_demo_user()
-        login(request, demo_user, backend="django.contrib.auth.backends.ModelBackend")
-        serializer = serializers.UserProfileSerializer(demo_user)
-        return Response(
-            {
-                'status': 'ok',
-                'message': 'demo user generated and logged in',
-                'user': serializer.data,
-            }
-        )
-        #except Exception:
-        #    return Response(
-        #        {
-        #            'status': 'data error',
-        #            'message': 'error creating demo user',
-        #        },
-        #        status=status.HTTP_400_BAD_REQUEST
-        #    )
-#
+        try:
+            demo_user = services.generate_demo_user()
+            login(request, demo_user, backend="django.contrib.auth.backends.ModelBackend")
+            serializer = serializers.UserProfileSerializer(demo_user)
+            return Response(
+                {
+                    'status': 'ok',
+                    'message': 'demo user generated and logged in',
+                    'user': serializer.data,
+                }
+            )
+        except Exception:
+            return Response(
+                {
+                    'status': 'data error',
+                    'message': 'error creating demo user',
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
