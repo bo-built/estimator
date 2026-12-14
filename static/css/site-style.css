@@ -88,6 +88,9 @@ hr.light {
 .text-right {
   text-align: right;
 }
+.text-bold {
+  font-weight: 400;
+}
 
 .data-point_bold {
   font-weight: bold;

@@ -107,8 +107,14 @@ hr.light {
     border-bottom: .5px solid gray;
 }
 
-.text-right {
-    text-align: right;
+.text {
+    &-right {
+        text-align: right;
+    }
+
+    &-bold {
+        font-weight: 400;
+    }
 }
 
 .data-point {
