@@ -19,10 +19,16 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-danger btn-sm"
-                    @click="deleteItem(deleteTarget)">Delete</button>
-                    <button type="button" class="btn btn-primary btn-sm"
-                        @click="closeDeleteModal()">Cancel</button>
+                    <div class="row">
+                        <div class="col-6">
+                            <button type="button" class="btn btn-primary btn-sm"
+                                @click="closeDeleteModal()">Cancel</button>
+                        </div>
+                        <div class="col-6 text-end">
+                            <button type="button" class="btn btn-danger btn-sm"
+                                @click="deleteItem(deleteTarget)">Delete</button>
+                        </div>
+                    </div>
                 </div>
             </form>
         </div>

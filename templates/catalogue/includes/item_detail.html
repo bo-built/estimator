@@ -1,21 +1,21 @@
 <div class="card">
-    <div class="card-header">
-        <div class="row">
-            <div class="col-12">
-                <div class="h5" x-text="item?.name" x-show="editItem != item"></div>
-                <div x-show="editItem == item">
-                    {{edit_item_form.name}}
-                    <div nameIsDuplicate(editDraft)" class="invalid-feedback">
-                        This name is already in use
+    <form method="POST" @submit.prevent="routeItemSaveAction(editDraft)">
+        {% csrf_token %}
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="h5" x-text="item?.name" x-show="editItem != item"></div>
+                    <div x-show="editItem == item">
+                        {{edit_item_form.name}}
+                        <div nameIsDuplicate(editDraft)" class="invalid-feedback">
+                            This name is already in use
+                        </div>
                     </div>
                 </div>
             </div>
+            <hr class="light space-top space-bottom" />
 
-        </div>
-    </div>
-    <div class="card-body">
-        <form method="POST" @submit.prevent="routeItemSaveAction(editDraft)">
-            {% csrf_token %}
             <div class="row" x-show="editItem == item && editDraft.errors.length">
                 <div class="col-12">
                     <div class="alert alert-danger">
@@ -69,7 +69,8 @@
                     </div>
                 </div>
             </div>
-            <hr />
+            <hr class="light space-top space-bottom"/>
+
             <div class="row space-bottom" x-show="editItem == item">
                 <div class="col-6">
                     <button class="btn btn-warning btn-sm" @click="routeCancelItem(editDraft)"
@@ -89,6 +90,6 @@
                     <button type="button" class="btn btn-danger btn-sm" @click="openDeleteModal(item)">Delete</button>
                 </div>
             </div>
-        </form>
-    </div>
+        </div>
+    </form>
 </div>
