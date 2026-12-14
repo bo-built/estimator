@@ -15,7 +15,7 @@
         </div>
     </div>
     <div x-show="projectLoaded && materialLoaded && prodProcessLoaded">
-        <div class="row space-bottom">
+        <div class="row">
             <div class="col-12">
                 <button class="btn btn-success float-end"
                     x-show="project.state=='in progress'" @click="completeProjectModal.show()">Mark Complete</button>
@@ -27,10 +27,10 @@
 
         </div>
         <div class="row" id="project_details">
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 space-top">
                 {% include 'estimator/project_detail/project_detail_box.html' %}
             </div>
-            <div class="col-12 col-md-6">
+            <div class="col-12 col-md-6 space-top">
                 {% include 'estimator/project_detail/project_finance_summary.html' %}
             </div>
         </div> <!-- end project details row -->
