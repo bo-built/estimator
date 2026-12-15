@@ -8,7 +8,9 @@
 {% block page_content %}
 <div x-data="pageApp" x-init="initPage('{% url 'userapi:get_user' %}', '{% url 'userapi:create_demo_user' %}')">
     <div class="row">
-        <div class="col-md-7 order-2 order-md-1"> <!--- ABOUT -->
+        <div class="col-12 order-2 order-md-1"
+            :class="{ 'col-md-7': !user }">
+            <!--- ABOUT -->
             <h2>Welcome to Fabricator Estimator</h2>
             <div class="space-bottom"><em>A fabrication project estimating and cost tracking application</em></div>
             <h3>About</h3>
@@ -23,29 +25,10 @@
                 project estimation, production, and performance analysis, the application enables businesses
                 to identify systematic estimating discrepancies and use historical project data to inform
                 future estimates.</p>
-            <h4>Key Features:</h4>
-            <ul>
-                <li><strong>Reusable catalogues</strong>: Create and maintain catalogues of materials and
-                    production processes, including default costs and pricing multipliers.</li>
-                <li><strong>Flexible project estimates</strong>: Add catalogue items to projects, override
-                    default costs and pricing for individual jobs, or create one-off items
-                    specific to a project.</li>
-                <li><strong>Automated calculations</strong>: Calculate estimated costs, recommended charges,
-                    and projected profit based on material quantities, production hours,
-                    and pricing rules.</li>
-                <li><strong>Actual cost and revenue tracking</strong>: Record actual material usage, production
-                    hours, and invoiced amounts. Project totals and profitability recalculate
-                    automatically as actuals are entered.</li>
-                <li><strong>Project-level estimating analysis</strong>: Compare estimated and actual costs
-                    for individual projects, with separate assessments of overall, material, and production
-                    labor estimating accuracy.</li>
-                <li><strong>Aggregate estimating performance</strong>: Evaluate estimating accuracy across
-                    completed projects, identify patterns of overestimation and underestimation, and compare
-                    aggregate estimated and actual material costs and production hours.</li>
-                <li><strong>Financial performance reporting</strong>: Review revenue, realized costs,
-                    profitability, and profit margins across completed projects.</li>
-            </ul>
-
+            <h4>Features</h4>
+            {% for title, content in features.items %}
+            <p><strong>{{title}}</strong>: {{content}}</p>
+            {% endfor %}
             <div class="space-top space-bottom">
                 <div class="card" x-show="!user && generate_demo_status =='loading'"> <!-- LOADING BOX -->
                     <div class="card-body">
@@ -97,7 +80,11 @@
                 <a href="https://bootswatch.com/" target="_blank">Bootswatch template</a>), and Alpine.js
                 for lightweight client-side interactivity.
             </p>
-            </p>
+
+            <h4>Planned Features</h4>
+            {% for title, content in planned_features.items %}
+            <p><strong>{{title}}</strong>: {{content}}</p>
+            {% endfor %}
         </div> <!--- END ABOUT -->
         <div class="col-md-1 order-3 order-md-2"></div>
         <div class="col-md-4 order-1 order-md-3">

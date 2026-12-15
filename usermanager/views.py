@@ -35,8 +35,59 @@ class ProtectedView(LoginRequiredMixin, TemplateView):
 class Home(View):
     def get(self, request):
         template = loader.get_template('home.html')
+        features = {
+            'Reusable Catalogues': (
+                'Create and maintain catalogues of materials and '
+                'production processes, and set default costs and pricing '
+                'multipliers.'
+            ),
+            'Flexible Project Estimates': (
+                'Add catalogue items to projects, override '
+                'default costs and pricing for individual jobs, or create '
+                'one-off items specific to a project.'
+            ),
+            'Automated Calculations': (
+                'Calculate estimated costs, recommended charges, '
+                'and projected profit based on material quantities, '
+                'production hours, and pricing rules.'
+            ),
+            'Actual Cost and Revenue Tracking': (
+                'Record actual material usage, production hours, and invoiced '
+                'amounts. Get real-time feedback on actual costs and  '
+                'profitibility as actual quantities are entered.'
+            ),
+            'Project-level Estimating Analysis': (
+                'Compare estimated and actual costs for individual projects, '
+                'with separate assessments of overall, material, and '
+                'production labor estimating accuracy.'
+            ),
+            'Aggregate Estimating Performance': (
+                'Evaluate estimating accuracy across completed projects, '
+                'identify patterns of overestimation and underestimation, '
+                'and compare aggregate estimated and actual material costs '
+                'and production hours.'
+            ),
+            'Financial Performance Reporting': (
+                'Review revenue, realized costs, profitability, and profit '
+                'margins across completed projects.'
+            ),
+        }
+
+        planned_features = {
+            'Catalogue Categories': (
+                'Organize your material and labor process catalogues by '
+                'category and track where under/over estimations are ocurring '
+                'most frequently.'
+            ),
+            'Organization Accounts': (
+                'Create an accoutn for your organization/business so that '
+                'you can collaborate on estimates.'
+            ),
+        }
         context = {
             'login_form': forms.LoginForm(),
+            'features': features,
+            'planned_features': planned_features,
         }
         return HttpResponse(template.render(context, request))
 
