@@ -5,9 +5,9 @@ app_name = 'estimator'
 
 urlpatterns = [
     path(
-        'dashboard/',
-        views.Dashboard.as_view(),
-        name='dashboard'
+        'performance/',
+        views.PerformanceDashboard.as_view(),
+        name='performance_dashboard'
     ),
     path(
         'projects/',

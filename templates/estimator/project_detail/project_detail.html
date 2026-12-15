@@ -28,10 +28,10 @@
         </div>
         <div class="row" id="project_details">
             <div class="col-12 col-md-6 space-top">
-                {% include 'estimator/project_detail/project_detail_box.html' %}
+                {% include 'estimator/project_detail/includes/project_detail_box.html' %}
             </div>
             <div class="col-12 col-md-6 space-top">
-                {% include 'estimator/project_detail/project_finance_summary.html' %}
+                {% include 'estimator/project_detail/includes/project_finance_summary.html' %}
             </div>
         </div> <!-- end project details row -->
         <div class="row space-top">
@@ -76,7 +76,7 @@
             </div>
         </div>
 
-        <template x-for="item in materials" :key="item.pk">{% include 'estimator/project_detail/project_material_card.html' %}</template>
+        <template x-for="item in materials" :key="item.pk">{% include 'estimator/project_detail/includes/project_material_card.html' %}</template>
 
         <div class="row space-bottom space-top">
             <div class="col-12 col-lg-8">
@@ -86,13 +86,13 @@
                 <button class="btn btn-info" @click="showProcessCatalogue()">Add Production Process to Estimate</button>
             </div>
         </div>
-        <template x-for="item in productionProcesses" :key="item.pk">{% include 'estimator/project_detail/project_process_card.html' %}</template>
+        <template x-for="item in productionProcesses" :key="item.pk">{% include 'estimator/project_detail/includes/project_process_card.html' %}</template>
 
 
     </div> <!-- end project loaded container -->
-    {% include 'estimator/project_detail/modals/add_item.html' %}
-    {% include 'estimator/project_detail/modals/complete_project.html' %}
-    {% include 'estimator/project_detail/modals/delete_item.html' %}
+    {% include 'estimator/project_detail/includes/modal_add_item.html' %}
+    {% include 'estimator/project_detail/includes/modal_complete_project.html' %}
+    {% include 'estimator/project_detail/includes/modal_delete_item.html' %}
 </div>
 
 {% endblock %}

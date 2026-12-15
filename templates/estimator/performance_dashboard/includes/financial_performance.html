@@ -10,28 +10,28 @@
         <div class="light-label">
             Total Revenue
         </div>
-        <div class="big-value" x-text="formatCurrency(summaryData.financial_performance.revenue)">
+        <div class="big-value" x-text="formatCurrency(summaryData?.financial_performance?.revenue)">
         </div>
     </div>
     <div class="col-6 col-md-3 text-center space-top">
         <div class="light-label">
             Total Realized Costs
         </div>
-        <div class="big-value" x-text="formatCurrency(summaryData.financial_performance.realized_costs)">
+        <div class="big-value" x-text="formatCurrency(summaryData?.financial_performance?.realized_costs)">
         </div>
     </div>
     <div class="col-6 col-md-3 text-center space-top">
         <div class="light-label">
             Total Realized Profits
         </div>
-        <div class="big-value" x-text="formatCurrency(summaryData.financial_performance.realized_profit)">
+        <div class="big-value" x-text="formatCurrency(summaryData?.financial_performance?.realized_profit)">
         </div>
     </div>
     <div class="col-6 col-md-3 text-center space-top">
         <div class="light-label">
             Realized profit margin
         </div>
-        <div class="big-value" x-text="`${summaryData.financial_performance.realized_profit_margin ?? 0}%`">
+        <div class="big-value" x-text="`${summaryData?.financial_performance?.realized_profit_margin ?? 0}%`">
         </div>
     </div>
 </div>

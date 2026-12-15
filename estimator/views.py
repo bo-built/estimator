@@ -30,7 +30,7 @@ class ProjectLandingPage(ProtectedView):
 
 class ProjectDetailPage(ProtectedView):
     def get(self, request, project_pk):
-        template = loader.get_template('estimator/project_detail/dashboard.html')
+        template = loader.get_template('estimator/project_detail/project_detail.html')
 
         project = get_object_or_404(
             request.user.project_set,
@@ -65,9 +65,10 @@ class ProjectDetailPage(ProtectedView):
         return HttpResponse(template.render(context, request))
 
 
-class Dashboard(ProtectedView):
+class PerformanceDashboard(ProtectedView):
     def get(self, request):
-        template = loader.get_template('estimator/dashboard/dashboard.html')
+        template = loader.get_template(
+            'estimator/performance_dashboard/performance_dashboard.html')
 
         breadcrumbs = [
             {
@@ -75,7 +76,7 @@ class Dashboard(ProtectedView):
                 'name': 'Home'
             },
             {
-                'link': reverse('estimator:dashboard'),
+                'link': reverse('estimator:performance_dashboard'),
                 'name': 'Dashboard'
             },
         ]

@@ -25,7 +25,7 @@
 		</div>
 	</div>
 
-	<div  class="row" x-show="projectsLoaded && !projects.length">
+	<div class="row" x-show="projectsLoaded && !projects.length">
 		<div class="col-12">
 			<div class="alert alert-warning text-center">
 				<div class="space-bottom_extra"><strong>You don't have any projects yet!</strong></div>
@@ -38,7 +38,7 @@
 
 	<div x-show="projectsLoaded && projects.length">
 
-		<hr class="light"/>
+		<hr class="light" />
 
 		<div class="row space-top">
 			<div class="col-12">
@@ -52,7 +52,7 @@
 			{% include 'estimator/project_list/includes/project_card.html' %}
 		</template>
 
-		<hr class="light space-top space-bottom"/>
+		<hr class="light space-top space-bottom" />
 
 		<div class="row space-top">
 			<div class="col-12">
@@ -62,7 +62,7 @@
 		<template x-for="project in projects.filter(p => p.state === 'prospective')" :key="project.pk">
 			{% include 'estimator/project_list/includes/project_card.html' %}
 		</template>
-		<hr class="light space-top space-bottom"/>
+		<hr class="light space-top space-bottom" />
 
 		<div class="row space-top">
 			<div class="col-12">
@@ -75,7 +75,7 @@
 	</div>
 
 	{% include 'estimator/project_list/includes/new_project.html' %}
-	{% include 'estimator/project_list/includes/delete_project.html' %}
+	{% include 'estimator/project_list/includes/modal_delete_project.html' %}
 </div>
 
 {% endblock %}

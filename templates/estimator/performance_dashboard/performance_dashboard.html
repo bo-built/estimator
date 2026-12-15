@@ -23,15 +23,15 @@
                         <div class="row space-bottom">
                             <div class="col-12">
                                 <div class="light-label">Completed projects:
-                                    <span x-text="summaryData.financial_performance.completed_projects_count"></span>
+                                    <span x-text="summaryData?.financial_performance?.completed_projects_count"></span>
                                 </div>
                             </div>
                         </div>
-                        {% include 'estimator/dashboard/estimate_overall_performance.html' %}
+                        {% include 'estimator/performance_dashboard/includes/estimating_accuracy.html' %}
                         {% include 'includes/snippets/light-hr-row.html' %}
-                        {% include 'estimator/dashboard/actual_figures.html' %}
+                        {% include 'estimator/performance_dashboard/includes/actual_vs_estimates.html' %}
                         {% include 'includes/snippets/light-hr-row.html' %}
-                        {% include 'estimator/dashboard/profit_performance.html' %}
+                        {% include 'estimator/performance_dashboard/includes/financial_performance.html' %}
                     </div>
                 </div>
             </div>

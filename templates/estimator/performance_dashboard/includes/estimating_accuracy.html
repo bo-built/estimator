@@ -12,15 +12,15 @@
 <div class="row space-bottom">
     <div class="col-4">
         <div class="light-label">Overall</div>
-        <div class="big-value variant_success" x-text="`${summaryData.overall_estimate_performance.accurate_estimated_projects.percent ?? 0}%`"></div>
+        <div class="big-value variant_success" x-text="`${summaryData?.overall_estimate_performance?.accurate_estimated_projects.percent ?? 0}%`"></div>
     </div>
     <div class="col-4">
         <div class="light-label">Materials</div>
-        <div class="big-value variant_success" x-text="`${summaryData.material_estimate_performance.accurate_estimated_projects.percent ?? 0}%`"></div>
+        <div class="big-value variant_success" x-text="`${summaryData?.material_estimate_performance?.accurate_estimated_projects.percent ?? 0}%`"></div>
     </div>
     <div class="col-4">
         <div class="light-label">Labor</div>
-        <div class="big-value variant_success" x-text="`${summaryData.work_estimate_performance.accurate_estimated_projects.percent ?? 0}%`"></div>
+        <div class="big-value variant_success" x-text="`${summaryData?.work_estimate_performance?.accurate_estimated_projects.percent ?? 0}%`"></div>
     </div>
 </div>
 <div class="row space-bottom_small">
@@ -36,7 +36,7 @@
         <div class="light-label">Overall</div>
     </div>
     <div class="col-12">
-        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData.overall_estimate_performance' %}
+        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData?.overall_estimate_performance' %}
     </div>
 </div>
 <div class="row space-bottom">
@@ -44,7 +44,7 @@
         <div class="light-label">Materials</div>
     </div>
     <div class="col-12">
-        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData.material_estimate_performance' %}
+        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData?.material_estimate_performance' %}
     </div>
 </div>
 <div class="row space-bottom">
@@ -52,7 +52,7 @@
         <div class="light-label">Labor</div>
     </div>
     <div class="col-12">
-        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData.work_estimate_performance' %}
+        {% include 'estimator/includes/divided_progress_bar.html' with source='summaryData?.work_estimate_performance' %}
     </div>
 </div>
 <div class="row">
