@@ -6,6 +6,7 @@ document.addEventListener('alpine:init', () => {
         generate_demo_error: null,
         generate_demo_status: 'static',
         user: {},
+        user_loaded: false,
 
         async generateDemoUser() {
             this.generate_demo_status = 'loading';
@@ -48,6 +49,7 @@ document.addEventListener('alpine:init', () => {
             if (isEmpty) {
                 this.user = null;
             }
+            this.user_loaded = true;
         },
     }));
 });

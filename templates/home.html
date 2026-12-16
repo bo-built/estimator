@@ -54,22 +54,24 @@
                     </div>
                 </div> <!-- END SUCCESS BOX -->
 
-                <div class="card" x-show="!user && generate_demo_status !='loading' && generate_demo_status !='success'"><!-- DEMO BOX -->
-                    <div class="card-header h5">Explore the application</div>
-                    <div class="card-body">
-                        <div class="alert alert-danger" x-show="generate_demo_status == 'error'">
-                            Error generating demo account. Try again?
+                <div x-show="user_loaded">
+                    <div class="card" x-show="!user && generate_demo_status !='loading' && generate_demo_status !='success'"><!-- DEMO BOX -->
+                        <div class="card-header h5">Explore the application</div>
+                        <div class="card-body">
+                            <div class="alert alert-danger" x-show="generate_demo_status == 'error'">
+                                Error generating demo account. Try again?
+                            </div>
+                            <p>You'll get a temporary account with preloaded material and production process
+                                catalogues, plus a set of sample projects to explore.</p>
+                            <form @submit.prevent="generateDemoUser()">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-lg btn-success btn-full">
+                                    Initiate a Demo Account
+                                </button>
+                            </form>
                         </div>
-                        <p>You'll get a temporary account with preloaded material and production process
-                            catalogues, plus a set of sample projects to explore.</p>
-                        <form @submit.prevent="generateDemoUser()">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-lg btn-success btn-full">
-                                Initiate a Demo Account
-                            </button>
-                        </form>
-                    </div>
-                </div><!-- END DEMO BOX -->
+                    </div><!-- END DEMO BOX -->
+                </div>
             </div>
             <h4>Tech Stack</h4>
             <p>The backend is built with Python and Django, with an emphasis on isolated user environments,
